@@ -1,0 +1,24 @@
+o.BaseObj = "C6L1_Car_pissan_yellow_gib.CItem"
+o.Model = "C6L1_Car_pissan_yellow"
+o.enableGibWhenHPBelow = 0
+o.shadow = 64
+o.Explosion = {
+	stren = 9000,
+	range = 10,
+	damage = 200,
+	fx = "Grenade",
+	fxSize = 1,
+	eqTimeOut = 10,
+	eqRange = 35,
+	eqCamera = 0.5
+}
+o.gibGetVelFromJoint = "joint2_getmass"
+
+o.s_SubClass.RagdollCollisionsGib = {
+	MinStren = 2.0,
+	MinTime = 0.7,
+	Bones = {
+		{"joint1_getmass", "collisiondetect", false},		-- joint, {sounds}, blood
+		{"joint5_getmass", "collisiondetect", false}
+	}
+}

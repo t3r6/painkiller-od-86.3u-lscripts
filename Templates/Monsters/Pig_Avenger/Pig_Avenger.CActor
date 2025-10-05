@@ -1,0 +1,175 @@
+o.Model = "pig_avenger"
+o.CreatePO = true
+o.Scale = 1.32
+o.Health = 121
+o.WalkSpeed = 1.2
+o.RunSpeed = 1.4
+o.RotateSpeed = 19
+o.enableGibWhenHPBelow = -43
+o.Animation = "idle1"
+o.throwHeart = true
+o._throwModeRagdoll = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 300,
+	InertiaTensorMultiplier = 0.2
+}
+
+o.s_SubClass = {
+	Animations = {
+		idle = {1.0,false},			-- speed, movingcurve, events
+		idle1 = {1.0,false},
+		idle2 = {1.0,false},
+		walk = {1.2,true, {
+			{0.1,'PlaySoundHitBinded',"walk_effort"},
+			{0.65,'PlaySound',"step1"},
+			{0.65,'FootFX','r_leg1'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','l_leg1'}
+		}},
+		run	= {1.3,true, {
+			{0.65,'PlaySound',"step1"},
+			{0.65,'FootFX','r_leg1'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','l_leg1'}
+		}},
+		atak1 = {1.2,true, {
+			{0.1,'PlaySoundHit',"pig_voice"},
+			{0.3,'PlaySound',"pig_attack1"},
+			{0.4,'damage'},
+			{1.1,'damage'}
+		},nil,true},		-- 5 parametr - move pos with anim, a nie jest to animacja chodzeni
+		atak2 = {1.0,false, {
+			{0.1,'PlaySoundHit',"pig_voice"},
+			{0.3,'PlaySound',"pig_attack2"},
+			{0.3,'PlaySound',"pig_swish_attack"},
+			{0.3,'TakeMeat'},
+			{0.6,'BindFX','shot'},
+			{1.0,'ThrowTaken'}
+		}},
+		hit1 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.5, false, {
+			{0.6,'PlaySound',"$/actor/deaths/legless_c"},
+			{0.6,'PlaySound',"bodyfalls"},
+			{0.7,'PlaySound',"step2"},
+			{1.0,'PlaySound',"$/actor/zombie/zombie-weapon-lost3"},
+			{1.2,'PlaySound',"$/actor/zombie/zombie-weapon-lost2"}
+		}},
+		death2 = {1.5, false, {
+			{1.0,'PlaySound',"$/actor/deaths/legless_c"},
+			{1.0,'PlaySound',"bodyfalls"},
+			{1.2,'PlaySound',"step2"},
+			{1.5,'PlaySound',"$/actor/zombie/zombie-weapon-lost3"},
+			{1.7,'PlaySound',"$/actor/zombie/zombie-weapon-lost2"}
+		}}
+	},
+
+	Ambients = {"idle1","idle2","idle"},
+	NearAttacks = {"atak1"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		chain_0 = true
+	},
+
+	DeathJoints = {
+		'l_up_leg','r_up_leg','l_forearm','r_forearm',
+		'chain_0','spine_0','k_ogo','k_szyja','jaw'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 3.0,
+		MinTime = 0.7,
+		Bones = {
+			{"jaw", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"l_forearm", "bodyfalls", true},
+			{"r_forearm", "bodyfalls", true}
+		}
+	},
+	CollidableRagdoll = false,
+
+	GibExplosionStrength = 10000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	gibBindSound = true,
+	GibEmitters = {
+		{"root","FX_gib_blood",-1},
+		{"l_forearm","FX_gib_blood",-1},
+		{"r_forearm","FX_gib_blood",1},
+		{"r_up_leg","FX_gib_blood",1},
+		{"l_up_leg","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_forearm", "gibSplash", true},
+			{"r_forearm", "gibSplash", true},
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"root", "weaponlost", false}
+--			{"chain_0", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 120
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","closeAttack","hunt","hear","throw"},
+	viewDistance = 60,
+	viewDistance360 = 6,
+	viewAngle = 160,
+
+	weaponDamage = 2,
+	weaponRange = 3.2,
+	attackRange = 3.0,
+	attackRangeAngle = 150,
+
+	hearing = 1.5,
+	perception = 1.0,
+
+	guardAngle = {15,90},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {30,60},
+
+	delayBetweenAttacks = 8,
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.2,
+	escapeTime = 60,
+
+	updateSpeed = 0.33,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	ThrowableItem = "Throwmeat.CItem",
+	throwItemBindTo = "lugs_l",
+	throwItemBindToOffset = Vector:New(1, 0, 0),
+	throwAnim = "atak2",
+	throwAmmo = 9999,
+	throwRangeMin = 7,
+	throwRangeMax = 40,
+	minDelayBetweenThrow = 2,
+	escapeAfterThrowTime = 0,
+	throwVelocity =  30,
+	throwDistMinus = 0,
+	throwAngularVelocitySpeed = 30
+}

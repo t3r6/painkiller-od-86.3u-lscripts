@@ -1,0 +1,179 @@
+o.Model = "guardian"
+o.Scale = 1
+o.Health = 300
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RotateSpeed = 20		-- degrees per 1/30 sec
+o.Animation = "idle_default"
+o.enableGibWhenHPBelow = 0.1
+o.throwHeart = true
+
+o.ToughOne = true
+o.ScreamDamage = 60
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 1500,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass = {
+	rotateHead = 0.4,		-- dodac inny limit na Y (x = 0.7, y = 0.1)
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-1.0, -0.5, 1.0),
+	rotateHeadLeft = Vector:New(-1.0, -0.5, 1.0),
+	rotateHeadCoords = Vector:New(2, 2, 3),
+
+	Animations = {
+		idle_default = {1.0, true},
+		walk = {1, true,{
+			{0.0,'PlaySoundHitBinded',"idle_sound"},
+			{0.1,'PlaySound',"hand_groundhit"},
+			{0.1,'Shakeg'},
+			{0.0,'BindRandomSound',"wheel2"},
+			{0.5,'BindRandomSound',"wheel2"},
+			{1.0,'BindRandomSound',"wheel1"},
+			{1.5,'BindRandomSound',"wheel1"},
+			{1.15,'Shakeg'},
+			{1.15,'PlaySound',"hand_groundhit"},
+			{0.2,'BindFX','ldust'},
+			{0.2,'BindFX','rdust'},
+			{1.1,'BindFX','ldust'},
+			{1.1,'BindFX','rdust'}
+		}},
+		run = {2, true,{
+			{0.0,'PlaySoundHitBinded',"idle_sound"},
+			{0.1,'PlaySound',"hand_groundhit"},
+			{0.1,'Shakeg'},
+			{0.0,'BindRandomSound',"wheel2"},
+			{0.5,'BindRandomSound',"wheel2"},
+			{1.0,'BindRandomSound',"wheel1"},
+			{1.5,'BindRandomSound',"wheel1"},
+			{1.15,'Shakeg'},
+			{1.15,'PlaySound',"hand_groundhit"},
+			{0.2,'BindFX','ldust'},
+			{0.2,'BindFX','rdust'},
+			{1.1,'BindFX','ldust'},
+			{1.1,'BindFX','rdust'}
+		}},
+		turn_let = {2, MC.ETransX + MC.ETransZ + MC.ERot, {
+			{0.0,'PlaySoundHit',"turn_voice"},
+			{0.75,'PlaySound',"wheel1"},
+			{0.75,'FootFX','n_l_stop1'},
+			{1.5,'PlaySound',"wheel2"},
+			{1.5,'FootFX','n_p_stop1'}
+		}},
+		turn_right = {2, MC.ETransX + MC.ETransZ + MC.ERot, {
+			{0.0,'PlaySoundHit',"turn_voice"},
+			{0.5,'PlaySound',"wheel1"},
+			{0.5,'FootFX','n_p_stop1'},
+			{1.2,'PlaySound',"wheel2"},
+			{1.2,'FootFX','n_l_stop1'}
+		}},
+		attack1 = {1.5, false, {
+			{0.1,'PlaySound',"wheel2"},
+			{0.2,'PlaySoundHit',"atak_voice"},
+			{0.4,'PlaySound',"atak1"},
+			{0.4,'startfire'}
+		}},
+		attack2 = {1.5, false, {
+			{0.1,'PlaySound',"wheel1"},
+			{0.2,'PlaySoundHit',"atak_voice"},
+			{0.6,'PlaySound',"atak2"},
+			{0.0,'BindFX',"clap"},
+			{0.71,'ThrowImmid',0,true}
+		}}
+	},
+
+	Ambients = {"idle_default"},
+   	rotate90L = "turn_let",
+	rotate90R = "turn_right",
+	NearAttacks = {"attack1"},
+
+	DeathJoints = {
+		'r_l_bark','r_p_bark','l_forearm','r_forearm',
+		'l_hand','r_hand','k_ogo','k_szyja',"wheel"
+	},
+
+	ragdollJoint = "k_ogo",
+
+	GibExplosionStrength = 32000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"l_forearm","FX_gib_blood",-1},
+		{"r_forearm","FX_gib_blood",1},
+		{"wheel","FX_gib_blood",-1},
+		{"spine_1","FX_gib_blood",1},
+		{"neck","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+--			{"r_l_bark", "bodyfalls", false},
+--			{"r_p_bark", "bodyfalls", false},
+			{"l_forearm", "bodyfalls", false},
+			{"r_forearm", "bodyfalls", false},
+			{"l_hand", "bodyfalls", false},
+			{"r_hand", "bodyfalls", false},
+			{"root", "bodyfalls", false},
+			{"k_szyja", "bodyfalls", false},
+			{"wheel", "bodyfalls", false}
+		}
+	}
+}
+
+o.s_IsNotAbleToGibRagdoll = {}
+
+o.DeathTimer = 140
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","throw","hunt","flee","attack"},
+
+	viewDistance360 = 150,
+	viewDistance = 80,
+	viewAngle = 170,
+
+	perception = 1.0,
+	walkStep = 10.0,
+	hearing = 1.0,
+
+	weaponDamage = 5,
+	attackRange = 2.5,
+	attackRangeAngle = 90,
+	delayBetweenAttacks = -1,
+	fireRange = 3.0,
+
+	escapeTime = 120,
+	moveDisplacement = 3.5,
+	updateSpeed = 0.3,
+
+	soundAmbientDelay = 6.0,
+
+	FarAttacks = {"attack2"},
+
+	ThrowableItem = "DemonSpell.CItem",
+	throwItemBindTo = "root",
+	throwItemBindToOffset = Vector:New(0, 0, 0),
+	throwDistMinus = 4.0,
+	throwAnim = "attack2",
+	throwAmmo = 99999,
+	throwRangeMin = 12,
+	throwRangeMax = 50,
+	minDelayBetweenThrow = 2.0,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwVelocity = 40,
+	throwDeltaY = 1.8,
+	chanceOfEscapeAfterFire = 0.1,
+
+	alwaysSee = true
+}

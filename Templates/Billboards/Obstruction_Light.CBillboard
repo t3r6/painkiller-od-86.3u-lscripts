@@ -1,0 +1,6 @@
+o.Corona.Enabled = true
+o.Corona.OffDistance = 1000
+o.Texture = "flarka3"
+o.BaseObj = "Corona_Fog.CBillboard"
+o.Size = 15
+o.Color = Color:New(255,0,0,0)

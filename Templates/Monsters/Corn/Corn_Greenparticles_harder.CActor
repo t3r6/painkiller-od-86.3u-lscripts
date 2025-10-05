@@ -1,0 +1,5 @@
+o.BaseObj = "Corn_Greenparticles.CActor"
+o.Health = 210
+o.AiParams.ThrowableItem = "GreenCornThrowable.CItem"
+o.AiParams.throwDeltaY = 1.0
+o.AiParams.throwAngularVelocitySpeed = 25

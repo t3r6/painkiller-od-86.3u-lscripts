@@ -1,0 +1,81 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/DevilMonk/",
+	electricity_a = {
+		path = "actor/mw_electrician/",
+		samples = {'electrician_el1','electrician_el2'},
+		dist1 = 15,
+		dist2 = 40
+	},
+	electricity_b = {
+		path = "actor/mw_electrician/",
+		samples = {'electrician_el3','electrician_el5'},
+		dist1 = 15,
+		dist2 = 40
+	},
+	electricity_c = {
+		path = "actor/mw_electrician/",
+		samples = {'electrician_el4'},
+		dist1 = 15,
+		dist2 = 40
+	},
+	electricity_voice = {
+		samples = {'devil_course-prepare-voice'},
+   		dist1 = 12,
+		dist2 = 48
+	},
+	step1 = {
+		samples = {'devil_krokp'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	step2 = {
+		samples = {'devil_krokl'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	atak = {
+		samples = {'devil_at1','devil_at2','devil_at3'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	swish = {
+		samples = {'devil_swish1'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	hit = {
+		samples = {'devil_hit1','devil_hit2'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	bodyfalls = {
+		samples = {'devil_bodyfalls'},
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		path = "impacts/",
+		samples = {"trashcan-impact1","trashcan-impact2","trashcan-impact3"},
+		dist1 = 16,
+		dist2 = 60,
+		volume = 70
+	},
+	death = {
+		samples = {"devil_death"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	damage = {
+		path = "actor/beast/",
+		samples = {'beast_roll-hit'}
+	},
+	zap = {
+		path = "actor/hellangel/",
+		samples = {"zap"}
+	},
+	OnSpawn = {
+		samples = {'devil_at1','devil_at2','devil_at3'},
+   		dist1 = 16,
+		dist2 = 50
+	}
+}

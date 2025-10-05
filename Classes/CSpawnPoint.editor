@@ -1,0 +1,107 @@
+CSpawnPoint.s_Editor = {
+        ["SpawnTemplate"]  = { "ComboBox", "CSpawnPoint.FillSpawnTemplateBox" },
+        ["SpawnFX"]  = { "ComboBox", "CSpawnPoint.FillSpawnFXBox" },
+        ["WalkArea"]  = { "ComboBox", "CSpawnPoint.FillWalkAreaBox" },
+        ["Actions.OnLastMonsterDie.[new]"] = { "TextEdit" },
+        ["Actions.OnMonsterSpawn.[new]"] = { "TextEdit" }
+    }
+
+CSpawnPoint.s_SubClass = {
+		_sphereColor = R3D.RGB(200,200,200),
+		_sphereSelectedColor = R3D.RGB(0,255,255),
+		_boxColor = R3D.RGBA(255,255,0,0)
+	}
+--============================================================================
+function CSpawnPoint:FillSpawnTemplateBox()
+    tmp_tab = {}
+    for i,v in Templates do
+        if string.find(i,".CActor",1,true) then
+            table.insert(tmp_tab,i)
+        elseif string.find(i,".CItem",1,true) then
+            if Templates[i].Spawnable then
+                table.insert(tmp_tab,i)
+            end
+        end
+    end
+    for i,v in TemplatesPaths do
+        if string.find(i,".CActor",1,true) then
+            table.insert(tmp_tab,i)
+        elseif string.find(i,".CItem",1,true) then
+            if Templates[i].Spawnable then
+                table.insert(tmp_tab,i)
+            end
+        end
+    end
+    table.sort(tmp_tab,function (a,b) return a<b end)
+end
+--============================================================================
+function CSpawnPoint:FillItemsSpawnTemplateBox()
+    tmp_tab = {}
+    for i,v in Templates do
+        if string.find(i,".CItem",1,true) then
+            table.insert(tmp_tab,i)
+        end
+    end
+    for i,v in TemplatesPaths do
+        if string.find(i,".CItem",1,true) then
+            table.insert(tmp_tab,i)
+        end
+    end
+    table.sort(tmp_tab,function (a,b) return a<b end)
+end
+--============================================================================
+function CSpawnPoint:FillSpawnFXBox()
+    tmp_tab = {}
+    for i,v in Templates do
+        if string.find(i,"MonsterSpawn",1,true) and string.find(i,".CAction",1,true) then
+            table.insert(tmp_tab,i)
+        end
+    end
+    for i,v in TemplatesPaths do
+        if string.find(i,"MonsterSpawn",1,true) and string.find(i,".CAction",1,true) then
+            table.insert(tmp_tab,i)
+        end
+    end
+
+    table.sort(tmp_tab,function (a,b) return a<b end)
+end
+--============================================================================
+function CSpawnPoint:FillWalkAreaBox()
+    tmp_tab = {""}
+    local boxes = GObjects:GetAllObjectsByClass("CArea")
+    for i,v in boxes do
+        table.insert(tmp_tab,v._Name)
+    end
+    table.sort(tmp_tab,function (a,b) return a<b end)
+end
+--============================================================================
+CSpawnPoint._AddToTables = CSpawnPoint.AddToTables
+function CSpawnPoint:AddToTables()
+	self:_AddToTables()
+
+	if self.EditRender then
+		Editor.EditRenderList.Areas:Add(self)
+	end
+	
+	if self.EditTick then
+		Editor.EditTickList.Areas:Add(self)
+	end
+end
+--============================================================================
+CSpawnPoint._RemoveFromTables = CSpawnPoint.RemoveFromTables
+function CSpawnPoint:RemoveFromTables()
+	self:_RemoveFromTables()
+	
+	if self.EditRender then
+		Editor.EditRenderList.Areas:FastRemove(self)
+	end
+	
+	if self.EditTick then
+		Editor.EditTickList.Areas:FastRemove(self)
+	end
+	
+	if self.s_TemplatePreview then
+		GObjects:ToKill(self.s_TemplatePreview)
+		self.s_TemplatePreview = nil
+	end
+end

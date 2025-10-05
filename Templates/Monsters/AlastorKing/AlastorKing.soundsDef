@@ -1,0 +1,165 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/alastor/",
+	krok1 = {
+		samples = {'alastor_krok1'},
+		dist1 = 60,
+		dist2 = 190,
+		joint = 's_p_srodstopie'
+	},
+	krok2 = {
+		samples = {'alastor_krok2'},
+		dist1 = 60,
+		dist2 = 190,
+		joint = 's_l_srodstopie'
+	},
+	zieje = {
+		samples = {'alastor_zieje02'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	atak2 = {
+		samples = {'alastor_attack2-attack'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	swish = {
+		samples = {'alastor-swish'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	prepare = {
+		samples = {'alastor_attack1-prepare'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	naskok = {
+		samples = {'alastor_attacks-naskok'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	groundhit = {
+		samples = {'alastor_attack3-groundhit'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	fireballsEnd = {
+		samples = {'alastor_fireballs-end'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	hurt = {
+		samples = {"alastor_hit","alastor_hit1","alastor_hit2"},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	death = {
+		path = "actor/kingalastor/",
+		samples = {"alastor_death"},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	charge = {
+		path = "actor/kingalastor/",
+		samples = {'alastor_charge-voice'},
+   		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka",
+		disablePitch = true
+	},
+	idle1 = {
+		samples = {'alastor_idle1_1'},
+		dist1 = 120,
+		dist2 = 300,
+		playChance = 0.2
+	},
+	idle2 = {
+		samples = {'alastor_idle2_1'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	rv = {
+		samples = {'alastor-rotate-voice2','alastor-rotate-voice3'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	voice1 = {
+		samples = {'alastor-rotate-voice1'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	av = {
+		samples = {'alastor_attack1-attackvoice'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	av2 = {
+		samples = {'alastor-rotate-voice2'},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka"
+	},
+	naskok = {
+		samples = {'alastor_attacks-naskok'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	wingsshow = {
+		samples = {'alastor_idle2_wings-show'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	wingidle = {
+		samples = {'alastor_idle2_wings-hide'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	sphere = {
+		path = "actor/kingalastor/",
+		samples = {'alastor_sphere'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	breakfloor1 = {
+		samples = {'alastor_breakfloor-beginvoice'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	breakfloor2 = {
+		samples = {'alastor_breakfloor-middle'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	breakfloor3 = {
+		samples = {'alastor_breakfloor-end'},
+		dist1 = 120,
+		dist2 = 300
+	},
+	laugh = {
+		path = "actor/kingalastor/",
+		samples = {"alastor_laugh","alastor_laugh2"},
+		dist1 = 120,
+		dist2 = 300,
+		joint = "k_szczeka",
+		disablePitch = true
+	},
+	stunned = {
+		path = "actor/kingalastor/",
+		samples = {'alastor_stunned'},
+		dist1 = 120,
+		dist2 = 300,
+		disablePitch = true
+	},
+	Spawn = {
+		path = "actor/kingalastor/",
+		samples = {'k_alastor-respawn'}
+	}
+}

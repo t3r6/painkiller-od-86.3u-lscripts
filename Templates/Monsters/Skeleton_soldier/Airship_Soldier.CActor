@@ -1,0 +1,7 @@
+o.BaseObj = "Skeleton_SoldierV2.CActor"
+
+o.s_SubClass.xchgTextures = {
+	{"skeletonsoldierkoscisty copy","airship_soldier"},
+	{"skeletonsoldierkoscisty copy_add","airship_soldier_add"},
+	{"skeletonsoldiertexgun","airship_soldier_gun"}
+}

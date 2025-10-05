@@ -1,0 +1,168 @@
+o.Model = "InsaneCultist"
+o.Scale = 1.7
+o.Health = 139
+o.ABHp  = 0.4
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.5
+o.RotateSpeed = 14
+o.throwHeart = true
+o.enableGibWhenHPBelow = -29
+o.Animation = "idle"
+
+o.s_Poison = {
+	Range = 1.6,
+	TimeOut = 45,	-- jak dlugo dziala
+	Freq = 20,		-- jak czesto trucizna zadaje rany
+	DamageHp = 5
+}
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 250
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-1.0, 0.0, -1.0),
+	rotateHeadLeft =  Vector:New(-1.0, 0.0, -1.0),
+	rotateHeadCoords = Vector:New(2, 1, 3),
+
+	Animations = {
+		idle = {0.8, false, {}},
+		walk = {1.0, true, {
+			{0.66,'FootFX','R_toe'},
+			{0.25,'FootFX','L_toe'},
+			{1.5,'FootFX','R_finger3'}
+		}},
+		run	  = {1.0, true, {	-- 1.6
+			{0.66,'FootFX','R_toe'},
+			{0.25,'FootFX','L_toe'},
+			{0.1,'FootFX','R_finger1'},
+			{0.3,'FootFX','R_finger1'},
+			{0.5,'FootFX','R_finger1'},
+			{0.7,'FootFX','R_finger1'},
+			{0.9,'FootFX','R_finger1'}
+		}},
+		attack2	= {1.7, false,{	-- 0.8
+		   	{0.6,'TakeToThrow'},
+			{1.1,'ThrowTaken'}
+		}},
+		attack1 = {1.4, false,{
+			{0.5,'damage'}
+		}},
+		hit1 = {1.0, false, {}},
+		hit2 = {1.0, false, {}},
+		regenerate = {1.3, false, {
+			{0.3,'BindFX','charge1'},
+			{0.1,'BindFX','charge2'},
+			{0.1,'BindFX','charge3'},
+--			{3.0,'BindFX','charge1'}
+		}}
+	},
+
+	Hits = {"hit1", "hit2"},
+	NearAttacks = {"attack1"},
+	Ambients = {"idle"},
+
+	DeathJoints = {
+		"L_foot","R_foot","L_leg","R_leg",
+		"r_p_bark","L_forearm","R_forearm","L_hand","R_hand","R_finger3",
+		"root","spine2","head"
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.0,
+		MinTime = 0.6,
+		Bones = {
+			{"head", "bodyfalls", true}		-- joint, {sounds}, blood
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"R_forearm","FX_gib_blood",-1},
+		{"R_upleg","FX_gib_blood",-1},
+		{"L_upleg","FX_gib_blood",-1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"k_ogo","FX_gib_blood",1},
+		{"root","FX_gib_blood",-1},
+		{"head","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"L_upleg", "gibSplash", true},
+			{"R_upleg", "gibSplash", true},
+			{"L_forearm", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"head", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 111
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear","throw","Regenerate"},
+
+	viewDistance = 50,
+	viewDistance360 = 4,
+	viewAngle = 170,
+
+	weaponDamage = 16,
+	attackRange = 4,
+	attackRangeAngle = 120,
+
+	hearing = 1.0,
+	perception = 1.0,
+
+	GuardStill = true,
+	guardAngle = {0,0},
+	guardAngleRandom = true,
+	guardChangePosition = {30,60},
+	guardRange = 10,
+	stopAfterWalking = 0.5,
+	stopAfterWalkingTime = {20,40},
+	walkStep = 6.0,
+	delayBetweenAttacks = 10,
+	moveDisplacement = 3.0,
+	chanceOfEscapeAfterFire = 0.2,
+	changePosAfterFire = 0.4,
+	escapeTime = 60,
+	updateSpeed = 0.3,
+	alwaysSee = false,
+	doNotRotateWhenShooting = false,
+	ThrowableItem = "InsaneCultistThrowable.CItem",
+	throwItemBindTo = "L_hand",
+	throwItemBindToOffset = Vector:New(0.0, 0.1, 0.0),
+	throwDeltaY = 1.4,
+	minDelayBetweenThrow = 5,
+	throwAngle = 30,
+	throwAmmo = 9999,
+	throwAngularVelocitySpeed = 25,
+	--throwVelocity = 30,
+	throwAngle = 20,
+
+	throwRangeMax = 30,
+	throwRangeMin = 5,
+	throwDistMinus = 0,
+	Reganim = "regenerate",
+	throwAnim = "attack2",
+	disableEscapeWhenTooClose = true
+}
+--o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo
+o.AiParams.weaponBindPosShift = o.AiParams.throwItemBindToOffset

@@ -1,0 +1,10 @@
+o.BaseObj = "Ninja1.CActor"
+o.Health = 135
+
+o.s_SubClass.gibShader = "palskinned_3layers_bloody"
+o.s_SubClass.shader3Layers = true
+
+o.s_SubClass.xchgTextures = {
+	{"NINJAtexture","ninja_tex_v1"},
+	{"NINJAtexture_add","ninja_tex_v1_add"}
+}

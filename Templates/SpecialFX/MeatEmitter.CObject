@@ -1,0 +1,40 @@
+o.BaseObj = "BloodEmitter.CObject"
+o.Dir = Vector:New(0, 5, 0)
+o.RandomN = 3
+
+o.initDistance = 40
+
+function o:Apply()
+	if not self._initialized then
+		self:AddTimer("CatchPlayer",1.0)
+	end
+end
+
+function o:CatchPlayer()
+	local dist = Dist3D(PX,PY,PZ,self.Pos.X,self.Pos.Y,self.Pos.Z)
+	if dist < self.initDistance then
+		self._initialized = true
+		self:ReleaseTimers()
+	end
+end
+
+function o:Update()
+	if self._initialized then
+		if math.random() < self._percentChance then
+			local rnd = self.RandomN
+			local q = Quaternion:New()
+			q:FromEuler( 0, math.pi/FRand(0.1,rnd), math.pi)	-- -self.angle - math.pi/2
+			local ke = AddItem("Deadmeat.CItem",nil,Vector:New(self.Pos.X,self.Pos.Y,self.Pos.Z),true,q)
+			local vx = self.Dir.X + FRand(-rnd,rnd) -- velocity x
+			local vy = self.Dir.Y + rnd -- velocity y
+			local vz = self.Dir.Z + FRand(-rnd,rnd) -- velocity z
+			ENTITY.SetVelocity(ke,vx,vy,vz)
+			local ke = AddItem("VampBlood.CItem",0.1,Vector:New(self.Pos.X,self.Pos.Y+1,self.Pos.Z),true)
+			local vx = self.Dir.X + FRand(-rnd,rnd) -- velocity x
+			local vy = self.Dir.Y + rnd -- velocity y
+			local vz = self.Dir.Z + FRand(-rnd,rnd) -- velocity z
+			ENTITY.SetVelocity(ke,vx,vy,vz)
+		end
+	end
+end
+

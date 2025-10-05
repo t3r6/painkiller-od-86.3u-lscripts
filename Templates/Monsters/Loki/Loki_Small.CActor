@@ -1,0 +1,101 @@
+o.Model = "spider"
+o.CreatePO = false
+o.Scale = 1.0
+o.Health = 2
+o.WalkSpeed = 3
+o.RunSpeed = 3
+o.RotateSpeed = 12
+o.NeverWalk = true
+o.throwHeart = false
+o.NotCountable = true
+o._DontCheckFloors = true
+
+o.s_Physics = {
+    BodyType = BodyTypes.Simple,
+    Mass     = 20
+}
+
+o.s_SubClass = {
+	SoundDir = "loki_small",
+	Animations = {
+		walk = {1.0,true, {
+			{0.10,'PlaySound',"step1"},
+			{0.25,'PlaySound',"step2"},
+			{0.40,'PlaySound',"step3"},
+			{0.55,'PlaySound',"step4"}
+		}},
+		jump = {1.0,false, {
+			{0.2,"SetVel"},
+			{0.2,'PlaySound',"swish"},
+			{0.4,'BindRandomSound',"atak1"},
+            {0.8,'PlaySound',"jumpend"}
+		}},
+		run = {1.0,true, {
+			{0.10,'PlaySound',"step1"},
+			{0.25,'PlaySound',"step2"},
+			{0.40,'PlaySound',"step3"},
+			{0.55,'PlaySound',"step4"}
+		}}
+	},
+
+	Ambients = {"walk"},
+	Hits = {"walk"},
+
+	DeathJoints = {
+        'odwlok8','npp','odwlok3',
+        'npt','npl','odwlok2','ntl',
+    },
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.0,
+		MinTime = 0.7,
+		Bones = {
+			{"root", "bodyfalls", true}		-- joint, {sounds}, blood
+		}
+	},
+
+	CollidableRagdoll = false
+}
+
+o.DeathTimer = 110                   -- po ilu 1/30 postac znika po smierci
+o.breedJumpVelocity = 7
+o.transformFX = "FX_transform"
+o.CollisionDamage = 1
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","spiderJump"},
+	viewDistance = 2,
+	viewDistance360 = 2,
+	viewAngle = 360,
+
+	attackRange = 1,
+
+	guardAngle = {45,90},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {0,0},
+
+	walkStep = 5.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	moveDisplacement = 0.6,
+
+	updateSpeed = 0.33,				-- brain (visibility) update speed, 1.0 - update every frame !!!!
+	alwaysSee = true,
+
+	jumpRangeMin = 4.0,
+	jumpRangeMax = 5.0,
+	jumpVel = 15.0,
+	jumpVelY = 8.0,
+	jumpAnim = "jump",
+	timeToTransform = 15 * 30,
+	minDelayBetweenJumps = 2.0,
+
+	jumpDamageRange = 1.6,
+	jumpUp = 2.0,
+	doNotRotateWhileJumping = true
+}

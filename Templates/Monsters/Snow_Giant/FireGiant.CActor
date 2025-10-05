@@ -1,0 +1,33 @@
+o.BaseObj = "Snow_Giant.CActor"
+o.Health = 650
+o.enableGibWhenHPBelow = -49
+
+o.s_SubClass.Animations.atak1 = {2.0, true,{
+	{0.3,'PlaySound',"atak"},
+	{0.5,'PlaySound',"swish"},
+	{1.4,'PlaySound',"groundhit"},
+	{1.5,"damage"},
+	{1.5,'BindFX','blast'},
+--	{1.5,'BindFX','ring'},
+	{1.5,'Quake'}
+}}
+
+o.s_SubClass.Animations.atak3 = {1.2, true,{
+	{0.3,'PlaySound',"atak"},
+	{0.1,'StartFlames'},
+	{0.5,'PlaySound',"swish2"},
+	{0.6,'PlaySound',"fireattack2"},
+	{0.6,"Skycicle"},
+	{1,'EndFlames'}
+}}
+
+o.s_SubClass.Animations.atak2 = {2.2, false, {
+	{0.0,'PlaySound',"atak"},
+    {0.9,'PlaySound',"swish"},
+	{0.9,'PlaySound',"fireattack1"},
+	{1.05,'BindFX','fire'},
+	{1.05,'ThrowImmid'}
+}}
+
+o.AiParams.ThrowableItem = "BiglavaG.CItem"
+o.AiParams.throwVelocity = 80

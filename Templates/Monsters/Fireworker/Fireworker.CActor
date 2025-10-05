@@ -1,0 +1,168 @@
+o.Model = "fireworker"
+o.Scale = 1.3
+o.CreatePO = true
+o.Health = 120
+o.WalkSpeed = 10
+o.RunSpeed = 1.0
+o.RotateSpeed = 8
+o.enableGibWhenHPBelow = -39
+o.Animation = "idle"
+o.throwHeart = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,	-- pozniej sphere
+	Mass	 = 140,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass = {
+	rotateHead = 0.45,			-- zakres
+	rotateHeadBone = "Head",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.5, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.5, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {1.0,false, {
+			{0.0,'baton'},
+			{0.0,'rockoff'}
+		}},
+		walk = {1.0,true,{
+			{0.0,'baton'},
+			{0.0,'rockoff'}
+		}},
+		run = {1.0,true,{
+			{0.0,'baton'},
+			{0.0,'rockoff'}
+		}},
+		attack1 = {1.5,false,{	-- strzal
+			{0.0,'baton'},
+			{0.5,'rockon'},
+			{1.0, "ThrowImmid",nil,false},
+			{1.01,'rockoff'},
+			{1.1,'SetnextThrow'}
+		}},
+		attack2 = {1.5,false,{	-- z piachy
+			{0.0,'rockoff'},
+			{1.3,'Throwall',},
+			{1.3,'batoff'},
+			{1.4,'SetnextThrow'}
+		}},
+		hit1 = {1.5,false,{}},
+		hit2 = {1.5,false,{}}
+	},
+
+	NearAttacks = {"attack1"},
+	Hits = {"hit1","hit2"},
+	Ambients = {"idle"},
+
+   	notBleedingJoints = {
+		KitBag = true, Rocket = true
+	},
+
+	DeathJoints = {
+		'LeftFoot','RightFoot','LeftLeg','RightLeg',
+		'LeftForeArm','RightForeArm','LeftHand','RightHand',
+		'root','spine2','neck'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"Head", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"RightForeArm", "bodyfalls", true},
+			{"LeftForeArm", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 11000,
+	GibExplosionRange = 3.0,
+	GibExplosionDeltaY = -1.4,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"LeftLeg","FX_gib_blood",-1},
+		{"RightLeg","FX_gib_blood",1},
+		{"LeftArm","FX_gib_blood",-1},
+		{"RightArm","FX_gib_blood",1},
+		{"snine1","FX_gib_blood",-1},
+		{"root","FX_gib_blood",1},
+		{"Head","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftLeg", "gibSplash", true},
+			{"RightLeg", "gibSplash", true},
+			{"LeftArm", "gibSplash", true},
+			{"RightArm", "gibSplash", true},
+			{"snine1","gibSplash", true},
+			{"root", "gibSplash", true},
+			{"Head", "gibSplash", true},
+			{"Rocket", "weaponlost", false}
+		}
+	}
+}
+
+o.shadow = 128
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","flee","FarAttack"},
+
+	viewDistance = 90,
+	viewDistance360 = 10,
+	viewAngle = 120,
+
+	weaponDamage = 32,
+	attackRange = 2.999,
+	attackRangeAngle = 100,
+	hearing = 1.0,
+	perception = 1.0,
+	changePosAfterFire = 0.45,
+
+	GuardStill = true,
+	guardAngle = {-120,120},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {90,120},
+
+	walkStep = 6,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 50,
+
+	updateSpeed = 0.25,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	delayBetweenAttacks = 40,
+	weapon = {
+		maxDist = 160,
+		minDist = 3,
+		maxYaw = 45,
+		maxPitch = 45
+	},
+
+	ThrowableItem = "FireWorker_rocket.CItem",
+	throwItemBindTo = "RightHand",
+	throwItemBindToOffset = Vector:New(0,0,0),
+	rocketbagOffset  = Vector:New(0,0,0),
+	throwVelocity = 35,
+	throwDistMinus = -4,
+	FarAttacks = {"attack1"},
+
+	disableEscapeWhenTooClose = false
+}
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo

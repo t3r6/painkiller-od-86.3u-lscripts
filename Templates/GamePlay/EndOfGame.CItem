@@ -1,0 +1,12 @@
+o.BaseObj = "EndOfLevel.CItem"
+o.Scale = 4.5
+o.takeDistance = 5
+o.bindLight = nil
+--============================================================================
+function EndOfGame:OnCreateEntity()
+	self:BindFX("endg1",0.1,"e1")
+	self:BindFX("endg1",0.1,"e2")
+	self:BindFX("endg1",0.1,"e3")
+	self:BindFX("endg2",0.1,"e4")
+	self:BindFX("endg2",0.1,"e5")
+end

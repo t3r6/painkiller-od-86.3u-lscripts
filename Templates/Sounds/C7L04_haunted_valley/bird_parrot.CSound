@@ -1,0 +1,6 @@
+bird_parrot.Volume = 100
+bird_parrot.Interval = 4
+bird_parrot.RandomShift = 5
+bird_parrot.Falloff = {Start = 6, End = 30}
+bird_parrot.Sound = "c7l04_haunted_valley/bird_parrot1;c7l04_haunted_valley/bird_parrot2;c7l04_haunted_valley/bird_parrot3;c7l04_haunted_valley/bird_parrot4;c7l04_haunted_valley/bird_parrot5"
+

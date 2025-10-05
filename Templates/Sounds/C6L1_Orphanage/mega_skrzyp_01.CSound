@@ -1,0 +1,9 @@
+o.Volume = 50
+o.Interval = 13
+o.RandomShift = 3
+o.Falloff =
+{
+	Start = 3,
+	End = 30
+}
+o.Sound = "C6L1_Orphanage/mega_skrzyp_01;C6L1_Orphanage/mega_skrzyp_02"

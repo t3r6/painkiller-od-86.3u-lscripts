@@ -1,0 +1,186 @@
+o.Model = "valkyra"
+o.Scale = 0.15
+o.Health = 122
+o.CreatePO = true
+o.WalkSpeed = 1
+o.RunSpeed = 1.9
+o.RotateSpeed = 20		-- degrees per 1/30 sec
+o.enableGibWhenHPBelow = -44
+o.ShotgunCheckAllPellets = true
+o.stakeCanHitNotLinkedJoint = true
+o.throwHeart = true
+o.customgibexpsound = {"actor/gibs/valkyra_gib"}
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 150,
+	InertiaTensorMultiplier = 0.1
+}
+
+o.s_SubClass = {
+	rotateHead = 0.7,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.5, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.5, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {0.7, false},
+		walk = {1, true,{		-- 1.0
+			{0.65,'PlaySound',"step1"},
+			{0.07,'PlaySound',"step2"}
+		}},
+		run = {0.8, true,{
+	  		{0.6,'PlaySound',"step1"},
+			{0.7,'FootFX','LeftToeBase'},
+			{0.06,'PlaySound',"step2"},
+			{0.07,'FootFX','RightToeBase'}
+		}},
+		atak1 = {1.1, false,{
+			{0.0,'BindTrailSword','trail_zombie','Weapon','Weapon_tip'},
+			{0.0,'PlaySoundHit',"atak1"},
+			{0.2,'PlaySound',"swish"},
+			{0.43,'damage',},
+			{1,'EndTrailSword'}
+		}},
+		atak2 = {1.05, false,{
+			{0.0,'BindTrailSword','trail_zombie','Weapon','Weapon_tip'},
+			{0.0,'PlaySoundHit',"atak1"},
+			{0.2,'PlaySound',"swish"},
+			{0.43,'damage',},
+			{1.1,'EndTrailSword'}
+		}},
+		atak3 = {1.0, false,{				-- z tarcza
+			{0.3,'BindTrailSword','trail_zombie','Weapon','Weapon_tip'},
+			{0.2,'PlaySoundHit',"atak3"},
+			{0.3,'PlaySound',"swish"},
+			{0.33,'ShieldBlow',3,4},
+			{0.7,'PlaySound',"atak1"},
+			{0.8,'PlaySound',"swish"},
+			{0.96,'damage',},
+			{1.5,'EndTrailSword'}
+		}},
+		hit1 = {1.0, false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.0, false, {
+		   	{1.0,'PlaySound',"$/actor/deaths/chain_drop1"},
+ 	 		{1.1,'PlaySound',"$/actor/falls/fall6"},
+		   	{1.4,'PlaySound',"$/actor/deaths/chain_drop2"},
+		   	{1.2,'PlaySound',"$/actor/falls/fall_metalic"},
+ 		   	{1.4,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+ 	 		{1.2,'PlaySound',"$/actor/falls/fall8"},
+		   	{0.6,'PlaySound',"$/actor/deaths/chain_drop3"}
+		}},
+		death2 = {2.1, false, {
+ 	 		{0.7,'PlaySound',"$/actor/evilmonk/evil-weapon-lost3"},
+	 		{1.5,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+ 	 		{1.1,'PlaySound',"$/actor/falls/fall6"},
+		   	{1.0,'PlaySound',"$/actor/falls/fall_metalic"}
+		}}
+	},
+
+	Hits = {"hit1","hit2"},
+	NearAttacks = {"atak1","atak2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		Weapon = true,
+		LeftShield = true
+	},
+
+	DeathJoints = {
+		'LeftLeg','RightLeg','LeftUpLeg','RightUpLeg',
+		'r_l_bark','r_p_bark','LeftForeArm','RightForeArm',
+		'k_ogo','Spine2','k_szyja'
+	},
+
+	ragdollJoint = "k_ogo",
+	RagdollCollisions = {
+		MinStren = 6.0,
+		MinTime = 0.6,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_p_lokiec", "bodyfalls", true},
+			{"r_l_lokiec", "bodyfalls", true},
+			{"sword1", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.6,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"k_ogo","FX_gib_blood",-1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1},
+		{"root","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_ogo", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"Weapon", "weaponlost", false},
+			{"LeftShield", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 240
+o.burnPFX = "masoburn"
+o.burnPFXSize = 0.15
+
+o.AiParams = {
+	aiGoals = {"idle","shieldAttack","attack","hunt","hear"},
+
+	viewDistance = 60,
+	viewDistance360 = 12,
+	viewAngle = 170,
+
+	weaponDamage = 13,
+	attackRange = 3.0,
+	attackRangeAngle = 110,
+	delayBetweenAttacks = 15,
+
+	perception = 1.0,
+	walkStep = 10.0,
+	hearing = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = true,		-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {30,60},
+	guardRange = 40,
+	stopAfterWalking = 1,
+	stopAfterWalkingTime = {30,90},
+
+	chanceOfEscapeAfterFire = 0.04,
+	escapeTime = 70,
+	moveDisplacement = 3.6,
+	updateSpeed = 0.25,				-- brain (visibility) update speed, 1.0 - update every frame !!!!
+
+	walkAreaRandom = false,
+
+	ShieldBlow = {
+		cameraMess = Vector:New(4, 30, 4),							-- x,y,z
+		cameraShake = 0.15,
+		cameraShakeTime = 14
+	},
+
+	soundAmbientDelay = 5.0
+}

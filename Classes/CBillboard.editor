@@ -1,0 +1,44 @@
+CBillboard.s_Editor = {
+	Texture   = { "BrowseEdit", {"*.*", "data\\textures\\particles\\", true} },
+	BlendMode = { "ComboBox", {"None|0","Alpha|1","Add|2","Filter|3","Translucent|4"}},
+	Size	  = { "SpinEdit", {"%.1f", 0, 99, 0.1} },
+	Alpha	  = { "SpinEdit", {"%.2f", 0, 1, 0.01} }
+}
+
+function CBillboard:EditRender(delta)
+	local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+	if sz <= 1 then
+		R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,Color:New(255,50,50):Compose())
+	end
+end
+--============================================================================
+function CBillboard:EditTick(delta)
+	if not Editor.EditBillboardsAndDecals then return end
+
+	-- edit
+	if Editor.SelObj ~= self then
+		-- picking point
+		if MOUSE.LB() == 1 then
+			local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+			if Dist2D(MX,MY,sx,sy) <  15  then
+				Editor.ObjEdited = true
+				if Editor.SelObj ~= self then Editor:SelectObject(self) end
+			end
+		end
+	end
+
+end
+--============================================================================
+function CBillboard:AddToTables()
+	self:_AddToTables()
+
+	Editor.EditRenderList.BillboardsAndDecals:Add(self)
+	Editor.EditTickList.BillboardsAndDecals:Add(self)
+end
+--============================================================================
+function CBillboard:RemoveFromTables()
+	self:_RemoveFromTables()
+
+	Editor.EditRenderList.BillboardsAndDecals:FastRemove(self)
+	Editor.EditTickList.BillboardsAndDecals:FastRemove(self)
+end

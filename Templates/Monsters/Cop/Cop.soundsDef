@@ -1,0 +1,84 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_cop/",
+	step1 = {
+		samples = {"cop_step1","cop_step2"},
+		dist1 = 6,
+		dist2 = 30
+	},
+	step2 = {
+		samples = {"cop_step3","cop_step4"},
+		dist1 = 6,
+		dist2 = 30
+	},
+	cop_swish1 = {
+		path = "actor/devilmonk/",
+		samples = {"devil_swish1"}, --"cop_swish1"
+		dist1 = 6,
+		dist2 = 30
+	},
+	cop_swish2 = {
+		path = "actor/zombie/",
+		samples = {"zombie_swish1"}, --"cop_swish2"
+		dist1 = 6,
+		dist2 = 30
+	},
+	cop_swish3 = {
+		path = "actor/amputee/",
+		samples = {'amp_swish'}, --"cop_swish3"
+		dist1 = 6,
+		dist2 = 30
+	},
+	cop_attack_voice = {
+		samples = {"cop_atvoice1","cop_atvoice2","cop_atvoice3","cop_atvoice4","cop_atvoice5","cop_atvoice6","cop_atvoice7","cop_atvoice8","cop_atvoice9"},
+		dist1 = 8,
+		dist2 = 30,
+		playChance = 0.5
+	},
+	hit = {
+		samples = {'cop_hit1','cop_hit2','cop_hit3','cop_hit4','cop_hit5'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	damage = {
+		path = "actor/beast/",
+		samples = {'beast_roll-hit'}, --'cop_stick_hit'
+		dist1 = 30,
+		dist2 = 70
+	},
+	death = {
+		samples = {'cop_death1','cop_death2'},
+   		dist1 = 30,
+		dist2 = 70
+	},
+	gib = {
+		path = "actor/gibs/",
+		samples = {"pig_gib"},
+		dist1 = 10,
+		dist2 = 60,
+		joint = "root"
+	},
+	shield_bang = {
+		path = "impacts/",
+		samples = {"trashcancover-impact1","trashcancover-impact2","trashcancover-impact3"},
+		dist1 = 10,
+		dist2 = 60
+	},
+	shield_hit = {
+		path = "impacts/",
+		samples = {"bullet-glass1","bullet-glass2","bullet-glass3","bullet-glass4","bullet-glass5"},
+		dist1 = 22,
+		dist2 = 52
+	},
+	bodyfalls = {
+		path = "actor/amputee/",
+		samples = {'amp_bodyfalls'}, --'cop_bodyfalls_temp'
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		path = "actor/hellangel/",
+		samples = {'hella-weapon-lost1','hella-weapon-lost2','hella-weapon-lost3'},
+		dist1 = 10,
+		dist2 = 60
+	}
+}

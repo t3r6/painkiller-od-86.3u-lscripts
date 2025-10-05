@@ -1,0 +1,6 @@
+o.BaseObj = "skrzynia_metal.CItem"
+o.Mass = 500
+o.Mesh = "polySurfaceShape12497"
+o.Friction = 1
+
+o.CollisionDetect.MinStren = 2.5

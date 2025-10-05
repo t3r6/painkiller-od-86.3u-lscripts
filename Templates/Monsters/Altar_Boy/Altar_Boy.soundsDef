@@ -1,0 +1,126 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_altar_boy/",
+	idle_voice = {
+		samples = {'aboy_idlevoice1','aboy_idlevoice2','aboy_idlevoice3'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	idle_swish = {
+		samples = {'aboy_swish2','aboy_swish3','aboy_swish4'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	flap1 = {
+		samples = {'aboy_wing2','aboy_wing3'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	flap2 = {
+		samples = {'aboy_wing1','aboy_wing3'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	krok1 = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-krokp'}, -- 'aboy_krok1'
+		dist1 = 10,
+		dist2 = 20
+	},
+	krok2 = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-krokl'}, -- 'aboy_krok2'
+		dist1 = 10,
+		dist2 = 20
+	},
+	atak = {
+		samples = {'aboy_attack1','aboy_attack2'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	atak3 = {
+		samples = {'aboy_weapon-at1'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	deflect = {
+		path = "impacts/",
+		samples = {"bullet-metal","bullet-metal2","bullet-metal3","bullet-metal4","bullet-metal5","bullet-metal6"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	swishpr = {
+		samples = {'aboy_swish-prepare'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	swish = {
+		path = "actor/zombie_soldier/",
+		samples = {'zombs_swish'}, --'aboy_swish'
+		dist1 = 10,
+		dist2 = 20
+	},
+	tswish = {
+		path = "actor/skeleton_soldier/",
+		samples = {'skeleton_bayonet-atack-swish'},
+		dist1 = 12,
+		dist2 = 48
+	},
+	ambient = {
+		samples = {'aboy_loop'},
+		dist1 = 1,
+		dist2 = 10,
+		loop = true
+	},
+	hit = {
+		samples = {'aboy_hit1','aboy_hit2','aboy_hit3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	bodyfalls = {
+		path = "actor/zombie_soldier/",
+		samples = {'zombs_bodyfalls1','zombs_bodyfalls2'}, --'aboy_bodyfalls1','aboy_bodyfalls2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		path = "actor/zombie/",
+		samples = {'zombie-weapon-lost3','zombie-weapon-lost2','zombie-weapon-lost1'}, --'aboy_weapon-lost1','aboy_weapon-lost2','aboy_weapon-lost3'
+		dist1 = 16,
+		dist2 = 60
+	},
+	onAttackOnce = {
+		samples = {'aboy_halt1','aboy_halt2','aboy_halt3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	missed = {
+		path = "actor/zombie_soldier/",
+		samples = {'zombs_sword-missed1','zombs_sword-missed2'}, --'aboy_sword-missed1','aboy_sword-missed2'
+		dist1 = 12,
+		dist2 = 40
+	},
+	attackAmbient = {
+		samples = {'aboy_attackscream1','aboy_attackscream2','aboy_attackscream3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	death = {
+		samples = {'aboy_death1','aboy_death2','aboy_death3','aboy_death4'},
+   		dist1 = 30,
+		dist2 = 70
+	},
+	deathanim = {
+		path = 'actor/deaths/',
+		samples = {'aboy'}
+	},
+	damage = {
+		path = "actor/zombie/",
+		samples = {'zombie_hits_hero'}, --'aboy_sword_hits_hero'
+		dist1 = 30,
+		dist2 = 70
+	},
+	thrust = {
+		path = "actor/skeleton_soldier/",
+		samples = {'skeleton_bayonet-hit'}
+	}
+}

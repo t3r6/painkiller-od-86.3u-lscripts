@@ -1,0 +1,74 @@
+o.BaseObj = "Banshee.AActor"
+o.Scale = 1.55
+o.Health = 80
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.RotateSpeed = 15
+o.throwHeart = true
+o.NeverRun = true
+o.enableGibWhenHPBelow = -49
+
+o.s_SubClass.rotateHead = 3.1415 * 0.3			-- zakres
+o.s_SubClass.rotateHeadBone = "k_szyja"
+o.s_SubClass.rotateHeadMaxSpeed = 0.2
+o.s_SubClass.rotateHeadRight = Vector:New(-0.5, 1.0, 0.5)
+o.s_SubClass.rotateHeadLeft =  Vector:New(-1.0, 1.0, 1.0)
+o.s_SubClass.rotateHeadCoords = Vector:New(2, 3, 2)			-- rotoations by coord: 2 == x, 3 == y, 1 == do not use
+o.s_SubClass.Animations = {
+	idle = {1.0, false},
+	walk = {1.5, true, {}},
+	run	= {1.5, true, {}},
+	atak1 = {1.0, false, {
+		{0.3, 'Scream'},
+		{0.4, 'SetAnimSpeed', 0.20},
+		{1.7, 'SetAnimSpeed', 0.5},
+		{1.8, 'SetAnimSpeed', 1.0}
+	}},
+	atak2 = {1.4, true, {
+		{1.3,'Attack'}
+	}},
+	hit1 = {1.0, false, {}},
+	hit2 = {1.0, false, {}}
+}
+
+o.s_SubClass.Hits = {"hit1", "hit2"}
+o.s_SubClass.GibExplosionStrength = 8000
+o.s_SubClass.GibExplosionRange = 2.0
+o.s_SubClass.GibExplosionDeltaY = -1.0
+o.s_SubClass.gibFX = "gibExplosion"
+o.s_SubClass.gibShader = "palskinned_bloody"
+
+o.DeathTimer = 40
+o.shadow = 64
+
+o.AiParams = {
+	aiGoals = {"idle","bansheeAttack","hunt","flee","hear"},
+	walkStep = 9.0,
+
+	viewDistance = 100,
+	viewDistance360 = 100,
+	viewAngle = 360,
+	madonnaFX = true,				-- rozpadanie radolla na kruki
+	attackRange = 2.6,
+	attackRangeAngle = 360,
+
+	GuardStill = true,
+	guardAngle = {0,0},
+	guardAngleRandom = true,		-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {},
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {20,60},
+	updateSpeed = 0.25,
+
+	huntPlayer = true,
+
+	moveDisplacement = -1,
+	perception = 0.6,
+	hearing = 2.0,
+
+	screamFreq = 0.012,				-- czestowtliwosc krzyczenia, oryignalnie 0.002
+	screamDistance = 5,				-- zasieg krzyku (ogluszenia) max. glosnosc
+	screamDistanceMax = 26,			-- zasieg krzyku (ogluszenia) cut
+	soundAmbientDelay = 4.5
+}

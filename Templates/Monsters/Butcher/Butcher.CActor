@@ -1,0 +1,201 @@
+o.Model = "butcher"
+o.Scale = 1.1
+o.Health = 99
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.2
+o.RotateSpeed = 16
+o.throwHeart = true
+o.enableGibWhenHPBelow = -20
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass = 300
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.14,
+	rotateHeadRight = Vector:New(0.0, 1.0, 1.0),
+	rotateHeadLeft =  Vector:New(0.0, 1.0, 1.0),
+	rotateHeadCoords = Vector:New(1, 3, 2),
+
+	Animations = {
+		idle = {1.0, false},
+		idle1 = {1.0, false},
+		walk = {1.5, true, {
+			{0.0,'EndTrails'},
+			{0.5,'PlaySound','stepwalk'},
+			{1.1,'PlaySound','stepwalk'}
+		}},
+		run	= {1.2, true, {
+			{0.0,'EndTrails'},
+			{0.0,'PlaySound','stepwalk'},
+			{0.0,'BloodFromShoeL'},
+			{0.5,'PlaySound','stepwalk'},
+			{0.5,'BloodFromShoeR'}
+		}},
+		atak1 = {2, false, {
+			{0.3, 'PlaySound','attack_voice'},
+			{0.8, 'PlaySound','swish1'},
+			{0.5, 'PlaySoundAttack'},
+			{0.2, 'PlaySound','meat'},
+			{0.9, 'PlaySound','stepwalk'},
+
+			{0.2, 'BloodFromNeck'},
+			{0.9, 'damage',nil,nil,'damageSaw'},
+			{1.2, 'damage',nil,nil,'damageSaw'}
+		}},
+		atak2 = {1.5, false, {
+			{0.3, 'PlaySound','attack_voice'},
+			{0.8, 'PlaySound','swish1'},
+			{1.0, 'PlaySoundAttack'},
+			{1.4, 'PlaySound','swish2'},
+			{1.2, 'PlaySoundAttack'},
+			{0.2, 'PlaySound','meat'},
+			{0.7, 'PlaySound','stepwalk'},
+			{0.2,'BloodFromNeck'},
+			{0.9, 'damage',nil,nil,'damageSaw'},
+			{1.6, 'damage',nil,nil,'damageSaw'}
+		}},
+		atak3 = {1.5, false, {
+			{0.3, 'PlaySound','attack_voice'},
+			{0.8, 'PlaySound','swish2'},
+			{0.5, 'PlaySoundAttack'},
+			{1.5, 'PlaySound','swish1'},
+			{1.3, 'PlaySoundAttack'},
+			{0.7, 'PlaySound','stepwalk'}
+		}},
+		atak4 = {1.3, true, {
+			{0.3, 'PlaySound','attack_voice'},
+			{0.5, 'PlaySound','swish1'},
+			{1.0, 'PlaySound','swish2'},
+			{0.7, 'PlaySound','stepwalk'},
+			{0.0,'BindTrails'},
+			{0.4, 'damage'},
+			{1, 'damage'},
+			{1.5, 'EndTrails'}
+		},nil,true},
+		hit1 = {2.0, false, {
+			{0.0,'PlaySoundHit','hit'}
+		}},
+		hit2 = {2.0, false, {
+			{0.0,'PlaySoundHit','hit'}
+		}},
+		death1 = {1.0, false, {
+			{0.4,'stopbinds'},
+			{0.0,'PlaySound',"$/actor/deaths/butcher_off"},
+			{1.1,'PlaySound',"$/actor/falls/fall8"},
+			{1.1,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+			{1.4,'PlaySound',"$/actor/falls/fall1"},
+			{2.9,'PlaySound',"$/actor/leper/lepper-hook-lost1"}
+		}},
+		death2 = {1.0, false, {
+			{0.4,'stopbinds'},
+			{0.0,'PlaySound',"$/actor/deaths/butcher_off"},
+			{0.8,'PlaySound',"$/actor/falls/fall3"},
+			{0.8,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+			{1.2,'PlaySound',"$/actor/falls/fall4"},
+			{1.2,'PlaySound',"$/actor/leper/lepper-hook-lost1"}
+		}}
+	},
+
+	Ambients = {"idle","idle1"},
+	NearAttacks = {"atak1","atak2","atak4"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		weapon = true, l_forearm = true, r_forearm = true
+	},
+
+	DeathJoints = {
+		'l_leg','r_leg','l_up_leg','r_up_leg',
+		'r_l_bark','r_p_bark','l_roll','r_roll',
+		'k_ogo','k_ramiona','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.8,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja", "bodyfalls", false},		-- joint, {sounds}, blood
+			{"n_l_biodro", "bodyfalls", false},
+			{"k_zebra", "bodyfalls", false}
+		}
+	},
+
+	GibExplosionStrength = 8000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"l_up_leg","FX_gib_blood",-1},
+		{"r_up_leg","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"root","FX_gib_blood",-1},
+		{"k_zebra","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			belly_end = {"belly_end", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"l_forearm", "weaponlost", false},
+			{"r_forearm", "weaponlost", false},
+			weapon = {"weapon", "weaponlost2", false}
+		}
+	}
+}
+
+o.DeathTimer = 90
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear"},
+
+	viewDistance = 40,
+	viewDistance360 = 30,
+	viewAngle = 180,
+
+	weaponDamage = 10,
+	attackRange = 3.2,
+	attackRangeAngle = 80,
+	delayBetweenAttacks = 0,
+
+	hearing = 1.0,
+	perception = 1.0,
+
+	GuardStill = true,
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {0,0},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {30,60},
+
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+	moveDisplacement = 3.5,
+
+	chanceOfEscapeAfterFire = 0.03,
+	escapeTime = 50,
+
+	updateSpeed = 0.3,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	soundAmbientDelay = 3.0
+}

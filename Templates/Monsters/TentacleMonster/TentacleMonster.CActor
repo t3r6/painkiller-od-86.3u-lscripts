@@ -1,0 +1,20 @@
+o.BaseObj = "TentacleMonster_NoMove.CActor"
+o.Scale = 1.6
+o.Health = 210
+o.enableGibWhenHPBelow = 0.01
+o.TestDeathZone = true
+o.Pinned = false
+
+o.AiParams.aiGoals = {"idle","Burrow","attack"}
+
+o.shadow = 0
+
+o.s_SubClass.Animations.enter = {2.0, false, {
+	{0.0,'PlaySound',"ten_enter"},
+	{0.0,'visme'},
+	{0.0,'leavemud'},
+	{0.0,'startg'},
+	{1.0,'pin',true},
+}}
+
+o.s_IsNotAbleToGibRagdoll = {}

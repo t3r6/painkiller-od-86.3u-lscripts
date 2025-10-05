@@ -1,0 +1,9 @@
+o.BaseObj = "Skeleton_Soldier.CActor"
+
+o.s_SubClass.xchgTextures = {
+	{"skeletonsoldierkoscisty copy","SkeletonSoldierKoscisty2"},
+	{"skeletonsoldierkoscisty copy_add","SkeletonSoldierKoscisty2_add"},
+}
+
+o.s_SubClass.gibShader = "palskinned_3layers_bloody"
+o.s_SubClass.shader3Layers = true

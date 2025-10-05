@@ -1,0 +1,50 @@
+-- atak bliski, bez podchodzenia
+
+AiStates.die = {
+	name = "die",
+	timer = 260
+}
+
+function AiStates.die:OnInit(brain)
+	local actor = brain._Objactor
+	local aiParams = actor.AiParams
+
+	actor.deathtype=nil
+	actor.DeadAnimChance=0
+	actor:FullStop()
+	actor._DontCheckFloors = true
+	actor._disableRotateHead = true
+	actor.SetIdle = empty
+	local att = actor.s_SubClass.Deaths
+	if actor.OnDieAnim then
+		actor:OnDieAnim()
+	end
+	ENTITY.PO_SetCollisionGroup(actor._Entity, ECollisionGroups.RagdollSpecial)
+	MDL.SetRagdollCollisionGroup(actor._Entity, ECollisionGroups.RagdollSpecial)
+	actor:ForceAnim(att[math.random(1,table.getn(att))], false)
+	self.active = true
+end
+
+function AiStates.die:OnUpdate(brain)
+	self.timer = self.timer-1
+	local actor = brain._Objactor
+	if not actor._isAnimating or self.timer < 1 then
+		self.active = false
+		self:OnRelease(brain)
+	end
+end
+
+function AiStates.die:OnRelease(brain)
+	local actor = brain._Objactor
+	actor._deathDone = true
+	actor.DeathTimer = 1
+	actor.EnableRagdoll = empty
+	actor.Immortal = false
+	local damage = actor.Health + 2
+	if damage < 2 then damage = 2 end
+	actor:OnDamage(damage,nil,AttackTypes.OutOfLevel)
+end
+
+function AiStates.die:Evaluate(brain)
+	return 0.95
+end

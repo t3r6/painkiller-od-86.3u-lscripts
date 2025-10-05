@@ -1,0 +1,49 @@
+o.s_SubClass.SoundsDefinitions = {
+	dist1 = 100,
+	dist2 = 300,
+	wheel1 = {
+		samples = {'guard_wheel1','guard_wheel2'}
+	},
+	hand_groundhit = {
+		samples = {'guard_walk_hand1','guard_walk_hand2','guard_walk_hand3'}
+	},
+	wheel2 = {
+		samples = {'guard_wheel3','guard_wheel4'}
+	},
+	onAttackOnce = {
+		samples = {'guard_halt1'}
+	},
+	atak_voice2 = {
+		samples = {'guard_angry1','guard_angry2'}
+	},
+	atak_voice1 = {
+		samples = {'guardian_atvo1','guardian_atvo2','guardian_atvo3'},
+		dist2 = 400
+	},
+	atak2_voice = {
+		samples = {'quard_at2_voice'}
+	},
+	atak1 = {
+		samples = {'guard_at1','guard_at2'}
+	},
+	atak2 = {
+		samples = {'guard_at_hands'}
+	},
+	turn_voice = {
+		samples = {'$/actor/alastor/alastor_attack1-prepare','guard_rotate_voice2','guard_rotate_voice3'}, --'guard_rotate_voice1'
+		playChance = 0.75
+	},
+	idle_sound = {
+		samples = {'guard_idle1','guard_idle2'},
+		playChance = 0.75
+	},
+	death = {
+		samples = {"guard_death1","guard_death2","guard_death3"}
+	},
+	hurt = {
+		samples = {'guard_hit1','guard_hit2','guard_hit3'}
+	},
+	angry = {
+		samples = {'guard_angry1','guard_angry2'}
+	}
+}

@@ -1,0 +1,8 @@
+o.s_SubClass.SoundsDefinitions.effort = {
+	samples = {'amp_walk_knee_effort1','amp_walk_knee_effort3'},
+	dist1 = 4,
+	dist2 = 30
+}
+
+o.s_SubClass.SoundsDefinitionsBindings.lezenie_idle = nil
+o.s_SubClass.SoundsDefinitionsBindings.lezenie_idle1 = nil

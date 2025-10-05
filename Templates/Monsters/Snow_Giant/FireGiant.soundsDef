@@ -1,0 +1,85 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/Gladiator/",
+	fireattack1 = {
+		samples = {'$/actor/mw_firespectre/firespectre_handhit'},
+		dist1 = 40,
+		dist2 = 100
+	},
+	fireattack2 = {
+		samples = {'$/doors/firetrap-stop'},
+		dist1 = 40,
+		dist2 = 100
+	},
+	step1 = {
+		path = "actor/blackdemon/",
+		samples = {'bdemon_krokl'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	step2 = {
+		path = "actor/blackdemon/",
+		samples = {'bdemon_krokp'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	onAttackOnce = {
+		samples = {'bdemon_halt1','bdemon_halt2'},
+		dist1 = 30,
+		dist2 = 80
+	},
+	atak = {
+		samples = {'bdemon_atak1','bdemon_atak2','bdemon_atak3'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	swish = {
+		samples = {'$/actor/leper/leper_swish1'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	swish2 = {
+		path = "actor/Psycho_elektro/",
+		samples = {'psycho_swish2'},
+		dist1 = 10,
+		dist2 = 20
+	},
+	groundhit = {
+		path = "actor/mw_snowgiant/",
+		samples = {"snowgiant_groundhit"}
+	},
+	bodyfalls = {
+		path = "actor/zombie_soldier/",
+		samples = {"zombs_bodyfalls1","zombs_bodyfalls2"},		dist1 = 20,
+		dist2 = 80
+	},
+	weaponlost = {
+		path = "actor/mw_snowgiant/",
+		samples = {"snowgiant_weapon-lost1","snowgiant_weapon-lost2"},
+		dist1 = 20,
+		dist2 = 80
+	},
+	attackAmbient = {
+		samples = {'bdemon_attackscream1','$/actor/blackdemon/bdemon_attackscream2','bdemon_attackscream3'},
+		dist1 = 20,
+		dist2 = 80
+	},
+	death = {
+		samples = {"bdemon_death1","bdemon_death2","bdemon_death3"},
+		dist1 = 40,
+		dist2 = 120
+	},
+	damage = {
+		path = "actor/blackdemon/",
+		samples = {"bdemon-hand-hit"}
+	},
+	hurt = {
+		samples = {'bdemon_hit1','bdemon_hit2','bdemon_hit3','$/actor/blackdemon/bdemon_hit4'},
+		dist1 = 20,
+		dist2 = 80
+	},
+	angry = {
+		samples = {'bdemon-angry1','bdemon_halt2'},
+		dist1 = 30,
+		dist2 = 70
+	}
+}

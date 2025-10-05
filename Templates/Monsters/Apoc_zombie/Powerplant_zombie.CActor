@@ -1,0 +1,17 @@
+o.BaseObj = "Apoc_zombie_V2.CActor"
+--[[
+o.s_SubClass.GibEmitters = {
+	{"n_p_biodro","FX_gib_blood_green",-1},
+	{"n_l_biodro","FX_gib_blood_green",1},
+	{"r_L_bark","FX_gib_blood_green",-1},
+	{"r_P_bark1","FX_gib_blood_green",1},
+	{"r_P_bark_root1","FX_gib_blood_green",1},
+	{"r_L_bark_root","FX_gib_blood_green",-1},
+	{"k_szyja","FX_gib_blood_green",-1}
+}
+
+o.s_SubClass.BloodFX = "GBlood.CItem"
+o.s_SubClass.BodyBloodFX = "BodyBlood_green"
+o.s_SubClass.reverseGibFX = "gibExplosionGreen"
+o.s_SubClass.gibFX = "gibExplosionGreen"
+]]

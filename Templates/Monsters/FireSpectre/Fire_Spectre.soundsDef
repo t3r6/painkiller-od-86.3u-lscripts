@@ -1,0 +1,64 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_firespectre/",
+	idlez = {
+		samples = {'firespectre_idle1','firespectre_idle2','firespectre_idle3'},
+		dist1 = 10,
+		dist2 = 30,
+		playChance = 0.33
+	},
+	at1 = {
+		samples = {'firespectre_at1','firespectre_at2'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	at3 = {
+		samples = {'firespectre_at3','firespectre_at4'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	swish = {
+		samples = {'firespectre_swish'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	swish2 = {
+		samples = {'firespectre_swish2'},
+		dist1 = 10,
+		dist2 = 30
+	},
+--[[step1 = {
+		samples = {'firespectre_step1'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	step2 = {
+		samples = {'firespectre_step2'},
+		dist1 = 10,
+		dist2 = 30
+	},]]
+	onAttackOnce = {
+		samples = {"firespectre_halt1", "firespectre_halt2"},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.33
+	},
+	expl = {
+		path = "actor/Psycho_elektro/",
+		samples = {"psycho_explode","psycho_explode2"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	death = {
+		samples = {"firespectre_death"},
+		dist1 = 16,
+		dist2 = 60
+	},
+    damage = {
+		samples = {"firespectre_handhit"}
+    },
+    hurt = {
+		samples = {"firespectre_hit1","firespectre_hit2","firespectre_hit3","firespectre_hit4"},
+		dist1 = 16,
+		dist2 = 60
+	}
+}

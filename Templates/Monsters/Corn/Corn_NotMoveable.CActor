@@ -1,0 +1,9 @@
+o.BaseObj = "Corn_ThrowsStraight.CActor"
+o.NeverMove = true
+o.AiParams.aiGoals = {"idle","FarAttack"}
+
+o.AiParams.throwVelocity = 45
+o.AiParams.throwAngularVelocitySpeed = 10
+
+o.AiParams.alwaysSee = true
+o._DontCheckFloors = true

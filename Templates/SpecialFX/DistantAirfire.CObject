@@ -1,0 +1,13 @@
+o._fx = "AirCombat"
+o.Radius = 10.8
+
+o.initDistance = 10
+
+function o:Update(delta)
+	if math.random(100) < 2 then
+		local scales = {0.1, 0.2, 0.2,0.3,0.3,0.4,0.5,0.5,0.4,0.2}
+		local rnd = self.Radius
+ 		AddPFX(self._fx, scales[math.random(1,9)], Vector:New(self.Pos.X + FRand(-rnd, rnd), self.Pos.Y + FRand(-rnd, rnd), self.Pos.Z + FRand(-rnd, rnd)))
+	end
+end
+

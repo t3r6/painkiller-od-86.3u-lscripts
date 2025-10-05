@@ -1,0 +1,13 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_scarecrow/",
+	wirl_loop = {
+		samples = {"wirl_loop"},
+		dist1 = 10,
+		dist2 = 50
+	},
+	wirl_out = {
+		samples = {"wirl_out"},
+		dist1 = 10,
+		dist2 = 50
+	}
+}

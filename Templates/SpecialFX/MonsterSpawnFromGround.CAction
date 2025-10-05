@@ -1,0 +1,15 @@
+-- from ground
+o.Sequence = {
+	{"Object:'FX_sground.CActor',false,px,py-1,pz,p.angle"},
+	{'AI:p,false'},
+	{"PSnd:'misc/spawn_ground',20,30"},
+	{'Anim:p,"enter",false,0'},
+	{'EnableDraw:p,true'},
+	{"WaitForAnim:p"},
+	{'AI:p,true'}
+}
+
+function o:OnPrecache()
+	Cache:PrecacheActor("FX_sground.CActor")
+	Cache:PrecacheSounds('misc/spawn_ground')
+end

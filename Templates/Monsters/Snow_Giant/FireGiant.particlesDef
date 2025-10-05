@@ -1,0 +1,57 @@
+o.s_SubClass.ParticlesDefinitions = {
+	flame = {
+		pfx = "Fire_Giant_Flame",
+		scale = 1,
+		joint = "Weapon",
+		offset = Vector:New(2.1,0,0)
+	},
+	blast = {
+		pfx = "arrow_hitground",
+		scale = 1,
+		joint = "RightHandMiddle1",
+		offset = Vector:New(-0.9,-1,1.6)
+	},
+	fire = {
+		pfx = "firework_explo",
+		scale = 1,
+		joint = "RightHandMiddle1",
+		offset = Vector:New(0,2,0.1)
+	},
+
+	bodyfire = {
+		pfx = "Fire_Giant_Flame2",
+		scale = 1,
+		joint = "k_szyja",
+		offset = Vector:New(0,0,0)
+	},
+	rhfire = {
+		pfx = "Fire_Giant_Flame2",
+		scale = 1,
+		joint = "RightHand",
+		offset = Vector:New(0,0,0)
+	},
+	lhfire = {
+		pfx = "Fire_Giant_Flame2",
+		scale = 1,
+		joint = "LeftHand",
+		offset = Vector:New(0,0,0)
+	},
+	walkl = {
+		pfx = "FX_rexplode1",
+		scale = 0.06,
+		joint = "s_l_kostka",
+		offset = Vector:New(-0.6,0,1.1)
+	},
+	walkr = {
+		pfx = "FX_rexplode1",
+		scale = 0.06,
+		joint = "s_p_kostka",
+		offset = Vector:New(0.6,0,0.9)
+	},
+    hitHammer = {
+        pfx = "monsterweap_hitground",
+        scale = 0.2
+    }
+}
+
+

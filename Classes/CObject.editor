@@ -1,0 +1,34 @@
+CObject.s_Editor = {
+    ["Actions.OnPlay.[new]"]   = { "TextEdit" },
+    ["Actions.OnKill.[new]"]   = { "TextEdit" }
+}
+--============================================================================
+function CObject:Rescale(factor)
+    if self.Pos then self.Pos:MulByFloat(factor) end
+end
+--============================================================================
+CObject._AddToTables = CObject.AddToTables
+function CObject:AddToTables()
+	self:_AddToTables()
+
+	if self.EditRender then
+		Editor.EditRenderList.Rest:Add(self)
+	end
+
+	if self.EditTick then
+		Editor.EditTickList.Rest:Add(self)
+	end
+end
+--============================================================================
+CObject._RemoveFromTables = CObject.RemoveFromTables
+function CObject:RemoveFromTables()
+	self:_RemoveFromTables()
+
+	if self.EditRender then
+		Editor.EditRenderList.Rest:FastRemove(self)
+	end
+
+	if self.EditTick then
+		Editor.EditTickList.Rest:FastRemove(self)
+	end
+end

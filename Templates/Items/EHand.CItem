@@ -1,0 +1,20 @@
+o.Mesh = "torn_handShape"
+o.Pack = "P_Bloody_Hand.dat"
+o.Scale = 0.28
+o.Mass = 100
+o.IsOrganic = true
+
+--============================================================================
+function EHand:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMesh,nil,ECollisionGroups.FromMesh)
+	self.timer = 100
+end
+--============================================================================
+function EHand:OnUpdate()
+	if self.timer then
+		self.timer = self.timer - 1
+		if self.timer < 0 then
+			GObjects:ToKill(self)
+		end
+	end
+end

@@ -1,0 +1,4 @@
+o._AddToTables = o.AddToTables
+o.AddToTables = CActor.AddToTables
+o._RemoveFromTables = o.RemoveFromTables
+o.RemoveFromTables = CActor.RemoveFromTables

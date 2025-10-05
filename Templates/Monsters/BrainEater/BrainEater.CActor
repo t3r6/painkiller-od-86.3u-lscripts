@@ -1,0 +1,185 @@
+o.Model = "brainEater"
+o.Scale = 1.2
+o.CreatePO = true
+o.Health = 129
+o.WalkSpeed = 1
+o.RunSpeed = 1.1
+o.RotateSpeed = 10
+o.Animation = "idle"
+o.enableGibWhenHPBelow = -39
+o.throwHeart = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 100
+}
+
+o.s_SubClass = {
+	rotateHead = 0.5,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.14,
+	rotateHeadRight = Vector:New(-1.0, -1.0, -1.0),
+	rotateHeadLeft =  Vector:New(-0.5, -1.0, -1.0),
+	rotateHeadCoords = Vector:New(2, 3, 2),
+	rotateHeadCoordsAdd = Vector:New(2.0, 0, 0),
+
+	Animations = {
+		idle = {1.0,false,{
+			{0.0,'PlaySoundHit',"idle"}
+		}},
+		idle1 = {1.0,false,{
+			{0.0,'PlaySoundHit',"idle"}
+		}},
+		walk = {1.0,true,{
+			{0.3,'PlaySoundHitBinded',"idle"},
+			{0.65,'PlaySound',"step1"},
+			{0.65,'FootFX','r_toe_tip'},
+			{1.1,'PlaySound',"step2"},
+			{1.1,'FootFX','l_toe_tip'}
+		}},
+		run = {1.2,true,{
+			{0.2,'PlaySoundHitBinded',"idle"},
+			{0.6,'PlaySound',"step1"},
+			{0.2,'PlaySound',"step2"},
+			{0.45,'FootFX','r_toe_tip'},
+			{0.8,'FootFX','l_toe_tip'}
+		}},
+		attack1 = {1.5,false,{
+			{0.2,'PlaySoundHit',"atak_short"},
+			{0.3,'PlaySound',"swish2"},
+			{0.7,'PlaySound',"swish1"},
+			{0.0,'BindTrails'},
+			{0.4,'damage'},
+			{0.8,'damage'},
+			{1.2,'EndTrails'}
+		}},
+		attack2 = {1.5,false,{
+			{0.2,'PlaySoundHit',"atak_short"},
+			{0.3,'PlaySound',"brainsfx"},
+			{0.1,'PlaySound',"swish2"},
+			{0.1,'PlaySound',"swish1"},
+			{0.0,'BindTrails2'},
+			{0.2,'damage'},
+			{1.0,'EndTrails'}
+		}},
+		attack3 = {1.7,false,{
+			{0.2,'PlaySoundHit',"atak_long"},
+			{1.2,'ThrowImmid'}
+		}},
+		hit1 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hitsound"}
+		}},
+		hit2 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hitsound"}
+		}},
+		enter = {1.5,false},
+		enter1 = {1.5,true}
+	},
+
+	Ambients = {"idle","idle1"},
+	NearAttacks = {"attack1","attack2"},
+	Hits = {"hit1","hit2"},
+
+	DeathJoints = {
+		'l_toe','r_toe','l_leg','r_leg',
+		'l_upleg','r_upleg','r_l_bark','r_r_bark',
+		'l_hand','r_hand','l_nipper','r_nipper',
+		'k_ogo','k_szyja','d_tentacle6','r_tentacle6','l_tentacle6'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = { -- joint, {sounds}, blood
+			{"k_szyja", "bodyfalls", true},
+			{"r_forearm", "bodyfalls", true},
+			{"l_forearm", "bodyfalls", true},
+			{"l_nipper", "bodyfalls", true},
+			{"r_nipper", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosionGreen",
+	GibEmitters = {
+		{"l_upleg","FX_gib_blood_green",-1},
+		{"r_upleg","FX_gib_blood_green",1},
+		{"r_l_bark","FX_gib_blood_green",-1},
+		{"r_r_bark","FX_gib_blood_green",1},
+		{"l_nipper_arm","FX_gib_blood_green",-1},
+		{"r_nipper_arm","FX_gib_blood_green",1},
+		{"k_szyja","FX_gib_blood_green",-1}
+	},
+	gibShader = "palskinned_gbloody",
+	BloodFX = "GBlood.CItem",
+	BodyBloodFX = "BodyBlood_green",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", "gibSplash", true},
+			{"r_r_bark", "gibSplash", true},
+			{"l_nipper_arm", "gibSplash", true},
+			{"r_nipper_arm", "gibSplash", true},
+			{"l_upleg", "gibSplash", true},
+			{"r_upleg", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_szyja", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","throw","attack"},
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 15,
+	attackRange = 2.5,
+	attackRangeAngle = 120,
+	hearing = 1.5,
+	perception = 2.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.4,
+	stopAfterWalkingTime = {30,90},
+
+	walkStep = 5.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 10,
+	moveDisplacement = 2.0,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 100,
+
+	updateSpeed = 0.1,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	ThrowableItem = "saliva.CItem",
+	throwItemBindTo = "probe",
+	throwAnim = "attack3",
+	throwAmmo = 99999,
+	throwRangeMin = 6,
+	throwRangeMax = 35,
+	minDelayBetweenThrow = 4,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwAngle = 10,
+	throwVelocity =  50,
+	throwDistMinus = -1.0,			-- <0 celuje za gracza, 0> przed gracza
+
+	findPathSpeed = 0.07
+}

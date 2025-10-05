@@ -1,0 +1,7 @@
+o.BaseObj = "lavaRain.CObject"
+o.ItemScales = {2.4,1.8,2.00,2.3,2.4,2.1,2.5,2.9,2.4,2.4}
+o.ItemTemplate = "lavaRainRiot_item.CItem"
+o.Chance = 0.3
+o.Time = 300
+
+o.initDistance = 220

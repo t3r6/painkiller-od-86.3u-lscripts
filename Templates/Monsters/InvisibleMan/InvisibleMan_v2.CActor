@@ -1,0 +1,19 @@
+o.BaseObj = "InvisibleMan.CActor"
+o.Health = 149
+
+function o:OnCreateEntity()
+	MDL.SetMeshVisibility(self._Entity, "jeans_hole_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "L_shoeShape", false)
+	MDL.SetMeshVisibility(self._Entity, "Jacket_2sidedShape", false)
+	self:BindFX("invisible_cigar",0.25,"head",-0.08,-0.08,0.23)
+end
+
+function o:CustomOnGib()
+	MDL.SetMeshVisibility(self._Entity, "L_shoeShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface13_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface15_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface16_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface5_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface6_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface7_2sidedShape", false)
+end

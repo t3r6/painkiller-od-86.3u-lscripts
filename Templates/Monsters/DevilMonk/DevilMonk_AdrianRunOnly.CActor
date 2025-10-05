@@ -1,0 +1,17 @@
+o.BaseObj = "DevilMonk.CActor"
+o.RunSpeed = 1.32
+o.NeverRun = false
+
+o.AiParams.viewDistance = 30
+o.AiParams.viewAngle = 170
+
+o.AiParams.weaponDamage = 35
+o.AiParams.attackRange = 4
+o.AiParams.hearing = 1.5
+
+o.AiParams.moveDisplacement = -1
+
+o.AiParams.guardAngle = {}
+    
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true

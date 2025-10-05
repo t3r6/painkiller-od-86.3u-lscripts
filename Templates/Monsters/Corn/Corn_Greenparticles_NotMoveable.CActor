@@ -1,0 +1,27 @@
+o.BaseObj = "Corn_NotMoveable.CActor"
+o.Health = 129
+
+o.s_SubClass.GibEmitters = {
+	{"n_p_biodro","FX_gib_blood_green",-1},
+	{"n_l_biodro","FX_gib_blood_green",-1},
+	{"r_L_bark","FX_gib_blood_green",-1},
+	{"r_P_bark1","FX_gib_blood_green",1},
+	{"k_ramiona","FX_gib_blood_green",1},
+	{"root","FX_gib_blood_green",-1},
+	{"k_szyja","FX_gib_blood_green",-1}
+}
+
+o.s_SubClass.BloodFX = "GBlood.CItem"
+o.s_SubClass.BodyBloodFX = "BodyBlood_green"
+o.s_SubClass.gibFX = "gibExplosionGreen"
+o.s_SubClass.gibShader = "palskinned_3layers_gbloody"
+o.s_SubClass.shader3Layers = true
+
+o.s_SubClass.xchgTextures = {
+	{"bulwa","green_corn"},
+	{"bulwa_add","green_corn_add"}
+}
+
+o.s_SubClass.ParticlesDefinitions.death.pfx = "DevilKosaKula"
+
+o.AiParams.ThrowableItem = "GreenCornThrowable.CItem"

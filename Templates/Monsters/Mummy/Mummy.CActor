@@ -1,0 +1,217 @@
+o.Model = "mummy"
+o.WalkSpeed = 1.3
+o.RunSpeed = 1
+o.CreatePO = true
+o.Scale = 1.2
+o.Health = 155
+o.RotateSpeed = 6
+o.NeverRun = false
+o.throwHeart = true
+o.enableGibWhenHPBelow = -23
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 120
+}
+
+o.s_SubClass = {
+	rotateHead = 3.1415 * 0.29,
+	rotateHeadBone = "neck",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-1.0, 0.0, -1.0),
+	rotateHeadLeft =  Vector:New(0.0, 0.0, -1.0),
+	rotateHeadCoords = Vector:New(2, 1, 3),
+	rotateHeadCoordsAdd = Vector:New(0, 0.5, 0),
+
+	Animations = {
+		i1a = {0.7,false},			-- speed, movingcurve, events
+		i1b = {0.7,false, {
+			{0.65,'FootFX','l_ring_1'}
+		}},
+		idle = {0.7,false},
+		walk = {1,true, {
+			{0.0,'PlaySoundHitBinded',"walkvoice"},
+			{0.55,'PlaySound',"step1"},
+--			{0.65,'FootFX','r_toe'},
+			{0.07,'PlaySound',"step2"},
+--			{0.07,'FootFX','l_toe'}
+		}},
+		run	= {1.2,true, {
+			{0.0,'PlaySoundHitBinded',"walkvoice"},
+			{0.44,'PlaySound',"step1"},
+			{0.65,'FootFX','r_toe'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','l_toe'}
+		}},
+		a1a  = {1.1,true, {
+			{0.0,'PlaySoundHit',"atak"},
+			{0.2,'PlaySound',"swish1"},
+			{0.2,'PlaySound',"flame_swish"},
+			{0.7,'damage',nil,nil,'fireDamage'},
+			{0.9,'PlaySound',"swish1"},
+			{0.9,'PlaySound',"flame_swish"},
+			{1.2,'damage',nil,nil,'fireDamage'},
+			{0.8,'PlaySoundHit',"atak"}
+		}},
+		a1b  = {1.2,true, {
+			{0.0,'PlaySoundHit',"atak"},
+			{0.2,'PlaySound',"swish1"},
+			{0.2,'PlaySound',"flame_swish"},
+			{0.7,'damage',nil,nil,'fireDamage'},
+			{0.9,'PlaySound',"swish1"},
+			{1.3,'damage'},
+			{0.8,'PlaySoundHit',"atak"}
+		}},
+		a1c  = {1.0,true, {
+			{0.5,'Flame'},
+			{0.5,'PlaySoundGrouped',"at3voice","scream"},
+			{1.0,'PlaySoundHit',"mummy_sound"},
+			{0.9,'CheckDamageFromFlame'},
+			{1.2,'CheckDamageFromFlame'},
+			{1.5,'CheckDamageFromFlame'},
+			{1.9,'CheckDamageFromFlame'},
+			{2.2,'CheckDamageFromFlame'},
+			{2.4,'CheckDamageFromFlame'},
+			{2.7,'CheckDamageFromFlame'},
+			{2.4,'EndFlame'}
+		}},
+		h1a = {1.3, false, {
+			{0.0,'EndFlame'},
+			{0.0,'StopSoundGrouped',"scream"},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		h1b = {1.5, false, {
+			{0.0,'EndFlame'},
+			{0.0,'StopSoundGrouped',"scream"},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.0, false, {
+			{0.0,'StopSoundGrouped',"scream"},
+			{0.5,'PlaySoundHit',"$/actor/deaths/mummy_death"}
+		}},
+		death2 = {1.0, false, {
+			{0.0,'StopSoundGrouped',"scream"},
+			{0.5,'PlaySound',"$/actor/falls/fall5"},
+			{0.8,'PlaySound',"$/actor/falls/fall4"}
+		}}
+	},
+
+	Ambients = {"idle","i1a","i1b"},
+	NearAttacks = {"a1a","a1b"},
+	Hits = {"h1a","h1b"},
+	Deaths = {"death1", "death2"},
+
+	notBleedingJoints = {
+		weapon = true
+	},
+
+	DeathJoints = {
+		'l_foot','r_foot','l_leg','r_leg',
+		'r_l_bark','r_p_bark','l_hand','r_hand',
+		'root','k_zebra','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 3.0,
+		MinTime = 0.7,
+		Bones = {
+			{"head", "bodyfalls", false},		-- joint, {sounds}, blood
+			{"r_shoulder", "bodyfalls", false},
+			{"l_shoulder", "bodyfalls", false},
+			{"weapon", "weaponlost", false}
+		}
+	},
+	CollidableRagdoll = false,
+
+	GibExplosionStrength = 10000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "mumrozpad",
+	GibEmitters = {
+		{"neck","mumrozpad",-1},
+		{"root","mumrozpad",-1},
+		{"l_forearm","mumrozpad",-1},
+		{"r_forearm","mumrozpad",1},
+		{"l_hand","mumrozpad",-1},
+		{"r_up_leg","mumrozpad",1},
+		{"l_up_leg","mumrozpad",1}
+	},
+	gibShader = "",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", nil, true},
+			{"r_p_bark", nil, true},
+			{"l_up_leg", nil, true},
+			{"r_up_leg", nil, true},
+			{"k_zebra", nil, true},
+			{"neck", nil, true},
+			{"weapon", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+o.flame_FX = "Mummy_flame"
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","flee","FarAttack","closeAttack"},
+
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 20,
+	attackRange = 4,
+	attackRangeAngle = 100,
+	hearing = 1.0,
+	perception = 1.0,
+	changePosAfterFire = 0.4,
+
+	guardAngle = {-120,120},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {90,120},
+
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.04,
+	escapeTime = 60,
+
+	updateSpeed = 0.6,
+	alwaysSee = false,
+	huntPlayer = true,
+
+	delayBetweenAttacks = 15,
+	weapon = {
+		maxDist = 10.0,
+		minDist = 4,
+		maxYaw = 60,
+		maxPitch = 45
+	},
+
+	FarAttacks = {"a1c"},
+
+	weaponBindPos = "neck",					-- skad wylatuja pociski (i Particle)
+	weaponBindPosShift = Vector:New(0.0,0.4,0.0),
+	weaponBindRot = Vector:New(2.2,-0.8,1.0),
+
+	flameRange = 10.0,
+	flameDamage = 10.0,
+
+	disableEscapeWhenTooClose = true,
+	doNotBreakFarAttack = true,
+
+	NearAttack_Priority = 1,
+	FarAttack_Priority = 0.6
+}

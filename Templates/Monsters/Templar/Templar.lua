@@ -1,0 +1,72 @@
+function Templar:OnInitTemplate()
+    self:SetAIBrain()
+end
+
+function Templar:CustomOnDamage(he,x,y,z,obj, damage, type, nx, ny, nz)
+    if type == AttackTypes.Demon then
+        return false
+    end
+
+    if he then
+        local t,e,j = PHYSICS.GetHavokBodyInfo(he)
+        local jName = MDL.GetJointName(e,j)
+		local s = self.s_SubClass
+		if s.notBleedingJoints[jName] then
+			if jName == "shield" then
+				if HasShieldFX[type] then
+					self:PlaySound({"$/actor/maso/maso_hit_impact1","$/actor/maso/maso_hit_impact2"},22,52,nil,nil,x,y,z)
+				end
+			end
+			local s = s.ParticlesDefinitions.hitShield
+			local q
+			if nz then
+				q = Quaternion:New_FromNormal(-nx,-ny,-nz)
+			end
+			AddPFX(s.pfx,s.scale,Vector:New(x,y,z),q)
+			return true
+		end
+	else
+		if type == AttackTypes.Physics then
+			return false
+		end
+		if x and type == AttackTypes.Rocket then
+			local x1,y1,z1 = self:GetJointPos("root")
+			local dist = Dist3D(x,y,z,x1,y1,z1)
+			Game:Print("odleglosc wybuchu od jointa : "..dist.." "..damage)
+			if dist < 1.5 then
+				damage = damage * (15/10 - dist)*10/15
+				return false, damage
+			end
+		end
+	end
+	return false
+end
+
+function o:CustomOnDeathDamage(he,x,y,z,obj, damage, type, nx, ny, nz)
+    if he then
+        local t,e,j = PHYSICS.GetHavokBodyInfo(he)
+        local jName = MDL.GetJointName(e,j)
+		local s = self.s_SubClass
+		if s.notBleedingJoints[jName] then
+			if jName == "shield" then
+				if HasShieldFX[type] then
+					self:PlaySound({"$/actor/maso/maso_hit_impact1","$/actor/maso/maso_hit_impact2"},22,52,nil,nil,x,y,z)
+				end
+			end
+			local s = s.ParticlesDefinitions.hitShield
+			local q
+			if nz then
+				q = Quaternion:New_FromNormal(-nx,-ny,-nz)
+			end
+			AddPFX(s.pfx,s.scale,Vector:New(x,y,z),q)
+			return true
+		end
+	end
+end
+
+function Templar:OnThrow(x,y,z)
+    local v = Vector:New(x,y,z)
+    v:Normalize()
+	local q = Quaternion:New_FromNormalX(v.X, v.Y, v.Z)
+    q:ToEntity(self._objTakenToThrow._Entity)
+end

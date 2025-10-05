@@ -1,0 +1,22 @@
+o.Model = "cannongunitem"
+o.Scale = 1
+o.DisabledInVoosh = true
+o.SlotIndex = 3
+o.RespawnTime = Cfg.WeaponRespawnTime
+o.Ammo =
+{
+	Cannonball = 5,
+	Minigun = 0
+}
+
+o.s_SubClass.SoundsDefinitions =
+{
+	path  = "weapons/machinegun/",
+	disablePitch = true,
+	pickup =
+	{
+		samples = {"take-rl"},
+		dist1 = 15,
+		dist2 = 50,
+	},
+}

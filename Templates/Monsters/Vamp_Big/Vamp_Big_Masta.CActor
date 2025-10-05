@@ -1,0 +1,20 @@
+o.BaseObj = "Vamp_Big.CActor"
+o.Health = 99999
+o.WalkSpeed = 1.1
+o.disableFreeze = true
+
+o.s_SubClass.SoundDir = "vamp_small"
+
+o.s_SubClass.NearAttacks = {"uppercut"}
+
+o.s_SubClass.xchgTextures = {
+	{"BIGVAMPtexture1","bigvamp_cat_bodyUGLY"},
+	{"BIGVAMPtexture1_add","bigvamp_cat_bodyUGLY_add"},
+	{"BIGVAMPtexture2","bigvamp_cat_headUGLY"},
+	{"BIGVAMPtexture2_add","bigvamp_cat_headUGLY_add"}
+}
+
+o.s_SubClass.gibShader = "palskinned_3layers_bloody"
+o.s_SubClass.shader3Layers = true
+
+o.AiParams.aiGoals = {"idle","attack","hunt","flee","hear"}

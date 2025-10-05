@@ -1,0 +1,11 @@
+o.BaseObj = "Nurse.CActor"
+
+o.s_SubClass.xchgTextures = {
+	{"sexy_nurse_tex","sexy_manager_tex"},
+}
+
+o.AiParams.alwaysSee = true
+
+function o:OnCreateEntity()
+	MDL.SetMeshVisibility(self._Entity, "polySurfaceShape1374", false)
+end

@@ -1,0 +1,176 @@
+o.Model = "demon_hand"
+o.CreatePO = true
+o.Scale = 1.65
+o.Health = 48
+o.RotateSpeed = 15
+o.NeverWalk = true
+o.RunSpeed = 1.05
+o.throwHeart = true
+o.Animation = "idle_default"
+o.enableGibWhenHPBelow = -32
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 140,
+	InertiaTensorMultiplier = 0.2
+}
+
+o.s_SubClass = {
+	xchgTextures = {
+		{"miecho_na_giby","slyz"}
+	},
+
+	rotateHead = 0.6,			-- zakres
+	rotateHeadBone = "eye1",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(0.0, -1.0, 1.0),
+	rotateHeadLeft =  Vector:New(0.0, -1.0, 1.0),
+	rotateHeadCoords = Vector:New(1, 2, 3),
+	rotateHeadCoordsAdd = Vector:New(0, 0, -0.5),
+
+	Animations = {
+		idle_default = {1.3, false},
+		run = {1.8, true, {
+			{1.0,'FootFX','thumb4'},
+			{1.0,'PlaySound',"step"},
+			{2.1,'FootFX','thumb4'},
+			{2.1,'PlaySound',"step"}
+		}},
+		attack1 = {1.3, false, {
+			{0.3,'PlaySoundHit',"flamevoice"},
+  			{0.4,'PlaySound',"swish"},
+			{0.5,'damage'}
+		}},
+		attack2 = {1.4, false,{
+			{0.0, 'Gloweye'},
+			{0.4,'PlaySound',"shot"},
+			{0.4, 'TakeToThrow'},
+			{0.5, 'ThrowTaken',nil,true},
+			{0.6,'PlaySound',"shot"},
+			{0.6, 'TakeToThrow'},
+			{0.7, 'ThrowTaken',nil,true},
+			{0.8,'PlaySound',"shot"},
+			{0.8,'PlaySoundHit',"grenadev"},
+			{0.8, 'TakeToThrow'},
+			{0.9, 'ThrowTaken',nil,true},
+			{1.0,'PlaySound',"shot"},
+			{1.0, 'TakeToThrow'},
+			{1.1, 'ThrowTaken',nil,true},
+			{1.1, 'Glowend'}
+		}},
+		hit1 = {1.6, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.6, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.6, false, {
+			{0.0,'BindFX','deathfx'},
+			{0.7,'PlaySound',"$/actor/falls/fall5"},
+			{1.8,'BindFX','deathexplode'},
+			{1.8,'PlaySoundHitBinded',"$/actor/deaths/deamonhand_vystrik"}
+		}},
+		death2 = {1.0, false, {
+			{0.0,'PlaySoundHitBinded',"$/actor/deaths/deamonhand_rotator"},
+			{0.7,'PlaySound',"$/actor/falls/fall8"},
+			{0.7,'PlaySound',"$/impacts/gib_small"}
+		}}
+	},
+
+	NearAttacks = {"attack1"},
+	Ambients = {"idle_default"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	DeathJoints = {
+		'wrist','forearm','arm','eyeball'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.0,
+		MinTime = 0.7,
+		Bones = {
+			{"root", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"forearm", "bodyfalls", true},
+			{"hand", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 9000,
+	GibExplosionRange = 3.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosionGreen",
+	GibEmitters = {
+		{"forearm","FX_gib_blood_green",-1},
+		{"hand","FX_gib_blood_green",-1},
+	},
+	gibShader = "palskinned_3layers_gbloody",
+	shader3Layers = true,
+	BloodFX = "GBlood.CItem",
+	BodyBloodFX = "BodyBlood_green",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"root", "gibSplash", true},
+			{"forearm", "gibSplash", true},
+			{"hand", "gibSplash", true}
+		}
+	}
+}
+
+o.shadow = 128
+o.flameDamage = 10
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear","throw"},
+	attackRange = 3.6,				-- zasieg bliskiego ataku
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 150,				-- kat widzenia
+	viewDistance360 = 6,			-- zasieg widzenia z katem widzenia 360 stopni
+
+	weaponDamage = 15,
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60}, -- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	changePosAfterFire = 0.2,		-- szansa, ze zmieni pozycje po strzale
+	delayBetweenAttacks = 0,
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.25,	-- szansa, ze monster ucieknie po strzale
+	escapeTime = 30,			-- typowy czas ucieczki
+
+	updateSpeed = 0.3,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	throwAnim = "attack2",
+	throwAmmo = 99999,
+	throwRangeMin = 3,
+	throwRangeMax = 22,
+	minDelayBetweenThrow = 2,
+	escapeAfterThrowTime = 40,		-- 0 - no escape
+	throwVelocity =  25,
+	throwDistMinus = 0.0,				-- < 0.0 celuje za gracza, > 0.0 przed gracza
+	throwMaxAngleYawDiff = 30.0,
+	throwAngularVelocitySpeed = 4.0,
+	ThrowableItem = "Eye.CItem",
+	throwItemBindTo = "eyeball",
+	throwItemBindToOffset = Vector:New(0,1,0)
+}

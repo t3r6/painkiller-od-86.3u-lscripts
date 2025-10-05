@@ -1,0 +1,5 @@
+o.BaseObj = "Overseer.CActor"
+o.MaxThrowCorpses = 2
+
+o.AiParams.throwChance = 50
+o.AiParams.notBreakAttackByThrow = true

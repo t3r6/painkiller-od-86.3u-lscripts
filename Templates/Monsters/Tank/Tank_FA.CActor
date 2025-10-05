@@ -1,0 +1,49 @@
+o.BaseObj = "Tank.CActor"
+o.Model = "tank_FA"
+o.IsBoss = true
+o.turretExplodeUp = 20
+o.Health = 3000
+o.disableNoAnimDetection = true
+o.ShotgunCheckAllPellets = false
+o.DeathTimer = 99999
+o.ToughOne = true
+o.ScreamDamage = 10
+
+o.s_SubClass = {
+    rotateHead = math.pi * 2.0,
+    rotateHeadBone = "root",
+    rotateHeadMaxSpeed = 0.02,
+    rotateHeadRight = Vector:New(-1, 0, 0),
+    rotateHeadLeft = Vector:New(-1, 0, 0),
+    rotateHeadCoords = Vector:New(2, 1, 1),
+
+    CollidableRagdoll = true,
+	Animations = {
+		idle   = {1.0,false}			-- speed, movingcurve, events
+    },
+
+    walk = {"idle"},
+	killJoint = "root",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"root", "weaponlost", false},
+			{"l_muzzle_base", "weaponlost", false},
+			{"r_muzzle_base", "weaponlost", false},
+			{"l_muzzle_tip", "weaponlost", false},
+			{"r_muzzle_tip", "weaponlost", false},
+			{"l_wheel", "weaponlost", false},
+			{"r_whell", "weaponlost", false}
+		}
+	}
+}
+
+o.AiParams.weaponBindPos1 = 'l_muzzle_tip'
+o.AiParams.weaponBindPosShift =  Vector:New(0,0,0)
+o.AiParams.weaponBindPos2 = 'r_muzzle_tip'
+o.AiParams.weaponRotPos = 'muzzles'
+
+o.AiParams.ThrowableItem = "TankMissile2.CItem"
+

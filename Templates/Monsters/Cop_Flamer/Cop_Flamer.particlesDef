@@ -1,0 +1,36 @@
+o.s_SubClass.ParticlesDefinitions = {
+	flame = {
+		pfx = "pochodnia",
+		joint = "joint8",
+		scale = 0.05,
+		offset = Vector:New(0,0,0.05)
+	},
+	warp = {
+		pfx = "flamewarp",
+		joint = "root",
+		scale = 0.3,
+		offset = Vector:New(0,0,0)
+	},
+	hitArmor = {
+        pfx = "monsterweap_hitground",
+        scale = 0.2
+	},
+	sparksTank = {
+		pfx = "Frankenstein_sparks",
+		scale = 0.2,
+	}
+}
+
+o.s_SubClass.BillBoard = {
+	template = "cop1.CBillboard",
+	joint = "bag",
+	scale = 0.3,
+	offset = Vector:New(-0.25,0.33,0),
+}
+
+o.s_SubClass.BillBoard2 = {
+	template = "cop2.CBillboard",
+	joint = "bag",
+	scale = 0.3,
+	offset = Vector:New(0.25,0.3,0),
+}

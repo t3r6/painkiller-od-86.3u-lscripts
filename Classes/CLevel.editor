@@ -1,0 +1,68 @@
+CLevel.s_Editor = {
+        Map                = { "BrowseEdit",  {"*.dat;*.mpk", "data\\maps\\",false} },
+        WayPointsMap       = { "BrowseEdit",  {"*.wpm;*.wps", "data\\maps\\",false} },
+        ["Music.Ambient.[new]"]  = { "BrowseEdit",  {"*.mp3", "data\\music\\",true} },
+        ["Music.Battle.[new]"]   = { "BrowseEdit",  {"*.mp3", "data\\music\\",true} },
+
+        FarClipPlane       = { "SpinEdit"  ,  {"%.0f", 0, 4096, 1} },
+
+        ["Fog.Mode"]       = { "ComboBox"  , {"No Fog|0", "Exp|1", "Exp2|2", "Linear|3"} },
+        ["Fog.Start"]      = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+        ["Fog.End"]        = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+        ["Fog.Density"]    = { "SpinEdit"  , {"%.3f", 0, 10, 0.001} },
+
+        ["Sky.Mode"]       = { "ComboBox"  , {"No Sky|0", "Normal|1"} },
+        ["Sky.RotSpeed"]   = { "SpinEdit"  , {"%.3f", 0, 10, 0.001} },
+        ["Sky.Pan1Speed"]  = { "SpinEdit"  , {"%.3f", 0, 10, 0.001} },
+        ["Sky.Pan2Speed"]  = { "SpinEdit"  , {"%.3f", 0, 10, 0.001} },
+        ["Sky.Scale"]      = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+        ["Sky.YOffset"]    = { "SpinEdit"  , {"%.1f", -1000, 1000, 0.1} },
+        ["Sky.Tile1"]      = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+        ["Sky.Tile2"]      = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+        ["Sky.Tex_Back"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["Sky.Tex_Cloud1"] = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["Sky.Tex_Cloud2"] = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["Sky.Tex_Mask"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+
+        ["SkyDome.Map"] = { "BrowseEdit",  {"*.dat;*.mpk", "data\\maps\\",false} },
+        ["SkyDome.LowQuality.Map"] = { "BrowseEdit",  {"*.dat;*.mpk", "data\\maps\\",false} },
+        ["SkyDome.LowQuality.Tex"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer1.Tex_Mask"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer1.Tex_LMap"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer1.Tex1"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer1.Tex2"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer2.Tex_Mask"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer2.Tex_LMap"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer2.Tex1"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer2.Tex2"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer3.Tex_Mask"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer3.Tex_LMap"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer3.Tex1"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer3.Tex2"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer4.Tex_Mask"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer4.Tex_LMap"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer4.Tex1"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+        ["SkyDome.Layer4.Tex2"]   = { "BrowseEdit", {"*.*", "data\\textures\\skies\\",true} },
+
+        ["CubeMap.Tex"]   = { "BrowseEdit", {"*.*", "data\\textures\\",true} },
+        ["NormalMap.Tex"]   = { "BrowseEdit", {"*.*", "data\\textures\\",true} },
+        ["DetailMap.Tex"]   = { "BrowseEdit", {"*.*", "data\\textures\\",true} },
+
+        Acoustics = { "ComboBox", {"Generic|0", "PaddedCell|1", "Room|2", "Bathroom|3",
+                                  "LivingRoom|4", "StoneRoom|5","Auditorium|6", "ConcertHall|7","Cave|8",
+                                  "Arena|9", "Hangar|10", "CarpetedHallway|11", "Hallway|12",	"StoneCorridor|13",
+                                  "Alley|14", "Forest|15", "City|16", "Mountains|17", "Quarry|18", "Plain|19",
+                                  "ParkingLot|20", "SewerPipe|21", "UnderWater|22", "Drugged|23", "Dizzy|24",
+                                  "Psychotic|25"}},
+        ["Acoustics.Room.Type"] = { "ComboBox", Acoustics.RoomTypes},
+        ["Acoustics.Player.Ground"] = { "ComboBox", Acoustics.GroundTypes}
+    }
+
+function CLevel:EditRender(delta)
+    if Editor.SelObj ~= self then  return end
+
+    if not Editor.EditLights then return end
+    local d = self.DirLight
+    local pos = OppositeToCamera()
+    R3D.DrawDirLight(d.Color:Compose(),pos.X, pos.Y, pos.Z,d.Dir.X,d.Dir.Y,d.Dir.Z)
+end

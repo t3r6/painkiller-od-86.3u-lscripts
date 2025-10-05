@@ -1,0 +1,21 @@
+o.s_SubClass.SoundsDefinitions =
+{
+    path = "weapons/EggBomb/",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+    egg_throw =
+    {
+        samples = {"throw1","throw2"}
+    },
+	egg_trigger =
+	{
+        samples = {"exp_trigger"}
+	},
+	egg_explosion =
+	{
+		dist1   = 30,
+		dist2   = 200,
+	    samples = {"egg_expl1","egg_expl2","egg_expl3"}
+	},
+}

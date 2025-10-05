@@ -1,0 +1,11 @@
+o.BaseObj = "DevilMonk_Slowdown.CActor"
+o.Model = "devilmonkv2"
+o.FX = 'DevilKosaKulablue'
+
+o.s_SubClass.gibShader = "palskinned_3layers_bloody"
+o.s_SubClass.shader3Layers = true
+
+o.s_SubClass.xchgTextures = {
+		{"DEVILMONKtexture3","DEVILMONK_v4"},
+		{"DEVILMONKtexture3_add","DEVILMONK_v4_add"}
+	}

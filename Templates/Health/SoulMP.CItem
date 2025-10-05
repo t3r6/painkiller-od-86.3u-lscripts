@@ -1,0 +1,158 @@
+SoulMP.Model = "Energy"
+SoulMP.Scale = 0.5
+SoulMP.takeDistance = 1.8
+SoulMP.HealthAdd = 15
+SoulMP.MaxLimit = 250
+SoulMP.TimeToLive = 30 * 30
+SoulMP.Team = 1
+o.s_SubClass ={}
+--============================================================================
+function SoulMP:OnPrecache()
+	Cache:PrecacheParticleFX("energy_red")
+	Cache:PrecacheParticleFX("energy_blue")
+
+	-- ###marek
+	local mdl = ENTITY.Create(ETypes.Model,"razorcubeitem","cache",0.01)
+	ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"crossbowitem","cache",0.03)
+    ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"cannongunitem","cache",0.03)
+    ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"bonegunitem","cache",0.03)
+    ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"eggbombitem","cache",0.02)
+    ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"hellbladeitem","cache",0.03)
+    ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"screameritem","cache",0.03)
+    ENTITY.Release(mdl)
+    mdl = ENTITY.Create(ETypes.Model,"ectoplasmeritem","cache",0.02)
+    ENTITY.Release(mdl)
+
+end
+--============================================================================
+function SoulMP:OnCreateEntity()
+    self:PO_Create(BodyTypes.Simple,1.2,ECollisionGroups.Particles)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false) -- moze to nie jest przyslane?
+    ENTITY.PO_SetFreedomOfRotation(self._Entity, EFreedomsOfRotation.Disabled) -- albo to ??
+	local param = "r"
+	if self.Team == 0 and MPCfg.GameMode == "Soul Reaper" then
+		param = "b"
+		ENTITY.SetSynchroString(self._Entity,"SoulMP.CItem:b")
+	else
+		ENTITY.SetSynchroString(self._Entity,"SoulMP.CItem")
+	end
+    ENTITY.EnableNetworkSynchronization(self._Entity,true,false)
+    self:Client_OnCreateEntity(self._Entity, param)
+    ENTITY.PO_SetMissile(self._Entity, MPProjectileTypes.Soul)
+end
+--============================================================================
+function SoulMP:Client_OnCreateEntity(entity, param)
+    gNrSoul = gNrSoul + 1
+    Log("SoulMP:Client_OnCreateEntity:"..gNrSoul.."\n")
+	if param == "b" then
+		self.Team = 0
+		BindFX(entity,"energy_blue",0.2,"e1")
+		BindFX(entity,"energy_blue",0.2,"e2")
+		BindFX(entity,"energy_blue",0.2,"e3")
+		BindFX(entity,"energy_blue",0.2,"e4")
+		BindFX(entity,"energy_blue",0.2,"e5")
+		BindFX(entity,"energy_blue",0.2,"e6")
+	else
+		self.Team = 1
+		BindFX(entity,"energy_red",0.2,"e1")
+		BindFX(entity,"energy_red",0.2,"e2")
+		BindFX(entity,"energy_red",0.2,"e3")
+		BindFX(entity,"energy_red",0.2,"e4")
+		BindFX(entity,"energy_red",0.2,"e5")
+		BindFX(entity,"energy_red",0.2,"e6")
+	end
+end
+--============================================================================
+function SoulMP:GetPlayerState(player)
+	self.WeaponSlot = player:GetCurWeaponSlotIndex()
+	self.Ammo = Clone(player.Ammo)
+	self.Client_SetWeaponModel(self._Entity,self.WeaponSlot)
+end
+gNrSoul = 0
+--============================================================================
+function SoulMP:Client_SetWeaponModel(entity,b)
+    Log("SoulMP:Client_SetWeaponModel:"..gNrSoul.."\n")
+    if entity == nil or entity == 0 then
+        return
+    end
+    local e = nil
+    if b == 1 then e = ENTITY.Create(ETypes.Model,"razorcubeitem","",0.01)
+    elseif b == 2 then e = ENTITY.Create(ETypes.Model,"bonegunitem","",0.1)
+    elseif b == 3 then e = ENTITY.Create(ETypes.Model,"cannongunitem","",0.1)
+    elseif b == 4 then e = ENTITY.Create(ETypes.Model,"crossbowitem","",0.1)
+    elseif b == 5 then e = ENTITY.Create(ETypes.Model,"screameritem","",0.02)
+    elseif b == 6 then e = ENTITY.Create(ETypes.Model,"hellbladeitem","",0.02)
+    elseif b == 7 then e = ENTITY.Create(ETypes.Model,"ectoplasmeritem","",0.03)
+    elseif b == 8 then e = ENTITY.Create(ETypes.Model,"eggbombitem","",0.02) end
+    MDL.SetAnim(entity,"idle2",true,1,0)
+    Quaternion:New_FromEuler(0,FRand(2 * math.pi),0):ToEntity(e)
+    local j = MDL.GetJointIndex(entity,"root")
+    ENTITY.RegisterChild(entity,e,true,j)
+    WORLD.AddEntity(e)
+end
+Network:RegisterMethod("SoulMP.Client_SetWeaponModel", NCallOn.AllClients, NMode.Reliable, "eb")
+--============================================================================
+function SoulMP:OnTake(player)
+   --Log("SoulMP:OnTake: "..player._Name.."\n")
+    if player.Health < self.MaxLimit then
+        player.Health = player.Health + self.HealthAdd
+        if player.Health > self.MaxLimit then player.Health = self.MaxLimit end
+    end
+    local a = self.Ammo
+	self.TakeFX(player.ClientID,player.Health,self.WeaponSlot,self.ClientID,self.Team,a.MiniGun,a.GreenGoo,a.Ectoplasm,a.DarkEnergy,a.BrokenSouls,a.BrainWorms,a.StickyBombs,a.Skulls,a.Heads,a.Arrows,a.StoneBullets,a.Cannonball,a.Bonegun)
+end
+--============================================================================
+function SoulMP:TakeFX(clientID,health,weaponSlot,deadID,team,aMiniGun,aGreenGoo,aEctoplasm,aDarkEnergy,aBrokenSouls,aBrainWorms,aStickyBombs,aSkulls,aHeads,aArrows,aStoneBullets,aCannonball,aBonegun)
+	local ps = Game.PlayerStats[clientID]
+	if ps then
+		local pe = ps._Entity
+		if not pe then return end
+		local player = EntityToObject[pe]
+		if player then
+			player.Health = health
+			if Game.NoAmmoLoss == false then
+				player.Ammo.MiniGun      = player.Ammo.MiniGun      + aMiniGun
+				player.Ammo.DarkEnergy   = player.Ammo.DarkEnergy   + aDarkEnergy
+				player.Ammo.GreenGoo   = player.Ammo.GreenGoo   + aGreenGoo
+				player.Ammo.Ectoplasm   = player.Ammo.Ectoplasm   + aEctoplasm
+				player.Ammo.BrokenSouls   = player.Ammo.BrokenSouls   + aBrokenSouls
+				player.Ammo.BrainWorms   = player.Ammo.BrainWorms   + aBrainWorms
+				player.Ammo.StickyBombs   = player.Ammo.StickyBombs   + aStickyBombs
+				player.Ammo.Skulls   = player.Ammo.Skulls   + aSkulls
+				player.Ammo.Heads   = player.Ammo.Heads   + aHeads
+				player.Ammo.Arrows   = player.Ammo.Arrows   + aArrows
+				player.Ammo.StoneBullets   = player.Ammo.StoneBullets   + aStoneBullets
+				player.Ammo.Cannonball   = player.Ammo.Cannonball   + aCannonball
+				player.Ammo.Bonegun   = player.Ammo.Bonegun   + aBonegun
+
+				player:CheckMaxAmmo()
+			end
+			player._healthDecCnt = 0
+			player.EnabledWeapons[weaponSlot] = CPlayer.EnabledWeapons[weaponSlot]
+			if player == Player then
+				player:Client_OnTakeWeapon(weaponSlot)
+				player:PickupFX()
+			end
+		end
+		if MPCfg.GameMode == "Soul Reaper" then
+			if ps.Team ~= team then
+				CPlayer:Common_UpdateStats(false,deadID,clientID,AttackTypes.SoulReaper,1)
+			end
+			if team == 0 then
+				Templates["SoulMP.CItem"]:SndEnt("pickup_blue",pe)
+			else
+				Templates["SoulMP.CItem"]:SndEnt("pickup_red",pe)
+			end
+		else
+			Templates["SoulMP.CItem"]:SndEnt("pickup",pe)
+		end
+	end
+end
+Network:RegisterMethod("SoulMP.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "bubbbuuuuuuuuuuuuu")
+--============================================================================

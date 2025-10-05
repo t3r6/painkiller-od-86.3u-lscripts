@@ -1,0 +1,68 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_scarabeus/",
+	hit = {
+		path = "actor/mw_giant_scorpion/",
+		samples = {"scor_hit1","scor_hit2","scor_hit3"}, --"scarabeus_hit1","scarabeus_hit2","scarabeus_hit3"
+		dist1 = 5,
+		dist2 = 50
+	},
+	step = {
+		path = "actor/mw_braineater/",
+		samples = {"brain_krok1","brain_krok2","brain_krok3"}, --"scarabeus_krok1","scarabeus_krok2","scarabeus_krok3"
+		dist1 = 4,
+		dist2 = 30
+	},
+	scar_jump = {
+		path = "actor/mw_giant_scorpion/",
+		samples = {"scor_jump"}, --"scarabeus_jump"
+		dist1 = 4,
+		dist2 = 30
+	},
+	armhit = {
+		samples = {"scarabeus_armhit"},
+		dist1 = 4,
+		dist2 = 30
+	},
+	shootvoice = {
+		samples = {"scarabeus_shoot_voice1","scarabeus_shoot_voice2","scarabeus_shoot_voice3","scarabeus_shoot_voice4"},
+		dist1 = 30,
+		dist2 = 80,
+		playChance = 0.33
+	},
+	swish = {
+		path = "actor/skeleton_soldier/",
+		samples = {'skeleton_smoke-throw-swish'},
+		dist1 = 20,
+		dist2 = 80
+	},
+	bswish = {
+		path = "actor/skeleton_soldier/",
+		samples = {"skeleton_bayonet-atack-swish"},
+		dist1 = 20,
+		dist2 = 80
+	},
+	atakvoice = {
+		samples = {"scarabeus_shoot_voice1","scarabeus_shoot_voice2","scarabeus_shoot_voice3","scarabeus_shoot_voice4"},
+		dist1 = 20,
+		dist2 = 80
+	},
+	onAttackOnce = {
+		samples = {"scarabeus_shoot_voice1","scarabeus_shoot_voice2","scarabeus_shoot_voice3","scarabeus_shoot_voice4"},
+		dist1 = 30,
+		dist2 = 80
+	},
+	death = {
+		samples = {"scarabeus_death1","scarabeus_death2","scarabeus_death3"},
+		dist1 = 20,
+		dist2 = 80
+	},
+	onAttack = {
+		samples = {"scarabeus_shoot_voice1","scarabeus_shoot_voice2","scarabeus_shoot_voice3","scarabeus_shoot_voice4"},
+		dist1 = 16,
+		dist2 = 80
+	},
+	damage = {
+		path = "actor/skeleton_soldier/",
+		samples = {"skeleton_bayonet-hit"}
+	}
+}

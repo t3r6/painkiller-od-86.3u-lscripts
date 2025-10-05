@@ -1,0 +1,228 @@
+o.Model = "insane_villager"
+o.Scale = 0.13
+o.CreatePO = true
+o.Health = 99
+o.WalkSpeed = 1
+o.RunSpeed = 1
+o.RotateSpeed = 10
+o.Animation = "idle1"
+o.enableGibWhenHPBelow = -39
+o.throwHeart = true
+o.DeadAnimChance = 35
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 100
+}
+
+o.s_SubClass = {
+	rotateHead = 0.5,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.14,
+	rotateHeadRight = Vector:New(1.0, -0.5, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.5, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {1.0,false,{
+			{0.0,'forkon'}
+		}},
+		idle1   = {1.0,false,{
+			{0.0,'forkon'}
+		}},
+		idle2 = {1.0,false,{
+			{0.0,'forkon'},
+			{0.4,'BindFX','breath'}
+		}},
+		walk = {1.0,true,{
+			{0.0,'forkon'},
+			{0.0,'PlaySoundHitBinded',"walk_voice1"},
+			{0.3,'PlaySound',"step"},
+			{0.65,'PlaySound',"step"},
+			{0.65,'FootFX','s_p_srodstopie'}
+			--{1.0,'FootFX','s_l_srodstopie'}
+		}},
+		run = {1.2,true,{
+			{0.0,'forkon'},
+			{0.0,'PlaySoundHitBinded',"walk_voice1"},
+			{0.3,'PlaySound',"step"},
+			{0.6,'PlaySound',"step"},
+			{0.65,'FootFX','s_p_srodstopie'}
+			--{1.0,'FootFX','s_l_srodstopie'}
+		}},
+		atak1   = {1.5,false,{
+			{0.0,'forkon'},
+			{0.2,'PlaySoundHit',"atak1"},
+			{0.7,'PlaySound',"swish_atak1"},
+			{0.7,'damage'}
+		}},
+		atak2 = {0.9,false,{
+			{0.0,'forkon'},
+			{0.0,'handon'},
+			{0.0,'PlaySoundHit',"atak2"},
+			{1.2,'PlaySound',"swish_atak2"},
+			{1.0,'BindFX','splat'},
+			{1.2,'ThrowImmid'},
+			{1.21,'SetnextThrow'},
+			{1.2,'handoff'}
+		}},
+		atak3 = {1,false,{
+			{0.0,'forkon'},
+			{0.0,'PlaySoundHit',"atak2"},
+			{1.2,'PlaySound',"swish_atak1"},
+			{1.2,'ThrowImmid'},
+			{1.2,'foff'},
+			{1.21,'SetnextThrow'},
+			{1.6,'forkon'}
+		}},
+		hit1 = {1.0,false,{
+			{0.0,'forkon'},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0,false,{
+			{0.0,'forkon'},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.0, false, {
+			{0.0,'PlaySound',"$/actor/leper/lepper-death1"},
+			{0.4,'PlaySound',"$/actor/deaths/slow_swish1"},
+			{0.8,'PlaySound',"$/actor/mw_geisha/geisha_swish2"}, --"$/actor/deaths/slow_swish2"
+			{1.2,'PlaySound',"$/actor/deaths/slow_swish3"},
+			{1.5,'PlaySound',"$/actor/falls/fall4"},
+			{1.6,'PlaySound',"$/actor/leper/lepper-hook-lost1"},
+			{1.6,'PlaySound',"$/actor/leper/lepper-hook-lost1"},
+			{1.6,'PlaySound',"$/actor/leper/lepper-hook-lost2"},
+			{1.8,'PlaySound',"$/actor/hellangel/hella-weapon-lost1"},
+			{1.8,'PlaySound',"$/actor/hellangel/hella-weapon-lost1"},
+			{1.8,'PlaySound',"$/actor/falls/fall6"},
+			{2.1,'PlaySound',"$/actor/hellangel/hella-weapon-lost2"},
+			{2.1,'PlaySound',"$/actor/hellangel/hella-weapon-lost2"},
+			{2.0,'PlaySound',"$/actor/falls/fall8"}
+		}},
+		death2 = {1.0, false, {
+			{0.0,'PlaySound',"$/actor/leper/lepper-death1"},
+			{1.2,'PlaySound',"$/actor/hellangel/hella-weapon-lost1"},
+			{1.2,'PlaySound',"$/actor/hellangel/hella-weapon-lost1"},
+			{0.6,'PlaySound',"$/actor/leper/lepper-hook-lost1"},
+			{1.2,'PlaySound',"$/actor/leper/lepper-hook-lost2"},
+			{1.2,'PlaySound',"$/actor/leper/lepper-hook-lost2"},
+			{1.0,'PlaySound',"$/impacts/meat-splash1"},
+			{1.0,'PlaySound',"$/impacts/meat-splash1"},
+			{1.2,'PlaySound',"$/impacts/meat-splash2"},
+			{1.2,'PlaySound',"$/impacts/meat-splash2"},
+			{1.4,'PlaySound',"$/impacts/meat-splash3"},
+			{0.4,'PlaySound',"$/actor/falls/fall4"},
+			{0.8,'PlaySound',"$/actor/falls/fall6"},
+			{1.0,'PlaySound',"$/actor/falls/fall8"}
+		}}
+	},
+
+	Ambients = {"idle","idle1","idle2"},
+	NearAttacks = {"atak1"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		Forks = true		   -- narazie wnetrze tablicy nie wykorzystane (hit w konkretna kosc)
+	},
+
+	DeathJoints = {
+		'LeftFoot','RightFoot','LeftLeg','RightLeg',
+		'LeftForeArm','RightForeArm','LeftHand','RightHand',
+		'root','k_zebra','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"RightForeArm", "bodyfalls", true},
+			{"LeftForeArm", "bodyfalls", true},
+			{"Forks", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"LeftUpLeg","FX_gib_blood",-1},
+		{"RightUpLeg","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"root","FX_gib_blood",1},
+		{"k_ogo","FX_gib_blood",-1},
+		{"k_szyja","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_ogo", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"Forks", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","flee","throw","attack"},
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 15,
+	attackRange = 3.8,
+	attackRangeAngle = 30,
+	hearing = 1.5,
+	perception = 2.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.4,
+	stopAfterWalkingTime = {30,90},
+
+	walkStep = 5.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 10,
+	moveDisplacement = 2.0,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 100,
+
+	updateSpeed = 0.1,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	ThrowableItem = "BloodyHand.CItem",
+	throwItemBindTo = "RightHand",
+	throwAnim = "atak2",
+	throwAmmo = 9999,
+	throwRangeMin = 6,
+	throwRangeMax = 35,
+	minDelayBetweenThrow = 0,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwAngle = 30,
+	--throwVelocity = 60,
+	throwDistMinus = -1.0,			-- <0 celuje za gracza, 0> przed gracza
+	--throwAngularVelocitySpeed = 20,
+
+	findPathSpeed = 0.07
+}

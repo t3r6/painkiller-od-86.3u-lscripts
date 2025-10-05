@@ -1,0 +1,4 @@
+o._AddToTables = o.AddToTables
+o.AddToTables = CItem.AddToTables
+o._RemoveFromTables = o.RemoveFromTables
+o.RemoveFromTables = CItem.RemoveFromTables

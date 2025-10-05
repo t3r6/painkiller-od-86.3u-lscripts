@@ -1,0 +1,172 @@
+o.Model = "scarabeus"
+o.Scale = 0.15
+o.Health = 85
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.NeverRun = true
+o.RotateSpeed = 15
+o.enableGibWhenHPBelow = -20
+o.throwHeart = true
+o.DeadAnimChance = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 150
+}
+
+o.s_SubClass = {
+	xchgTextures = {
+		{"scarabeus","scorpion_b"},
+		{"miecho_na_giby","slyz"}
+	},
+
+	Animations = {
+		idle = {1.0, false},
+		walk = {1.4, true, {
+			{0.0,'PlaySound',"step"},
+			{0.0,'PlaySound',"step"},
+			{0.1,'PlaySound',"step"},
+			{0.1,'PlaySound',"step"},
+			{0.3,'PlaySound',"step"},
+			{0.3,'PlaySound',"step"}
+		}},
+		atak1 = {1.2, false, {
+			{0.0,'PlaySound',"armhit"},
+			{0.2,'PlaySoundHit',"shootvoice"},
+			{0.3,'damage' }
+		}},
+		hit1 = {1.0, false, {
+			{0.0,'StopMovement'},
+			{0.2,'PlaySoundHit',"hit"}
+		}},
+		jump = {1.0, true, {
+			{0.0,'PlaySoundHitBinded',"scar_jump"},
+  			{0.1,'StartMovement'},
+  			{0.6,'StopMovement'},
+  			{0.7,'FootFX','LeftLeg'},
+			{0.7,'FootFX','RightLeg'},
+			{0.7,'PlaySound',"step"},
+			{0.7,'PlaySound',"step"},
+			{0.7,'FootFX','LeftLegF'},
+			{0.7,'FootFX','RightLegF'},
+			{0.7,'PlaySound',"step"},
+			{0.9,'PlaySound',"step"},
+			{0.9,'FootFX','LeftLegB'},
+			{0.9,'FootFX','RightLegB'},
+			{0.9,'PlaySound',"step"},
+			{0.9,'PlaySound',"step"}
+		}},
+		death1 = {1.5, false, {
+			{0.2,'PlaySound',"$/actor/deaths/scarabeus_noise"},
+			{1.2,'PlaySound',"$/actor/falls/fall8"},
+			{1.1,'PlaySound',"$/actor/falls/fall9"}
+		}},
+		death2 = {1.0, false, {
+			{0.6,'PlaySound',"$/actor/deaths/scarabeus_noise"},
+			{0.5,'PlaySound',"$/actor/falls/fall9"}
+		}}
+	},
+
+	NearAttacks = {"atak1"},
+	Hits = {"hit1"},
+	Deaths = {"death1","death2"},
+
+	DeathJoints = {
+		'root','LeftLegF','LeftLeg','LeftLegB','RightLegF','RightLeg','RightLegB','LeftTeeth','RightTeeth',
+		'LeftUpLegF','LeftUpLegB','RightUpLegF','RightUpLegB'
+	},
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+			{"k_szyja", "bodyfalls", true}		-- joint, {sound}, blood
+		}
+	},
+
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosionGreen",
+	GibEmitters = {
+		{"root","FX_gib_blood_green",-1}
+	},
+	gibShader = "palskinned_gbloody",
+	BloodFX = "GBlood.CItem",
+	BodyBloodFX = "BodyBlood_green",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftUpLegB", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"LeftUpLegF", "gibSplash", true},
+			{"RightUpLegB", "gibSplash", true},
+			{"r_r_bark", "gibSplash", true},
+			{"RightUpLegF", "gibSplash", true},
+			{"LeftTeeth", "gibSplash", true},
+			{"RightTeeth", "gibSplash", true},
+--			{"root", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 90
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","hear","hunt","attack","Jump"},
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 100,			-- kat widzenia
+	viewDistance360 = 10,			-- zasieg widzenia z katem widzenia 360 stopni
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60}, -- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	changePosAfterFire = 0.84,		-- szansa, ze zmieni pozycje po strzale
+	delayBetweenAttacks = 26,
+	moveDisplacement = 5.0,
+
+	chanceOfEscapeAfterFire = 0.0,	-- szansa, ze moster ucieknie po strzale
+	escapeTime = 120,			-- typowy czas ucieczki
+
+	updateSpeed = 0.33,
+	alwaysSee = false,
+	huntPlayer = false,
+
+-- bliski atak --
+	attackRange = 3,
+	weaponDamage = 15,
+	attackRangeAngle = 80,
+--
+	findPathSpeed = 0.1,	  -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+	disableEscapeWhenTooClose = true,
+
+---jump
+	jumpRangeMin = 6,
+	jumpRangeMax = 15,
+	jumpAnim = "jump",
+	jumpDamageRange  = 0,
+	doNotRotateWhileJumping = true,
+	minDelayBetweenJumps = 2.5,
+	--jumpAngle = 60.0,
+	--jumpDistanceMinus = 1.0,				-- na jaka odleglosc przed graczem ma skakac
+	jumpAnimLen = 1,
+	jumpSpeed = 13
+}

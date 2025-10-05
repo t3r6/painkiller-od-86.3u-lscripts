@@ -1,0 +1,19 @@
+CAcousticEnv.s_Editor = {
+        ["Room.Type"] = { "ComboBox", Acoustics.RoomTypes},
+        ["Player.Ground"] = { "ComboBox", Acoustics.GroundTypes}
+    }
+
+--============================================================================
+function CAcousticEnv:AddToTables()
+	self:_AddToTables()
+
+	Editor.EditRenderList.AcousticEnvs:Add(self)
+	Editor.EditTickList.AcousticEnvs:Add(self)
+end
+--============================================================================
+function CAcousticEnv:RemoveFromTables()
+	self:_RemoveFromTables()
+
+	Editor.EditRenderList.AcousticEnvs:FastRemove(self)
+	Editor.EditTickList.AcousticEnvs:FastRemove(self)
+end

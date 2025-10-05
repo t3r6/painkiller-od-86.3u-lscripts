@@ -1,0 +1,98 @@
+StatueObject.FreezeTime = 5
+StatueObject.FadeInTime = 0.5
+StatueObject.FadeOutTime = 0.5
+StatueObject.Obj = nil
+StatueObject._fx = {"frost", 0.3, {"k_szyja","root"}}
+o._aftersave = nil
+o._inshader = nil
+o.BaseName = "StatueObject.CProcess"
+o.s_SubClass = {}
+o.s_SubClass.SoundsDefinitions = 
+{
+    path     = "weapons/shotgun/",
+    unfreeze = 
+    {
+        samples = {"freezer-unfreeze"},
+        dist1   = 20,
+        dist2   = 40,
+        disablePitch = true
+    },
+}
+--============================================================================
+function StatueObject:New(obj,tm,tin,tout,shader)
+    local o = Clone(self)
+    o._timer = 0    
+    o.Obj = obj
+
+    o.FreezeTime = tm
+    o.FadeInTime = tin
+    o.FadeOutTime = tout
+    o.AnimSpeed = MDL.GetAnimTimeScale(obj._Entity, obj._CurAnimIndex)
+    if not shader then shader = "palskinned_freeze" end
+    o._inshader = shader
+    MDL.SetMaterial(obj._Entity, shader)
+    obj.AIenabled = false
+    obj._frozen = true
+    
+--    obj:FullStop()  
+    
+    return o 
+end
+--============================================================================
+function StatueObject:Tick(delta)
+    if not self.Obj then
+        Game:Print(">> ERROR: StatueObject: no self.Obj!")
+        GObjects:ToKill(self)
+        return
+    end
+    if self.Obj.ToKill then GObjects:ToKill(self) end    
+   MDL.SetMaterial(self.Obj._Entity, "palskinned_stone")
+    self._timer = self._timer + delta    
+
+    local a = 0
+    local fio = false
+
+    -- fade in
+    if self._timer >= 0 and self._timer <= self.FadeInTime then
+        fio = true
+    end    
+
+    -- fade out
+    if self._timer >= self.FreezeTime - self.FadeOutTime and self._timer < self.FreezeTime then
+        fio = true
+        if not self._unfreeze then
+            self:SndEnt("unfreeze",self.Obj._Entity)
+            self._unfreeze = true
+        end
+    end    
+
+    -- frozen
+    if not fio then 
+        ENTITY.PO_SetPinned(self.Obj._Entity,true)
+        self.Obj:FullStop()  
+    end
+
+    -- unfreeze
+    if self._timer >= self.FreezeTime then
+        local x,y,z = ENTITY.GetPosition(self.Obj._Entity)
+        MDL.SetMaterial(self.Obj._Entity, "")
+        ENTITY.PO_SetPinned(self.Obj._Entity,false)
+        self.Obj.AIenabled = true
+        self.Obj._frozen = false
+        if self.Obj._pfxWhenFrozen then
+			for i,v in self.Obj._pfxWhenFrozen do
+				PARTICLE.Die(v)
+			end
+			self.Obj._pfxWhenFrozen = nil
+        end
+		a = 1
+        GObjects:ToKill(self)
+    end
+	MDL.SetAnimTimeScale(self.Obj._Entity, self.Obj._CurAnimIndex, a)
+end    
+--============================================================================
+
+function StatueObject:RestoreFromSave()
+ MDL.SetMaterial(self.Obj._Entity, "")
+ MDL.SetMaterial(self.Obj._Entity, self._inshader)
+end

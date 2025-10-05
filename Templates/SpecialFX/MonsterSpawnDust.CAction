@@ -1,0 +1,14 @@
+o.Sequence = {
+    {"Object:'FX_SpawnDust.CActor',6,px,py-2,pz,p.angle"},
+    {'AI:p,false'},
+    {"PSnd:{'specials/respawns/march'},10,30"},
+	{"Wait:0.5"},
+    {'EnableDraw:p,true'},
+    {"PlaySpawnSound:p,10,35"},
+    {'AI:p,true'}
+}
+
+function o:OnPrecache()
+	Cache:PrecacheActor("FX_SpawnDust.CActor")
+	Cache:PrecacheSounds('specials/respawns/march')
+end

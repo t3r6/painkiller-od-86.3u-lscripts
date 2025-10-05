@@ -1,0 +1,60 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'mvamp-krok1'},
+		dist1 = 10,
+		dist2 = 50,
+	},
+	step2 = {
+		samples = {'mvamp-krok2'},
+		dist1 = 10,
+		dist2 = 50,
+	},
+	atak = {
+		samples = {'mvamp-at'},
+		dist1 = 15,
+		dist2 = 50,
+	},
+	swish = {
+		samples = {'mvamp-swish'},
+		dist1 = 10,
+		dist2 = 50,
+	},
+	takestone = {
+		path = "actor/vamp/",
+		samples = {'vamp-take_stone'},
+		dist1 = 30,
+		dist2 = 60,
+	},
+	guts = {
+		samples = {'mvamp_guts'},
+		dist1 = 5,
+		dist2 = 30,
+	},
+	throw = {
+		path = "actor/vamp/",
+		samples = {'vamp-throw_stone2','vamp-throw_stone'},
+		dist1 = 30,
+		dist2 = 60,
+	},
+	bodyfalls = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-boddyfalls1','hellb-boddyfalls2'},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	hit = {
+		samples = {"mvamp-hit1","mvamp-hit2","mvamp-hit3","mvamp-hit4"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	onAttackOnce = {
+		samples = {"mvamp-halt1","mvamp-halt2"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	damage = {
+		path = "actor/blackdemon/",
+		samples = {"bdemon-hand-hit"}
+	}
+}
+

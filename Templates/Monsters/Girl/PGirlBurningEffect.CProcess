@@ -1,0 +1,54 @@
+o.BaseName = "PGirlBurningEffect.CProcess"
+o.NotSaveable = true
+
+function o:New(obj, timeout)
+    local p = Clone(self)
+    p.r_Object = obj
+    if pfx then p.PFX = pfx end
+    obj._burning = true
+    return p
+end
+--============================================================================
+function o:Init()
+    if self.r_Object._Class == "CActor" then
+        local tdj = self.r_Object.s_SubClass.DeathJoints
+		if tdj then
+			for i=1,table.getn(tdj) do
+                self.r_Object:BindFX("RFT_burn", 0.07, tdj[i])
+			end
+		else
+            self.r_Object:BindFX("RFT_burn", 0.2, "root")
+        end
+    else
+        local pfx = AddPFX('barrel_flame_FX',0.3)
+        ENTITY.RegisterChild(self.r_Object._Entity,pfx)
+    end
+    self._snd = self.r_Object:BindSound("actor/Swamp/Swamp_fire-loop", 10, 50, true)
+
+    local t = Templates["RifleFlameThrower.CWeapon"]
+    t:SndEnt("flame_startburning",self.r_Object._Entity)
+end
+--============================================================================
+function o:Update()
+	-- jezeli obiekt zostal w miedzy czasie zniszczony to kasuje proces
+    if self.r_Object._ToKill then GObjects:ToKill(self) end
+end
+--============================================================================
+function o:OnGib()
+	if not self.r_Object._ToKill then
+		local tdj = self.r_Object.s_SubClass.DeathJoints
+		for i=1,table.getn(tdj) do
+			self.r_Object:BindFX("RFT_burn", 0.07, tdj[i])
+		end
+		self._snd = self.r_Object:BindSound("actor/Swamp/Swamp_fire-loop", 10, 50, true, "root")
+	end
+end
+--============================================================================
+function o:Delete()
+    if not self.r_Object._ToKill then
+    self.r_Object._burning = false
+    ENTITY.Release(self._snd)
+	ENTITY.KillAllChildrenByName(self.r_Object._Entity,"RFT_burn")
+	ENTITY.KillAllChildrenByName(self.r_Object._Entity, "actor/Swamp/Swamp_fire-loop")
+    end
+end

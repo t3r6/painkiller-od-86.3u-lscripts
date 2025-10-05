@@ -1,0 +1,203 @@
+o.Model = "electrician"
+o.Scale = 1.0
+o.Health = 120
+o.CreatePO = true
+o.WalkSpeed = 1.1
+o.RunSpeed = 1.0
+o.RotateSpeed = 30		-- degrees per 1/30 sec
+o.throwHeart = true
+o.enableGibWhenHPBelow = -45
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 150
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,
+	rotateHeadBone = "k_neck",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.5, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.5, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {0.7, false,{
+			{0.0,'endfx'}
+		}},
+		idle2 = {1.2, false,{
+			{0.0,'endfx'}
+		}},
+		walk = {1.0, true,{
+			{0.0,'endfx'},
+			{0.65,'PlaySound',"step1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','s_l_srodstopie'}
+		}},
+		run = {1.0, true,{
+			{0.0,'endfx'},
+
+   			{0.65,'PlaySound',"step1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','s_l_srodstopie'}
+		}},
+		attack1 = {1.3, false,{
+			{0.0,'endfx'},
+			{0.4,'PlaySoundHit',"atak"},
+			{0.6,'PlaySound',"swish"},
+			{0.6,'damage',8,0}
+		}},
+		attack2 = {2.0, false,{
+			{0.1,'PlaySoundHit',"electricity_voice"},
+			{0.0,'endfx'},
+			{0.1,'startfx'},
+			{0.1,'PlaySound',"electricity_a"},
+			{0.4, 'damage',nil,nil,'zap',true},
+			{0.7, 'damage',nil,nil,'zap',true},
+			{1.0, 'damage',nil,nil,'zap',true},
+			{1.3, 'damage',nil,nil,'zap',true},
+			{1.3,'PlaySound',"electricity_b"},
+			{1.6, 'damage',nil,nil,'zap',true},
+			{1.9, 'damage',nil,nil,'zap',true},
+			{2.0,'PlaySound',"electricity_c"},
+			{2.2, 'damage',nil,nil,'zap',true},
+			{2.5, 'damage',nil,nil,'zap',true},
+			{2.9, 'damage',nil,nil,'zap',true},
+			{3.1, 'damage',nil,nil,'zap',true},
+			{3.6, 'damage',nil,nil,'zap',true}
+		}},
+		attack3 = {3, false,{
+			{0.0,'endfx'},
+			{0.1, 'GetDest'},
+			{0.0,'Setydest','-4'},
+			{0.1,'Setydest','-3.5'},
+			{0.15,'Setydest','-3.00'},
+			{0.25,'Setydest','-2.50'},
+			{0.3,'Setydest','-2.00'},
+			{0.4,'Setydest','-1.50'},
+			{0.45,'Setydest','-1.00'},
+			{0.55,'Setydest','-0.5'},
+			{0.60,'Setydest','0'},
+			{0.7,'Setydest','0.2'},
+			{0.85,'Setydest','0.4'},
+			{1.0,'Setydest','0.6'},
+			{1.15,'Setydest','0.8'},
+			{1.3,'Setydest','1.0'},
+			{1.4,'Setydest','1.2'},
+			{1.5,'Setydest','1.4'},
+			{1.6,'Setydest','1.6'},
+			{1.7,'Setydest','1.8'},
+			{1.8,'Setydest','2.0'}
+		}},
+		hit = {1.0, false, {
+			{0.0,'endfx'},
+			{0.0,'PlaySoundHit',"hit" }
+		}}
+	},
+
+	Ambients = {"idle","idle2"},
+	NearAttacks = {"attack1","attack2"},
+	Hits = {"hit"},
+
+	notBleedingJoints = {
+		weapon_light_joint = true
+	},
+
+	DeathJoints = {
+		'l_foot','r_foot','l_leg','r_leg',
+		'l_up_leg','r_up_leg','r_l_bark','r_p_bark',
+		'l_ForeArm','r_ForeArm','r_hand','l_hand',
+		'k_ramiona','k_szyja'
+	},
+
+	attjoints = { 'r_hand','l_hand','l_leg','r_leg','l_ForeArm','r_ForeArm','weapon_light_joint'},
+	Sparks = 5,
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"l_Forearm", "bodyfalls", true},
+			{"r_Forearm", "bodyfalls", true},
+			{"weapon_light_joint", "weaponlost", false}
+		}
+	},
+	CollidableRagdoll = false,
+
+	GibExplosionStrength = 8000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"k_ogo","FX_gib_blood",-1},
+		{"k_ramiona","FX_gib_blood",-1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1},
+		{"root","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"r_leg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"l_ForeArm", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"weapon_light_joint", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 99
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle", "attack", "hunt", "flee", "hear", "lightAttack"},
+
+	viewDistance = 38,
+	viewDistance360 = 5,
+	viewAngle = 160,
+
+	weaponDamage = 20,
+	attackRange = 3.0,
+	attackRangeAngle = 120,
+	delayBetweenAttacks = 5,
+	weapon2Damage = 10,
+	secondattackRange = 3.5,
+	secondattackRangeAngle = 270,
+
+	perception = 0.7,
+	walkStep = 10.0,
+	hearing = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = true,			-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {},
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {30,90},
+
+	chanceOfEscapeAfterFire = 0.03,
+	escapeTime = 120,
+	moveDisplacement = 3.5,
+	updateSpeed = 0.3,				-- brain (visibility) update speed, 1.0 - update every frame !!!!
+
+	walkAreaRandom = false,
+
+	throwAnim = "attack3",
+	throwRangeMin = 12,
+	throwRangeMax = 50,
+	minDelayBetweenThrow = 2.0,
+	laserdamage = 15
+}

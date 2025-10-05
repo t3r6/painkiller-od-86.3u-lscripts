@@ -1,0 +1,237 @@
+o.Model = "snow_giant"
+o.Scale = 0.2
+o.Health = 850
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RotateSpeed = 6		-- degrees per 1/30 sec
+o.throwHeart = "red"
+o.Animation = "idle1"
+o.disableNoAnimDetection = true
+o.enableGibWhenHPBelow = -70
+o.disableFreeze = true
+o.ShotgunCheckAllPellets = true
+o.customgibexpsound = {"actor/gibs/showgiant_gib"}
+
+o.ToughOne = true
+o.ScreamDamage = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 1500,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass = {
+	rotateHead = 0.4,		-- dodac inny limit na Y (x = 0.7, y = 0.1)
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.5, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.5, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {1.0, false},
+		idle1 = {1.0, false,},
+--			{0.65,'BindFX','breath'},
+		idle2 = {1.0, false},
+		walk = {1.0, true,{
+			{0.65,'PlaySound',"step1"},
+			{0.65,'BindFX','walkr'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'BindFX','walkl'},
+		}},
+		run = {1.0, true,{
+			{0.7,'PlaySound',"step1"},
+			{0.7,'BindFX','walkr'},
+			{0.25,'PlaySound',"step2"},
+			{0.25,'BindFX','walkl'},
+		}},
+		atak1 = {2.0, false,{
+			{0.3,'PlaySound',"atak"},
+			{0.5,'PlaySound',"swish"},
+			{1.4,'PlaySound',"groundhit"},
+
+			{1.5,"damage"},
+			{1.5,'BindFX','blast'},
+--			{1.5,'BindFX','ring'},
+			{1.5,'Quake'},
+		}},
+		atak2 = {2.2, false, {
+			{0.0,'PlaySound',"atak"},
+			{0.0,'PlaySound',"mystattack2"},
+			{0.9,'PlaySound',"swish"},
+			{1.05,'BindFX','fire'},
+			{1.05,'Throw'}
+		}},
+		atak3 = {1.2, false,{
+			{0.3,'PlaySound',"atak"},
+			{0.1,'StartFlames'},
+			{0.5,'PlaySound',"swish2"},
+			{0.0,'PlaySound',"mystattack1"},
+			{0.6,"Skycicle"},
+			{1,'EndFlames'},
+		}},
+		hit1 = {2.0, false, {{0.0,'PlaySound',"angry"},}},
+		hit2 = {2.0, false, {{0.0,'PlaySound',"angry"},}},
+		death1	 = {1.0, false, {
+			{0.0,'eflame'},
+
+  		   	{0.9,'PlaySound',"$/actor/DocDeath/dd_weapon-lost"},
+  		   	{0.9,'PlaySound',"$/actor/DocDeath/dd_weapon-lost2"},
+  		   	{0.9,'PlaySound',"$/actor/mw_snowgiant/snowgiant_weapon-lost1"},
+
+  		   	{0.9,'PlaySound',"$/actor/blackdemon/bdemon_death3"},
+
+
+  		   	{2.4,'PlaySound',"$/actor/falls/fall8"},
+	 	  	{2.4,'PlaySound',"$/actor/deaths/chain_drop1"},
+  		   	{3.6,'PlaySound',"$/actor/falls/fall6"},
+	 	  	{3.6,'PlaySound',"$/actor/deaths/chain_drop2"},
+  		   	{3.6,'PlaySound',"$/actor/falls/fall3"},
+		}},
+		death2	 = {1.5, false, {
+			{0.0,'eflame'},
+
+  		   	{1.0,'PlaySound',"$/actor/DocDeath/dd_weapon-lost"},
+  		   	{1.0,'PlaySound',"$/actor/DocDeath/dd_weapon-lost2"},
+  		   	{1.0,'PlaySound',"$/actor/mw_snowgiant/snowgiant_weapon-lost1"},
+
+  		   	{0.2,'PlaySound',"$/actor/blackdemon/bdemon-angry1"},
+
+  		   	{1.4,'PlaySound',"$/actor/falls/fall8"},
+	 	  	{1.4,'PlaySound',"$/actor/deaths/chain_drop1"},
+  		   	{1.6,'PlaySound',"$/actor/falls/fall6"},
+	 	  	{1.6,'PlaySound',"$/actor/deaths/chain_drop2"},
+  		   	{1.6,'PlaySound',"$/actor/falls/fall3"},
+  		   	{2.8,'PlaySound',"$/actor/mw_snowgiant/snowgiant_weapon-lost2"},
+		}}
+	},
+
+	Ambients = {"idle1","idle2"},
+	NearAttacks = {"atak1"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1", "death2"},
+
+	notBleedingJoints = {
+		Weapon = true
+	},
+
+	DeathJoints = {
+		'LeftFoot','RightFoot','LeftLeg','RightLeg',
+		'LeftUpLeg','RightUpLeg','r_l_bark','r_p_bark',
+		'LeftForeArm','RightForeArm','LeftHand','RightHand',
+		'k_ogo','Spine2','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+	MinStren = 5.0,
+	MinTime = 0.6,
+	Bones = {
+			{"root", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_l_bark", "bodyfalls", true},
+			{"r_p_bark", "bodyfalls", true},
+			{"k_head", "bodyfalls", true},
+			{"Weapon", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 60000,
+	GibExplosionRange = 6.5,
+	GibExplosionDeltaY = -1.5,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"RightLeg","snowgiant_death01",-1},		-- "FX_gib_blood"
+		{"LeftLeg","snowgiant_death01",1},
+		{"root","snowgiant_death01",-1},
+		{"root","explo_bUblemo_sw",-1},
+		{"k_zebra","snowgiant_death01",1},
+		{"RightForeArm","snowgiant_death01",-1},
+		{"LeftForeArm","snowgiant_death01",-1},
+		{"k_szyja","snowgiant_death01",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"Weapon", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 140
+o.shadow = 128
+o.minimumTimeBetweenHitAnimation = 90
+
+o.Icicleheight = 10
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","throw","Icicle"},
+
+	viewDistance = 180,
+	viewDistance360 = 40,
+	viewAngle = 170,
+
+	weaponDamage = 30,
+	attackRange = 4.4,
+	attackRangeAngle = 90,
+	delayBetweenAttacks = -1,
+
+	perception = 1.0,
+	walkStep = 10.0,
+	hearing = 1.0,
+
+	GuardStill = true,
+	guardAngle = {0,0},
+	guardAngleRandom = true,			-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {},
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {30,90},
+
+
+	chanceOfEscapeAfterFire = 0.03,
+	escapeTime = 120,
+	moveDisplacement = 3.5,
+	updateSpeed = 0.3,
+
+	walkAreaRandom = false,
+	alwaysSee = true,
+
+	findPathSpeed = 0.08,
+
+	soundAmbientDelay = 6.0,
+
+	ThrowableItem = "Icicle.CItem",
+	throwItemBindTo = "RightHandMiddle1",
+	throwItemBindToOffset = Vector:New(0.1, 2, 0.1),
+--	throwAngularVelocitySpeed = 5,
+	throwDistMinus = 0.0,
+	throwAnim = "atak2",
+	throwAmmo = 99999,
+	throwRangeMin = 4.5,
+	throwRangeMax = 20,
+	minDelayBetweenThrow = 4.0,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwVelocity = 40,
+	throwDeltaY = 1.9,
+	timeBetweenRaids = 10,
+	minDistToPlayerRaid = 10,
+	disableEscapeWhenTooClose = true,
+
+	weapon = {
+		maxDist = 40,
+		minDist = 4,
+		maxYaw = 45,
+		maxPitch = 45
+	}
+}

@@ -1,0 +1,46 @@
+--============================================================================
+function EndOfLevel:EditRender(delta)
+	R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,R3D.RGB(255,215,0))
+	
+	if Editor.SelObj == self and self.Frozen then
+		if not self.s_Preview then
+			self.s_Preview = ENTITY.Create(ETypes.Model,self.Model,"",self.Scale*0.1)
+			MDL.SetAnim(self.s_Preview,"idle",true)
+			WORLD.AddEntity(self.s_Preview)
+			BindFX(self.s_Preview,"teleport1",0.1,"e1")
+			BindFX(self.s_Preview,"teleport1",0.1,"e2")
+			BindFX(self.s_Preview,"teleport1",0.1,"e3")
+			BindFX(self.s_Preview,"teleport2",0.1,"e4")
+			BindFX(self.s_Preview,"teleport2",0.1,"e5")
+		end
+		ENTITY.SetPosition(self.s_Preview,self.Pos.X,self.Pos.Y,self.Pos.Z)
+		self.Rot:ToEntity(self.s_Preview)
+    elseif self.s_Preview then
+		ENTITY.Release(self.s_Preview)
+		self.s_Preview = nil
+	end
+end
+--============================================================================
+function EndOfLevel:EditTick(delta)
+    -- edit
+    if Editor.SelObj == self then
+        if INP.Key(Keys.NumPlus) == 2 then
+            self.Impulse.Strength = self.Impulse.Strength + 400 * delta
+        end
+        if INP.Key(Keys.NumMinus) == 2 then
+            self.Impulse.Strength = self.Impulse.Strength - 400 * delta
+        end
+        self:Apply(self)
+    else
+        -- picking point
+        if MOUSE.LB() == 1 then
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) <  15  then
+                Editor.ObjEdited = true
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end
+    end
+
+end
+--============================================================================

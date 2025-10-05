@@ -1,0 +1,14 @@
+o.BaseObj = "CornThrowable.CItem"
+o.Mesh = "brainShape"
+o.Pack = "P_brain.dat"
+
+o.Scale = 0.02
+o.Restitution = 0.9 	-- sprezystosc
+o.ThrowSpeed = 25
+
+o.s_Poison = {
+	Range = 3.5,
+	TimeOut = 45,	-- jak dlugo dziala
+	Freq = 15,		-- jak czesto trucizna zadaje rany
+	DamageHp = 5
+}

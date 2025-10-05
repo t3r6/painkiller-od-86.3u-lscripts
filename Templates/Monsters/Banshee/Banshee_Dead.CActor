@@ -1,0 +1,4 @@
+o.BaseObj = "Banshee.AActor"
+o.Scale = 1.55
+o.Health = -1
+o.NotCountable = true

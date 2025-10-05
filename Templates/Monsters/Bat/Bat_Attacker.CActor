@@ -1,0 +1,9 @@
+o.BaseObj = "Bat.CActor"
+o.CreatePO = true
+o.Health = 15
+
+o.AiParams.aiGoals = {"BatIdle","BatAttack","BatEscape"}
+o.AiParams.hearing = 1.6
+o.AiParams.attackRange = 1.0
+o.AiParams.attackRangeAngle = 180
+o.AiParams.weaponDamage = 3

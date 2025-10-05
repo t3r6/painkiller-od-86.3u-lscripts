@@ -1,0 +1,66 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_rocketeer/",
+	jump_flameburst = {
+		samples = {"jump_burst"},
+		dist1 = 10,
+		dist2 = 40
+	},
+	flameburst = {
+		samples = {"flameburst"},
+		dist1 = 10,
+		dist2 = 40
+	},
+	laser_fire = {
+		samples = {"rock_fire"},
+		dist1 = 10,
+		dist2 = 60
+	},
+	rock_step1 = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-krokl'}, --"rock_step1"
+		dist1 = 10,
+		dist2 = 40
+	},
+	rock_step2 = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-krokp'}, --"rock_step2"
+		dist1 = 10,
+		dist2 = 40
+	},
+	rock_atvoice_a = {
+		samples = {"rock_atvoice1","rock_atvoice2"},
+		dist1 = 10,
+		dist2 = 40
+	},
+	hit = {
+		samples = {"rock_atvoice3","rock_atvoice4"},
+		dist1 = 10,
+		dist2 = 40
+	},
+	rock_noise = {
+		samples = {"rock_noise"},
+		dist1 = 10,
+		dist2 = 40
+	},
+	bodyfalls = {
+		path = "actor/hellbiker/",
+		samples = {"hellb-boddyfalls1","hellb-boddyfalls2"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		path = "actor/sado/",
+		samples = {"sado-weapon-lost"}, --"rock_weaponlost"
+		dist1 = 10,
+		dist2 = 20
+	},
+	weaponlost2 = {
+		path = "actor/hellbiker/",
+		samples = {"hellb2-weapon-lost"},
+		dist1 = 10,
+		dist2 = 50
+	},
+	damage = {
+		samples = {"rock_dam"}
+	}
+}

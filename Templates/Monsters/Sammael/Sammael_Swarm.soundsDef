@@ -1,0 +1,13 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_swarm/",
+	explode = {
+		samples = {"swarm_at"},
+		dist1 = 20,
+		dist2 = 60
+	},
+	hurt = {
+	    samples = {"swarm_at"},
+   		dist1 = 30,
+		dist2 = 70
+	}
+}

@@ -1,0 +1,30 @@
+function AirGunfire:EditTick(delta)
+	if Editor.SelObj ~= self then
+		-- picking point
+		if MOUSE.LB() == 1 then
+			local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+			if Dist2D(MX,MY,sx,sy) <  15  then
+				Editor.ObjEdited = true
+				if Editor.SelObj ~= self then Editor:SelectObject(self) end
+			end
+		end
+	end
+end
+--============================================================================
+function AirGunfire:EditRender(delta)
+	R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,Color:New(200,200,200):Compose())
+end
+--============================================================================
+function AirGunfire:AddToTables()
+	self:_AddToTables()
+
+	Editor.EditRenderList.Areas:Add(self)
+	Editor.EditTickList.Areas:Add(self)
+end
+--============================================================================
+function AirGunfire:RemoveFromTables()
+	self:_RemoveFromTables()
+	
+	Editor.EditRenderList.Areas:FastRemove(self)
+	Editor.EditTickList.Areas:FastRemove(self)
+end

@@ -1,0 +1,55 @@
+o.BaseObj = "Sprayer.AActor"
+
+o.s_SubClass.xchgTextures = {
+	{"char_spreyer_v1","char_spreyer_v2"},
+	{"char_spreyer_v1_add","char_spreyer_v2_add"}
+}
+
+o.s_SubClass.SoundsDefinitions.weaponlost = {
+	path = "actor/Oficer/",
+	samples = {"offic-weapon-lost"},
+	dist1 = 16,
+	dist2 = 60
+}
+
+o.s_SubClass.SoundsDefinitions.attack_voice.samples = {
+	"sprayer_atvoice1","sprayer_atvoice2","sprayer_atvoice4","sprayer_atvoice5","sprayer_atvoice6"
+}
+
+o.s_SubClass.Animations.attackGun = {0.9,false,{
+	{0.6,'PlaySoundHit',"attack_voice"},
+	{1.2,'PlaySound',"shooting"},
+	{1.2,'WeaponFire', 0},
+	{1.4,'PlaySound',"shooting"},
+	{1.4,'WeaponFire', 0}
+}}
+
+o.s_SubClass.Animations.hit1 = {1.0,false,{
+	{0.0,'PlaySoundHit',"hit"}
+}}
+
+o.s_SubClass.Animations.hit2 = {1.0,false,{
+	{0.0,'PlaySoundHit',"hit"}
+}}
+
+o.s_SubClass.RagdollCollisions.Bones.weapon = {"weapon","weaponlost",false}
+o.s_SubClass.RagdollCollisionsGib.Bones.weapon = {"weapon","weaponlost",false}
+
+o.AiParams.FarAttacks = {"attackGun"}
+o.AiParams.aiGoals = {"idle","hunt","hear","FarAttack"}
+o.AiParams.disableEscapeWhenTooClose = false
+o.AiParams.attackRangeAngle = 30
+o.AiParams.weapon = {
+	bulletsPerShot = 1,
+	maxDist = 25,
+	minDist = 3.2,
+	spreadAngle = 0.8,
+	damagePerBullet = 12,
+	PO_HitForce = 300,
+	maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+	maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+	fireParticle = "monstershot",
+	fireParticleSize = 0.2,
+	bulletHitWallParticle =	"HB_hitground",
+	bulletHitWallParticleSize = 0.2
+}

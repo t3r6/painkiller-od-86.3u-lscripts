@@ -1,0 +1,80 @@
+o.BaseObj = "Butcher.CActor"
+o.Model = "butcher_cow"
+o.Scale = 1.4
+o.Health = 158
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,	-- pozniej sphere
+	Mass	 = 400,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass.rotateHeadRight = nil
+o.s_SubClass.rotateHeadLeft = nil
+o.s_SubClass.rotateHeadCoords = nil
+
+o.s_SubClass.Animations.idle = {1.0, false, {
+ 	{0.2,'PlaySoundHit',"cow"}
+}}
+
+o.s_SubClass.Animations.idle1 = {1.0, false, {
+ 	{0.2,'PlaySoundHit',"cow"}
+}}
+
+o.s_SubClass.Animations.walk = {1.5, true, {
+	{0.2,'PlaySoundHitBinded',"cow"},
+	{0.5,'PlaySound','stepwalk'},
+	{1.1,'PlaySound','stepwalk'}
+}}
+
+o.s_SubClass.Animations.run = {1.2, true, {
+	{0.2,'PlaySoundHitBinded',"cow"},
+	{0.0,'PlaySound','stepwalk'},
+	{0.0,'BloodFromShoeL'},
+	{0.5,'PlaySound','stepwalk'},
+	{0.5,'BloodFromShoeR'}
+}}
+
+o.s_SubClass.Animations.atak1 = {1.8, false, {
+	{0.3, 'PlaySoundHit','attack_voice'},
+	{0.8, 'PlaySound','swish1'},
+	{0.9, 'PlaySound','stepwalk'},
+	{1.2, 'damage',nil,nil,'damageHead'}
+}}
+
+o.s_SubClass.Animations.atak2 = {1.1, true, {
+--	{0.0, 'BindTrails'},
+	{0.3, 'PlaySoundHit','attack_voice'},
+	{0.7, 'PlaySound','stepwalk'},
+	{0.6, 'PlaySound','swish1'},
+	{0.7, 'damage'},
+	{1.2, 'PlaySound','swish2'},
+	{1.3, 'damage'}
+--	{1.8, 'EndTrails'}
+},nil,true}
+
+o.s_SubClass.Animations.death1 = {1.0, false, {
+  	{1.1,'PlaySound',"$/actor/falls/fall8"},
+ 	{1.1,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+  	{1.4,'PlaySound',"$/actor/falls/fall1"},
+  	{2.9,'PlaySound',"$/actor/leper/lepper-hook-lost1"}
+}}
+
+o.s_SubClass.Animations.death2 = {1.0, false, {
+  	{0.8,'PlaySound',"$/actor/falls/fall3"},
+  	{0.8,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+  	{1.2,'PlaySound',"$/actor/falls/fall4"},
+  	{1.2,'PlaySound',"$/actor/leper/lepper-hook-lost1"}
+}}
+
+o.s_SubClass.NearAttacks = {"atak1","atak2"}
+
+o.s_SubClass.notBleedingJoints.weapon = nil
+o.s_SubClass.RagdollCollisionsGib.Bones.belly_end = nil
+o.s_SubClass.RagdollCollisionsGib.Bones.weapon = {"weapon", "gibSplash", true}
+
+o.AiParams.weaponDamage = 20
+
+function o:CustomOnGib()
+	MDL.EnableJoint(self._Entity, MDL.GetJointIndex(self._Entity, "belly_end"), false)
+end

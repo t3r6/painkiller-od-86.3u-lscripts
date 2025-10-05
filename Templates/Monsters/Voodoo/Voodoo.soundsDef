@@ -1,0 +1,78 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'voodoo_krok1'},
+		dist1 = 3,
+		dist2 = 20
+	},
+	step2 = {
+		samples = {'voodoo_krok2'},
+		dist1 = 3,
+		dist2 = 20
+	},
+	bodyfalls = {
+		path = "actor/zombie_soldier/",
+		samples = {"zombs_bodyfalls1","zombs_bodyfalls2"},
+		dist1 = 16,
+		dist2 = 50
+	},
+	atak = {
+		path = "actor/leper_monk/",
+		samples = {'lepperm-barriermagic1','lepperm-barriermagic2'}, --'voodoo-atak1','voodoo-atak2'
+		dist1 = 20,
+		dist2 = 50,
+		disablePitch = true
+	},
+	onAttackOnce = {
+		samples = {"$/actor/leper_monk/lepperm-halt2","voodoo-halt2","voodoo-halt3"}, --"voodoo-halt1"
+		dist1 = 20,
+		dist2 = 50
+	},
+	hit = {
+		samples = {'voodoo-hit1','$/actor/leper_monk/lepperm-stick-throw-voice','voodoo-hit3'}, --'voodoo-hit2'
+		dist1 = 20,
+		dist2 = 50
+	},
+	death = {
+		samples= {"voodoo-death1","$/actor/leper/lepper-death2","voodoo-death3"}, --"voodoo-death2"
+		dist1 = 20,
+		dist2 = 50
+	},
+	walkVoice = {
+		samples = {"voodoo-walk-voice1","voodoo-walk-voice2","voodoo-walk-voice3"},
+   		dist1 = 15,
+		dist2 = 50,
+		playChance = 0.15
+	},
+	damage = {
+		samples = {'voodoo-damage'},
+		disablePitch = true
+	}
+}
+
+o.s_SubClass.SoundsDefinitionsBindings = {
+	walk   = {
+		{0.0,'PlaySoundHitBinded',"walkVoice"},
+		{0.6,'PlaySound',"step1"},
+		{0.0,'PlaySound',"step2"}
+	},
+	run   = {
+		{0.0,'PlaySoundHitBinded',"walkVoice"},
+		{0.6,'PlaySound',"step1"},
+		{0.0,'PlaySound',"step2"}
+	},
+	hit1 = {
+		{0.0,'PlaySoundHit',"hit"}
+	},
+	hit2 = {
+		{0.0,'PlaySoundHit',"hit"}
+	},
+	atak1 = {
+		{0.0,'StopLastSound'},
+		{0.05,'PlaySoundHit',"atak"}
+	},
+	death1 = {
+  		{1.1,'PlaySound',"$/actor/falls/fall9"},
+  		{1.5,'PlaySound',"$/actor/falls/fall6"},
+		{1.7,'PlaySound',"$/actor/falls/fall2"}
+	}
+}

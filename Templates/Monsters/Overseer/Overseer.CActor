@@ -1,0 +1,185 @@
+o.Model = "overseer"
+o.Scale = 2.4
+o.CreatePO = true
+o.Health = 1000
+o.WalkSpeed = 1.0
+o.RotateSpeed = 3.0
+o.NeverWalk = true
+o.throwHeart = "red"
+o.Animation = "idle"
+o.enableGibWhenHPBelow = -59
+o.disableFreeze = true
+
+o.ToughOne = true
+o.ScreamDamage = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 6000
+}
+
+o.s_SubClass = {
+	Animations = {
+		idle   = {1.0,false},
+		run = {1.0, true,{
+			{0.65,'PlaySound',"step1"},
+			{0.65,'FootFX','n_p_stop1'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','n_l_stop1'}
+		}},
+		attack1 = {1.4,false, {
+			{0.0,'PlaySoundHit',"attack_voice"},
+			{0.3,'PlaySound',"swish1"},
+			{1.0,'PlaySound',"swish2"},
+			{0.6,'damage',1,1},
+			{1.3,'damage',1,1}
+		}},
+		a2catch = {1.0,false,{
+			{0.3,'PlaySound',"swish1"},
+			{0.92,"Showweapon"}
+		}},
+		a2throw = {1.0,false,{
+			{0.0,'PlaySoundHit',"attack_voice"},
+			{0.0,'PlaySound',"throw"},
+			{0.92,"ThrowImmid",nil,true},
+			{0.921,"Wav"}
+		}},
+		a2wait = {1.0,false,{}},
+		attack3 = {1.0,false,{
+			{0.0,'PlaySoundHit',"attack_voice"},
+			{0.2,'Take'},
+			{1.8,'ThrowRagdoll'}
+		}}
+	},
+
+	Ambients = {"idle"},
+	NearAttacks = {"attack1"},
+
+	notBleedingJoints = {
+		Tool = true		   -- narazie wnetrze tablicy nie wykorzystane (hit w konkretna kosc)
+	},
+
+	DeathJoints = {
+		'LeftFoot','RightFoot','LeftLeg','RightLeg',
+		'LeftUpLeg','RightUpLeg','LeftArm','RightArm',
+		'LeftForeArm','RightForeArm','LeftHand','RightHand',
+		'snine1','spine2','Head'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"LeftForeArm", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"RightForeArm", "bodyfalls", true},
+			{"root", "bodyfalls", true},
+			{"Tool", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 100000,
+	GibExplosionRange = 3.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"LeftUpLeg","FX_gib_blood",-1},
+		{"RightUpLeg","FX_gib_blood",1},
+		{"LeftArm","FX_gib_blood",-1},
+		{"RightArm","FX_gib_blood",1},
+		{"root","FX_gib_blood",1},
+		{"Head","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftLeg", "gibSplash", true},
+			{"RightLeg", "gibSplash", true},
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"Haed", "gibSplash", true},
+			{"Tool", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 130
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","throwCorpse","hear","hunt","closeAttack","throw","waitforWeapon"},
+
+	viewDistance = 60,
+	viewDistance360 = 60,
+	viewAngle = 120,
+
+	weaponDamage = 20,
+	attackRange = 6.0,
+	attackRangeAngle = 100,
+	hearing = 1.5,
+	perception = 1.0,
+
+	GuardStill = true,
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {30,60},
+
+	walkStep = 6.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 15,
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.4,
+	escapeTime = 120,
+
+	updateSpeed = 0.33,
+	alwaysSee = true,
+	huntPlayer = false,
+
+	ThrowableItem = "Ohook.CItem",
+	throwAmmo = 9999,
+
+	throwRangeMin = 6,
+	throwRangeMax = 40,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwVelocity = 110,
+	throwDistMinus = 0.0,			-- <0 celuje za gracza, 0> przed gracza
+	minDelayBetweenThrow = 0.4,
+	throwChance = 10,
+
+	holdJointSrc = "RightHand",
+	holdJointDst = "k_szyja",
+
+	ABHp = 0.2,
+	throwAnim = "a2throw",
+	throwItemBindTo = "LeftHand",
+
+	damageByThrowenRagdoll = 50,
+	ragdollToThrowDistSearch = 20,
+
+	ragdollLiftSpeed = 3.5,					-- szybkosc podnoeszenia ragdolla (czyli tez wysokosc)
+	ragdollLiftRotationSpeed = 2.8,			-- szybkosc obracania ragdolla
+	hideMesh = "polySurfaceShape991",
+	ragdollThrowFX = "lm_fx",
+	ragdollThrowFXScale = 0.5,
+
+	throwRagdollDistMinus = 0.0,
+	throwRagdollVelocity = 60.0,
+	rotateRagdollToPlayer = true,				-- czy ragdoll przed rzuceniem ma sie obrocic w kierunku playera, false - do bindpos-y
+	throwRagdollRotationInterpolation = true,	-- czy plynnie ma sie ragdoll obracac do bindpos-y
+
+	bindedRagdollFX = {
+		name = "leperfx",
+		scale = 0.4
+	}
+}

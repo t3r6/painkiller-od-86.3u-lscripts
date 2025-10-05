@@ -1,0 +1,159 @@
+o.Model = "viking"
+o.Scale = 0.14
+o.Health = 95
+o.enableGibWhenHPBelow = -40
+o.CreatePO = true
+o.WalkSpeed = 0.7
+o.RunSpeed = 0.8
+o.RotateSpeed = 15		-- degrees per 1/30 sec
+o.throwHeart = true
+o.Animation = "idle1"
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 120
+}
+
+o.s_SubClass = {
+	rotateHead = 0.4,
+	rotateHeadBone = "Neck",
+	rotateHeadMaxSpeed = 0.1,
+	rotateHeadRight = Vector:New(-1.0, -1.0, -0.3),
+	rotateHeadLeft =  Vector:New(-1.0, -1.0, -0.3),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {0.7, false,{
+			{0.4,'Breath'},
+			{1.4,'Breath'}
+		}},
+		idle1 = {0.7, false, {
+			{0.4,'Breath'},
+			{1.6,'Breath'},
+			{2.8,'Breath'},
+			{4.0,'Breath'}
+		}},
+		idle2 = {0.7, false,{
+			{1.9,'Watersplash'}
+		}},
+		walk = {1.2, true},
+		run = {1.7, true,{
+			{0.5,'FootFX','s_p_srodstopie'},
+			{0.1,'FootFX','s_l_srodstopie'}
+		}},
+		attak1 = {1.3, false,{
+			{0.4,'BindTrailSword','trail_zombie','Weapon','Weapon_tip'},
+			{0.9,'damage'},
+			{0.95,'IfMissedPlaySound'},
+			{1.5,'EndTrailSword'}
+		}},
+		attak2 = {1.5, false,{
+			{0.0,'BindTrailSword','trail_zombie','Weapon','Weapon_tip'},
+			{0.7,'damage'},
+			{0.95,'IfMissedPlaySound'},
+			{1.4,'damage'},
+			{1.5,'EndTrailSword'}
+		}},
+		attak3 = {1.4, false, {
+			{0.5,'damage'},
+			{0.95,'IfMissedPlaySound'}
+		}},
+		hit1 = {1.0, false},
+		hit2 = {1.0, false},
+		death1 = {1.0, false},
+		death2 = {1.4, false}
+	},
+
+	Ambients = {"idle","idle1","idle2"},
+	Hits = {"hit1","hit2"},
+	NearAttacks = {"attak1","attak2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		Weapon = true
+	},
+
+	DeathJoints = {
+		'LeftFoot','RightFoot','LeftLeg','RightLeg',
+		'r_l_bark','r_p_bark','LeftForeArm','RightForeArm',
+		'LeftHand','RightHand','root','k_zebra','Neck'
+	},
+
+	hitGroundJoint = "Weapon",
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"LeftForeArm", "bodyfalls", true},
+			{"RightForeArm", "bodyfalls", true},
+			{"Weapon", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"LeftUpLeg","FX_gib_blood",-1},
+		{"RightUpLeg","FX_gib_blood",-1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"LeftShoulder","FX_gib_blood",-1},
+		{"RightShoulder","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"Weapon", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 150
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear","Rage"},
+
+	viewDistance = 160,
+	viewDistance360 = 20,
+	viewAngle = 179,
+
+	weaponDamage = 10,
+	attackRange = 2.9,
+	attackRangeAngle = 90,
+	delayBetweenAttacks = 15,
+
+	perception = 0.6,
+	walkStep = 10.0,
+	hearing = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = true,			-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {30,60},
+	guardRange = 30,
+	stopAfterWalking = 1,
+	stopAfterWalkingTime = {30,90},
+
+	chanceOfEscapeAfterFire = 0.04,
+	escapeTime = 70,
+	moveDisplacement = 4.0,
+	updateSpeed = 0.25,				-- brain (visibility) update speed, 1.0 - update every frame !!!!
+
+	walkAreaRandom = false,
+	soundAmbientDelay = 5.0
+}

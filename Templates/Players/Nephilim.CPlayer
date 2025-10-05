@@ -1,0 +1,64 @@
+o.Model = "mp-model-belial"
+o.s_SubClass.SoundsDefinitions =
+{
+    path  = "belial/",
+    dist1 = 10,
+    dist2 = 50,
+    Death =
+    {
+        dist1 = 15,
+        dist2 = 75,
+        samples = {"belial_death1", "belial_death2"}
+    },
+    Death_Gib =
+    {
+        dist1 = 15,
+        dist2 = 75,
+        samples = {"belial_gib2"}
+    },
+    Death_Telefrag =
+    {
+        dist1 = 10,
+        dist2 = 30,
+        samples = {"belial_gib1","belial_gib2","belial_gib3"}
+    },
+    Hurt_Small =
+    {
+        samples = {"belial_hurt_1","belial_hurt_2"}
+    },
+    Hurt_Medium =
+    {
+        samples = {"belial_hurt_3","belial_hurt_4"}
+    },
+	Hurt_Pent =
+	{
+		samples = {"$/actor/leper_monk/lepper-odrzut"}
+	},
+    Hurt_Big =
+    {
+        samples = {"belial_poison2","belial_poison3"}
+    },
+    Hurt_OnHitGround =
+    {
+        samples = {"belial-jump_end1","belial-jump_end2"}
+    },
+    Body_Falls =
+    {
+		path  = "multiplayer/player/",
+        dist1 = 10,
+        dist2 = 30,
+        samples = {"manplayer_bodyfalls"}
+    },
+    Jump =
+    {
+        dist1 = 10,
+        dist2 = 30,
+        samples = {"belial_jump_1","belial_jump_2"}
+    },
+    Jump_End  =
+    {
+        dist1 = 10,
+        dist2 = 30,
+        samples = {"belial-jump_end1","belial-jump_end2"}
+    }
+}

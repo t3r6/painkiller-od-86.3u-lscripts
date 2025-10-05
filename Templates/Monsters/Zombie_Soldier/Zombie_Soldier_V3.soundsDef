@@ -1,0 +1,22 @@
+o.s_SubClass.SoundsDefinitions.missingHead = nil
+o.s_SubClass.SoundsDefinitions.bodyfalls.path = "actor/zombie_soldier/"
+o.s_SubClass.SoundsDefinitions.weaponlost.path = "actor/zombie/"
+o.s_SubClass.SoundsDefinitions.weaponlost.samples = {"zombie-weapon-lost3","zombie-weapon-lost2","zombie-weapon-lost1"} --"zombs-weapon-lost1","zombs-weapon-lost2","zombs-weapon-lost3"
+o.s_SubClass.SoundsDefinitions.swishpr.path = "actor/zombie_soldier/"
+o.s_SubClass.SoundsDefinitions.swish.path = "actor/zombie_soldier/"
+o.s_SubClass.SoundsDefinitions.missed.path = "actor/zombie_soldier/"
+
+o.s_SubClass.SoundsDefinitions.step1 = {
+	path = "actor/hellbiker/",
+	samples = {'hellb-krokp'}, --'zombs_krok1'
+	dist1 = 10,
+	dist2 = 20
+}
+o.s_SubClass.SoundsDefinitions.step2 = {
+	path = "actor/hellbiker/",
+	samples = {'hellb-krokl'}, --'zombs_krok2'
+	dist1 = 10,
+	dist2 = 20
+}
+
+o.s_SubClass.SoundsDefinitions.damage.path = "actor/zombie/"

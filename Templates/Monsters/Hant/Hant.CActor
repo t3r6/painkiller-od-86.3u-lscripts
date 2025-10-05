@@ -1,0 +1,192 @@
+o.Model = "hant"
+o.Scale = 1.3
+o.CreatePO = true
+o.Health = 125
+o.WalkSpeed = 1.3
+o.RunSpeed = 1.6
+o.RotateSpeed = 8
+o.enableGibWhenHPBelow = -41
+o.throwHeart = true
+o.NeverWalk = true
+o.Animation = "idle_default"
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,	-- pozniej sphere
+	Mass	 = 400
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,			-- zakres
+	rotateHeadBone = "neck",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-0.5, 1.0, -1.0),
+	rotateHeadLeft =  Vector:New(-0.5, 1.0, -1.0),
+	rotateHeadCoords = Vector:New(2, 2, 3),
+
+	Animations = {
+		idle_default = {1.0,false,{
+			{0.5,'PlaySoundHit',"idle"}
+		}},
+		run = {1.0,true,{
+			{0.0,'PlaySoundHitBinded',"run_idle"},
+			{0.8,'PlaySound',"step1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySound',"step2"},
+			{0.0,'FootFX','s_l_srodstopie'}
+		}},
+		attack1 = {1.4,false,{
+			{0.0,'PlaySoundHit',"atak1"},
+			{0.0, 'BindTrails'},
+			{0.5,'PlaySound',"swish"},
+			{0.4,'damage',1,0},
+			{1.0,'damage',1,0},
+			{1.1,'PlaySound',"swish"},
+			{1.5, 'EndTrails'}
+		}},
+		attack2 = {0.7,false,{
+			{0.5,'PlaySoundHit',"bliti"},
+			{0.6,'StartBreath','breath'},
+			{0.7,'CheckDamageFromFlame'},
+			{0.75,'CheckDamageFromFlame'},
+			{0.8,'CheckDamageFromFlame'},
+			{0.85,'CheckDamageFromFlame'},
+			{0.9,'CheckDamageFromFlame'},
+			{0.95,'CheckDamageFromFlame'},
+			{1.0,'CheckDamageFromFlame'},
+			{1.05,'CheckDamageFromFlame'},
+			{1.1,'CheckDamageFromFlame'},
+			{1.15,'CheckDamageFromFlame'},
+			{1.2,'CheckDamageFromFlame'},
+			{1.25,'CheckDamageFromFlame'},
+			{1.3,'CheckDamageFromFlame'},
+			{1.35,'CheckDamageFromFlame'},
+			{1.4,'CheckDamageFromFlame'},
+			{1.45,'CheckDamageFromFlame'},
+			{1.55,'StopBreath'}
+		}},
+		hit1 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hit"},
+			{0.7,'BindFX',"hitblood"}
+		}},
+		death1 = {1.0, false, {
+			{0.3,'PlaySoundHit',"$/actor/mw_hant/hant-death1"},
+  			{1.2,'PlaySound',"$/actor/falls/fall4"},
+  			{1.3,'PlaySound',"$/actor/falls/fall3"}
+		}},
+		death2 = {1.0, false, {
+			{0.3,'PlaySoundHit',"$/actor/mw_hant/hant-death1"},
+  			{2.0,'PlaySound',"$/actor/falls/fall8"},
+  			{3.0,'PlaySound',"$/actor/falls/fall3"}
+		}}
+	},
+
+	Ambients = {"idle_default"},
+	NearAttacks = {"attack1","attack2"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	DeathJoints = {
+		'l_leg','r_leg','l_forearm','r_forearm','l_hand','r_hand','root','spine_2','neck'
+	},
+
+	hitGroundJoint = "r_hand",
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"neck", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_p_lokiec", "bodyfalls", true},
+			{"r_l_lokiec", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 12000,
+	GibExplosionRange = 1.8,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"root","hantrozp",1},
+		{"spine_2","hantrozp",-1},
+		{"r_p_bark","hantrozp",-1},
+		{"r_l_bark","hantrozp",-1},
+		{"neck","hantrozp",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+	 	MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"spine_2", "gibSplash", true},
+			{"neck", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","flee","closeAttack"},
+
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 20,
+	weapon2Damage = 2,
+	attackRange = 4,
+	secondattackRange = 7,
+	attackRangeAngle = 100,
+	hearing = 1.0,
+	perception = 1.0,
+	changePosAfterFire = 0.4,
+
+	guardAngle = {-120,120},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {90,120},
+
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.04,
+	escapeTime = 60,
+
+	updateSpeed = 0.6,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	delayBetweenAttacks = 15,
+	weapon = {
+		maxDist = 13.0,
+		minDist = 3,
+		maxYaw = 60,
+		maxPitch = 45
+	},
+
+	FarAttacks = {"attack2"},
+
+	weaponBindPos = "neck",					-- skad wylatuja pociski (i Particle)
+	weaponBindPosShift = Vector:New(0.0,0.0,0.0),
+
+	flameRange = 10.0,
+	flameDamage = 20.0,
+
+	disableEscapeWhenTooClose = true,
+	doNotBreakFarAttack = true,
+	doNotRotateWhenShooting = false
+}

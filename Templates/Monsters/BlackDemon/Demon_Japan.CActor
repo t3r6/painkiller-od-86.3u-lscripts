@@ -1,0 +1,6 @@
+o.BaseObj = "BlackDemon.CActor"
+
+o.s_SubClass.xchgTextures = {
+		{"mp_player_2_tex_2","black_demon_v2_2_tex_2"},
+		{"mp_player_2_tex_2_add","black_demon_v2_2_tex_2_add"},
+	}

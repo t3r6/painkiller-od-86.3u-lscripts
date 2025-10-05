@@ -1,0 +1,106 @@
+o.Model = "hendemon"
+o.Scale = 1.4
+o.CreatePO = true
+o.Health = 20
+o.WalkSpeed = 1
+o.throwHeart = false
+o.RunSpeed = 6
+o.NeverWalk = true
+o.RotateSpeed = 10
+o.enableGibWhenHPBelow = 0.01
+o.demonHitDisable = true
+o.Animation = "atak"
+o.NotCountable = true
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 100
+}
+
+o.s_SubClass = {
+    SoundDir = "mw_hengun",
+	Animations = {
+		atak   = {1.0,false,{}}
+    },
+
+	run = {"atak"},
+	Ambients = {"atak"},
+
+	DeathJoints = {'root'},
+
+	ragdollJoint = "root",
+    RagdollCollisions = {
+        MinStren = 2.5,
+        MinTime = 0.3,
+        Bones = {	-- joint, {sounds}, blood
+			{"tail", "bodyfalls", true},
+			{"head", "bodyfalls", true},
+			{"root", "bodyfalls", true}
+		}
+    },
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "peri",
+	GibEmitters = {},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+    	MinStren = 6.0,
+	    MinTime = 0.8,
+	    Bones = {
+			{"root", "gibSplash", false}
+		}
+	}
+}
+
+o.s_IsNotAbleToGibRagdoll = {}
+
+o.DeathTimer = 140                  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+o.randomizeWalks = 0
+
+o.AiParams = {
+	aiGoals = {"hunt","hear","runToPlayer"},
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 15,
+	attackRange = 2.5,
+	attackRangeAngle = 120,
+	hearing = 1.5,
+	perception = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.45,
+	stopAfterWalkingTime = {30,90},
+
+	walkStep = 4.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 20,
+	moveDisplacement = 2.4,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 100,
+	alwaysSee = true,
+
+	updateSpeed = 0.2,
+	actionDistance = 2.6,
+
+	Explosion = {
+		ExplosionStrength = 1500,
+		ExplosionRange = 8,
+		Damage = 12
+	},
+
+	stopBeforeExpl = true,
+	runToPlayerRun = true,
+	dontRunWhenHunt = true
+}

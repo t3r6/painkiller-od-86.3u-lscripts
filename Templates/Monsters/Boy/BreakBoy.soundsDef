@@ -1,0 +1,51 @@
+o.s_SubClass.SoundsDefinitions.atakBB = {
+	samples = {'Boy-atakBB','Boy-atakBB2'},
+	dist1 = 10,
+	dist2 = 30
+}
+
+o.s_SubClass.SoundsDefinitions.swish = {
+	path = "actor/zombie/",
+	samples = {'zombie_swish1'}, --'Boy-swish'
+	dist1 = 10,
+	dist2 = 30
+}
+
+o.s_SubClass.SoundsDefinitions.damage = {
+	path = "actor/evilmonk/",
+	samples = {'evil_axe-hit'}, --'Boy-damageBB'
+	dist1 = 10,
+	dist2 = 30
+}
+
+o.s_SubClass.SoundsDefinitions.death = {
+	samples = {"Boy-deathBB1","Boy-deathBB2","Boy-deathBB3"},
+	dist1 = 16,
+	dist2 = 60
+}
+
+o.s_SubClass.SoundsDefinitions.hit = {
+	samples = {"Boy-hitBB1","Boy-hitBB2","Boy-hitBB3"},
+	dist1 = 16,
+	dist2 = 60
+}
+
+o.s_SubClass.SoundsDefinitions.walkVoice = {
+	samples = {"Boy-walkvoiceBB1","Boy-walkvoiceBB2","BB-halt1"}, --"Boy-walkvoiceBB3"
+	dist1 = 15,
+	dist2 = 50,
+	playChance = 0.15
+}
+
+o.s_SubClass.SoundsDefinitions.onAttackOnce = {
+	samples = {"BB-halt1","BB-halt2"},
+	dist1 = 30,
+	dist2 = 70
+}
+
+-----------------------------------------------
+
+o.s_SubClass.SoundsDefinitionsBindings.atak = {
+	{0.0,'PlaySoundHit',"atakBB"},
+	{1.3,'PlaySound',"swish"},
+}

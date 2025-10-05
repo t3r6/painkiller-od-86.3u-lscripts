@@ -1,0 +1,6 @@
+o.BaseObj = "CItem"
+o.Mesh = "pSphereShape1"
+o.Pack = "Kamyk.dat"
+o.Scale = 0.3
+o.Health = 10
+o.Pinned = true

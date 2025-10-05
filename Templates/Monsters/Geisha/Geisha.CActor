@@ -1,0 +1,185 @@
+o.Model = "geisha"
+o.Scale = 1
+o.Health = 129
+o.ABhp = 69
+o.CreatePO = true
+o.WalkSpeed = 1
+o.RunSpeed = 1.6
+o.NeverWalk = true
+o.RotateSpeed = 20		-- degrees per 1/30 sec
+o.enableGibWhenHPBelow = -44
+o.throwHeart = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 120,
+}
+
+o.s_SubClass = {
+	rotateHead = 0.7,
+	rotateHeadBone = "k_neck",
+	rotateHeadMaxSpeed = 0.1,
+	rotateHeadRight = Vector:New(1.0, 0.0, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, 0.0, -1.0),
+	rotateHeadCoords = Vector:New(3, 1, 2),
+	rotateHeadCoordsAdd = Vector:New(0, 0.2, 0),
+
+	Animations = {
+		idle = {0.7, false},
+		idle2 = {0.7, false},
+		walk = {1.4, false,{		-- 1.0
+			{0.07,'FootFX','l_toe'},
+			{0.9,'PlaySound',"step1"},
+			{0.35,'PlaySound',"step2"},
+			{0.65,'FootFX','r_toe'}
+		}},
+		run = {1, true,{
+			{0.07,'FootFX','l_toe'},
+			{0.6,'PlaySound',"step1"},
+			{0.25,'PlaySound',"step2"},
+			{0.65,'FootFX','r_toe'}
+		}},
+		attack1 = {1.2, false,{				-- z tarcza
+			{0.2,'PlaySoundHit',"atak"},
+			{0.4,'PlaySound',"swish1"},
+			{0.1,'BindTrailSword','trail_kolek','r_hand','fan_joint','fan_a2'},
+			{0.7,'damage',},
+			{1.0,'EndTrailSword'}
+		}},
+		attack2 = {1.35, false,{
+			{0.2,'PlaySoundHit',"atak"},
+			{0.6,'PlaySound',"swish2"},
+	   		{1.1,'ThrowImmid'},
+			{1.11,'ThrowImmid',nil,nil,nil,-3},
+			{1.11,'ThrowImmid',nil,nil,nil,3}
+		}},
+		attack3 = {1.0, false,{
+			{0.0,'StopLastSound'},
+			{0.1,'PlaySound',"suicide"},
+			{0.9,'PlaySound',"bodyfalls"},
+	  		{0.491,'ThrowImmid'},
+			{0.492,'ThrowImmid',nil,nil,nil,-5},
+			{0.493,'ThrowImmid',nil,nil,nil,5},
+			{0.494,'ThrowImmid',nil,nil,nil,-15},
+			{0.496,'ThrowImmid',nil,nil,nil,15},
+			{0.497,'ThrowImmid',nil,nil,nil,-25},
+			{0.498,'ThrowImmid',nil,nil,nil,25},
+			{0.495,'ThrowImmid',nil,nil,nil,-45},
+			{0.499,'ThrowImmid',nil,nil,nil,45},
+			{0.498,'ThrowImmid',nil,nil,nil,-65},
+			{0.498,'ThrowImmid',nil,nil,nil,65},
+			{0.495,'tdai'}
+		}},
+		hit = {1.0, false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}}
+	},
+
+	Ambients = {"idle","idle2"},
+	NearAttacks = {"attack1"},
+	Hits = {"hit","hit2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		fan_joint = true
+	},
+
+	DeathJoints = {
+		'l_foot','r_foot','l_leg','r_leg',
+		'l_ForeArm','r_ForeArm','l_hand','r_hand',
+		'k_ogo','k_ramiona','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 6.0,
+		MinTime = 0.6,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_ForeArm", "bodyfalls", true},
+			{"l_ForeArm", "bodyfalls", true},
+			{"fan_joint", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"k_ogo","FX_gib_blood",-1},
+		{"k_ramiona","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1},
+		{"root","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_up_leg", "gibSplash", true},
+			{"r_leg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"l_ForeArm", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"fan_joint", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 240
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear","throw"},
+
+	viewDistance = 60,
+	viewDistance360 = 12,
+	viewAngle = 170,
+
+	weaponDamage = 35,
+	attackRange = 2.8,
+	attackRangeAngle = 110,
+	delayBetweenAttacks = 10,
+
+	perception = 1.0,
+	walkStep = 10.0,
+	hearing = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = true,			-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {30,60},
+	guardRange = 40,
+	stopAfterWalking = 1,
+	stopAfterWalkingTime = {30,90},
+	chanceOfEscapeAfterFire = 0.04,
+	escapeTime = 70,
+	moveDisplacement = 3.6,
+	updateSpeed = 0.25,				-- brain (visibility) update speed, 1.0 - update every frame !!!!
+
+	walkAreaRandom = false,
+
+	soundAmbientDelay = 5.0,
+
+	ThrowableItem = "Jehlice.CItem",
+	throwItemBindTo = "l_hand",
+	throwItemBindToOffset = Vector:New(0,1,0),
+	throwVelocity = 4,
+	throwAngle = 0,
+	throwAnim = "attack2",
+	throwAmmo = 9999,
+	throwRangeMin = 7,
+	throwRangeMax = 40,
+	minDelayBetweenThrow = 2,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwDistMinus = 0
+}

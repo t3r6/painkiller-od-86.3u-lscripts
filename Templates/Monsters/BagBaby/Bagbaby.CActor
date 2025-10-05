@@ -1,0 +1,136 @@
+o.Model = "bagbaby"
+o.Scale = 0.7
+o.CreatePO = true
+o.Health = 120
+o.WalkSpeed = 1
+o.RunSpeed = 1
+o.RotateSpeed = 10
+o.enableGibWhenHPBelow = 1
+o.throwHeart = true
+
+if Tweak.GlobalData.GermanVersion then
+	o.Model = "bagbaby_german"
+	o.enableGibWhenHPBelow = nil
+end
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 100
+}
+
+o.s_SubClass = {
+	rotateHead = 0.5,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.14,
+	SoundDir = "bagbaby",
+	Animations = {
+		idle = {1.0,false},
+		run = {2.5,true,{
+			{0.0,'FootFX','s_l_srodstopie',0.04},
+			{0.7,'FootFX','s_p_srodstopie',0.04}
+		}},
+		walk = {1.0,true,{
+			{0.0,'FootFX','s_l_srodstopie',0.04},
+			{0.7,'FootFX','s_p_srodstopie',0.04}
+		}},
+		explode   = {4.0,false,{}}
+	},
+
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja", "bodyfalls", false},		-- joint, {sounds}, blood
+			{"r_P_lokiec1", "bodyfalls", false},
+			{"r_L_lokiec", "bodyfalls", false}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibBindSound = true,
+	GibEmitters = {
+		{"k_zebra","but",-1},
+		{"k_szyja","but",-1},
+		{"k_zebra","FX_gib_blood",-1},
+		{"root","FX_gib_blood",-1},
+		{"w16","FX_gib_blood",-1},
+		{"n_l_kolano","FX_gib_blood",-1},
+		{"n_p_kolano","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"k_zebra", "gibSplash", false},
+			{"k_szyja", "gibSplash", false}
+		}
+	},
+
+	notBleedingJoints = {
+		n_p_bidro = true, n_l_bidro = true,
+		root = true, k_zebra = true,
+		w1 = true, w3 = true
+	},
+
+	DeathJoints = {
+		'n_p_kolano','n_l_kolano','k_ogo','k_szyja'
+	}
+}
+
+o.s_IsNotAbleToGibRagdoll = {}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+o.randomizeWalks = 0
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","runToPlayer"},
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 15,
+	attackRange = 2.5,
+	attackRangeAngle = 120,
+	hearing = 1.5,
+	perception = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.45,
+	stopAfterWalkingTime = {30,90},
+
+	walkStep = 4.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 20,
+	moveDisplacement = 2.4,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 100,
+
+	updateSpeed = 0.2,
+
+	actionDistance = 2.6,
+	collisionAnim = "explode",
+
+	alwaysSee = true,
+
+	Explosion = {
+		ExplosionStrength = 1500,
+		ExplosionRange = 8,
+		Damage = 30
+	},
+
+	stopBeforeExpl = true,
+
+	runToPlayerRun = true,
+	dontRunWhenHunt = true
+}

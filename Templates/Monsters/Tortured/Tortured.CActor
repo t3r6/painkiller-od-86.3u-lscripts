@@ -1,0 +1,190 @@
+o.Model = "tortured"
+o.Scale = 1.05
+o.CreatePO = true
+o.Health = 105
+o.WalkSpeed = 2
+o.RunSpeed = 3
+o.RotateSpeed = 10
+o.NeverRun = false
+o.Animation = "idle"
+o.customgibexpsound = {"actor/gibs/tortured_gib"}
+o.enableGibWhenHPBelow = -35
+o.throwHeart = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 100
+}
+
+o.s_SubClass = {
+	Animations = {
+		idle = {1.0,false},
+		idle1 = {1.0,false},
+		walk = {1.0,true,{
+			{0.0,'PlaySoundHitBinded',"walk_voice1"},
+			{0.65,'PlaySound',"walk1_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.0,'PlaySound',"walk1_2"},
+			{1.0,'FootFX','s_l_srodstopie'}
+		}},
+		run = {1.0,true, {
+			{0.0,'PlaySoundHitBinded',"walk_voice2"},
+			{0.65,'PlaySound',"walk4_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.6,'PlaySound',"walk4_1"},
+			{1.6,'FootFX','s_l_srodstopie'}
+		}},
+		atak1 = {1.3,false,{
+			{0.2,'PlaySoundHit',"atak1"},
+			{0.5,'PlaySound',"blood1"},
+			{0.8,'PlaySound',"swish_atak1"},
+			{0.8,'ThrowImmid',nil,true,'r_l_bark'},
+			{0.9,'ThrowImmid',nil,true,'l_forehand'},
+			{1.0,'ThrowImmid',nil,true,'r_p_bark'},
+			{1.1,'ThrowImmid',nil,true,'r_forehand'}
+		}},
+		atak2 = {1.3,false,{
+			{0.0,'PlaySound',"swish_atak1"},
+			{0.2,'PlaySoundHit',"atak1"},
+			{0.3,'damage',nil,nil,"damageSpikes",true},
+			{0.5,'PlaySound',"blood2"}
+		}},
+		atak3 = {1.3,false,{
+			{0.0,'PlaySoundHit',"atak2"},
+			{0.8,'PlaySound',"swish_atak2"},
+			{1,'damage'},
+			{1.5,'damage'}
+		}},
+		hit1 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {2.3, false, {
+			{1.6,'BindFX','deathsplat1'},
+			{1.6,'BindFX','deathsplat2'},
+			{1.8,'BindFX','deathsplat3'},
+			{1.8,'BindFX','deathsplat4'},
+			{2.0,'BindFX','deathsplat5'},
+
+			{1.3,'PlaySound',"$/actor/falls/fall8"},
+			{1.3,'PlaySound',"$/actor/deaths/chain_drop1"},
+			{1.3,'PlaySound',"$/impacts/chest-wood-impact1"},
+			{1.1,'PlaySound',"$/actor/mw_leglessfreak/legless_meat"}
+		}},
+	 	death2 = {2.3, false, {
+			{1.3,'PlaySound',"$/actor/falls/fall8"},
+			{1.3,'PlaySound',"$/actor/deaths/chain_drop1"},
+			{1.3,'PlaySound',"$/impacts/chest-wood-impact2"},
+			{1.3,'PlaySound',"$/impacts/chest-wood-impact2"},
+			{1.3,'PlaySound',"$/impacts/chest-wood-impact3"},
+			{1.1,'PlaySound',"$/actor/mw_leglessfreak/legless_meat"}
+	 	}}
+	},
+
+	Ambients = {"idle","idle1"},
+	NearAttacks = {"atak3"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	DeathJoints = {
+		'l_leg','r_leg','l_foot','r_foot',
+		'l_forehand','r_forehand','l_thumb_01','r_thumb_01',
+		'root','k_zebra','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = { -- joint, {sounds}, blood
+			{"k_szyja", "bodyfalls", true},
+			{"r_forehand", "bodyfalls", true},
+			{"l_forehand", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"l_up_leg","FX_gib_blood",-1},
+		{"r_up_leg","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"k_zebra","FX_gib_blood",1},
+		{"root","FX_gib_blood",-1},
+		{"k_szyja","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"k_szyja", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","closeAttack","spikesAttack","throw"},
+
+	viewDistance = 90,
+	viewDistance360 = 30,
+	viewAngle = 100,
+
+	weaponDamage = 10,
+	attackRange = 3.5,
+	attackRangeAngle = 120,
+	hearing = 1.5,
+	perception = 1.0,
+
+	secondattackRange = 1.5,
+	weapon2Damage = 20,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.4,
+	stopAfterWalkingTime = {10,20},
+
+	walkStep = 5.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 0,
+	moveDisplacement = 0,
+
+	chanceOfEscapeAfterFire = 0.1,
+	escapeTime = 0.3,
+
+	updateSpeed = 0.3,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	ThrowableItem = "Tang.CItem",
+	throwItemBindTo = "r_l_bark",
+	throwAnim = "atak1",
+	throwAmmo = 9999,
+	throwRangeMin = 7,
+	throwRangeMax = 35,
+	minDelayBetweenThrow = 2,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwAngle = -1,
+	throwVelocity = 130,
+	throwDistMinus = -1.0,			-- <0 celuje za gracza, 0> przed gracza
+	throwAngularVelocitySpeed = 20
+}

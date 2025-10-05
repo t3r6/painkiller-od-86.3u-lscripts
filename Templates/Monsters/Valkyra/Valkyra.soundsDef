@@ -1,0 +1,73 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/zombie/",
+	step1 = {
+		samples = {'zombie_krok1'}, --'valkyra_krok1'
+		dist1 = 10,
+		dist2 = 30
+	},
+	step2 = {
+		samples = {'zombie_krok2'}, --'valkyra_krok2'
+		dist1 = 10,
+		dist2 = 30
+	},
+	swish = {
+		samples = {'zombie_swish1','zombie_swish2'}, --'valkyra_swish1','valkyra_swish2'
+		dist1 = 10,
+		dist2 = 30
+	},
+	swish_flame = {
+		path = "actor/mw_valkyr/",
+		samples = {'valkyra_flame_at'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	atak1 = {
+		samples = {'zombie_at1','zombie_at2','zombie_at3'}, --'valkyra_at1','valkyra_at2','valkyra_at3'
+		dist1 = 10,
+		dist2 = 30
+	},
+	atak3 = {
+		samples = {'zombie_at3'}, --'valkyra_at3'
+		dist1 = 10,
+		dist2 = 25
+	},
+	hit = {
+		samples = {'monster_zombie_warlord_hit1','monster_zombie_warlord_hit2','monster_zombie_warlord_hit3'}, --'monster_valkyra_warlord_hit1','monster_valkyra_warlord_hit2','monster_valkyra_warlord_hit3'
+		dist1 = 30,
+		dist2 = 70
+	},
+	bodyfalls = {
+		samples = {'zombie-bodyfalls1','zombie-bodyfalls2'}, --'valkyra-bodyfalls1','valkyra-bodyfalls2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		samples = {'zombie-weapon-lost1','zombie-weapon-lost2','zombie-weapon-lost3'}, --'valkyra-weapon-lost1','valkyra-weapon-lost2','valkyra-weapon-lost3'
+		dist1 = 16,
+		dist2 = 60
+	},
+	attackAmbient = {
+		samples = {'zombie_attackscream1','zombie_attackscream2','zombie_attackscream3'}, --'valkyra_attackscream1','valkyra_attackscream2','valkyra_attackscream3'
+		dist1 = 16,
+		dist2 = 60
+	},
+    death = {
+		samples = {'monster_zombie_warlord_death1','monster_zombie_warlord_death2','monster_zombie_warlord_death3'}, --'monster_valkyra_warlord_death1','monster_valkyra_warlord_death2','monster_valkyra_warlord_death3'
+		dist1 = 16,
+		dist2 = 60
+	},
+    OnSpawn = {
+		samples = {'zombie_at1','zombie_at2','zombie_at3'}, --'valkyra_at1','valkyra_at2','valkyra_at3'
+		dist1 = 16,
+		dist2 = 60
+	},
+    damage = {
+		samples = {'zombie_hits_hero'} --'valkyra_hits_hero'
+    },
+	shieldhit = {
+        path = "actor/hellbiker/",
+		samples = {"hellb-attack-head-hit"}, --"valkyra_shieldhit"
+		dist1 = 8,
+		dist2 = 30
+	}
+}

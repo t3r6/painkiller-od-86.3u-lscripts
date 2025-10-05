@@ -1,0 +1,204 @@
+o.Model = "flamer"
+o.CreatePO = true
+o.Scale = 1
+o.Health = 120
+o.RotateSpeed = 14
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.throwHeart = true
+o.ShotgunCheckAllPellets = true
+o.enableGibWhenHPBelow = -1
+o.ToughOne = true
+o.ScreamDamage = 70
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 140,
+	InertiaTensorMultiplier = 0.2
+}
+
+o.s_SubClass = {
+	rotateHead = 3.1415 * 0.3,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.1, -0.1),
+	rotateHeadLeft =  Vector:New(1.0, -0.1, -0.1),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {1.0, false},
+		walk = {1.4, true,{
+			{0.1,'FootFX','s_l_srodstopie'},
+			{0.7,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySoundHitBinded',"halt"},
+			{0.1,'PlaySound',"step1"},
+			{0.7,'PlaySound',"step2"}
+		}},
+		run	= {1.2, true, {
+			{0.1,'FootFX','s_l_srodstopie'},
+			{0.7,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySoundHitBinded',"halt"},
+			{0.1,'PlaySound',"step2"},
+			{0.7,'PlaySound',"step1"}
+		}},
+		attack1	= {1.2, false, {
+			{0.15,'Flame'},
+			{0.0,'PlaySoundHit',"flamevoice"},
+			{0.2,'CheckDamageFromFlame'},
+			{0.4,'CheckDamageFromFlame'},
+			{0.6,'CheckDamageFromFlame'},
+			{0.8,'CheckDamageFromFlame'},
+			{0.9,'CheckDamageFromFlame'},
+			{1.1,'CheckDamageFromFlame'},
+			{1.3,'CheckDamageFromFlame'},
+			{1.5,'CheckDamageFromFlame'},
+			{1.7,'CheckDamageFromFlame'},
+			{1.9,'CheckDamageFromFlame'},
+			{2.0,'CheckDamageFromFlame'},
+			{2.1,'CheckDamageFromFlame'},
+			{2.9,'CheckDamageFromFlame'},
+			{2.5,'CheckDamageFromFlame'}
+		}, 0.15},
+		attack2 = {1.8, false,{
+			{0.0,'PlaySound',"swish"},
+			{0.5,'damage',10,10}
+		}},
+		hit1 = {1.6, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.6, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}}
+	},
+
+	NearAttacks = {"attack2"},
+	Ambients = {"idle"},
+	Hits = {"hit1","hit2"},
+
+	notBleedingJoints = {
+		l_leg = true, r_leg = true, l_up_leg = true, r_up_leg = true,
+		r_hand = true, l_hand = true, l_ForeArm = true, r_ForeArm = true, r_l_bark = true, r_r_bark = true,
+		root = true, k_zebra = true,
+		bag = true, weapon_joint = true
+	},
+
+	DeathJoints = {
+		'l_foot','r_foot','l_leg','r_leg',
+		'r_l_bark','r_r_bark','l_ForeArm','r_ForeArm',
+		'root','k_zebra','k_neck'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.0,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja","bodyfalls",true},		-- joint, {sounds}, blood
+			{"l_leg","bodyfalls",true},
+			{"r_leg","bodyfalls",true},
+			{"weapon_joint","weaponlost",false},
+			{"bag","weaponlost2",false}
+		}
+	},
+
+	GibExplosionStrength = 9000,
+	GibExplosionRange = 3.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_r_bark","FX_gib_blood",1},
+		{"l_leg","FX_gib_blood",-1},
+		{"l_up_leg","FX_gib_blood",-1},
+		{"r_up_leg","FX_gib_blood",1},
+		{"root","explo_barrelarab",1},
+		{"k_szyja","FX_gib_blood",-1},
+		{"k_zebra","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", "gibSplash", true},
+			{"r_r_bark", "gibSplash", true},
+			{"l_leg", "gibSplash", true},
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"weapon_joint", "weaponlost", false},
+			{"bag", "weaponlost2", false}
+		}
+	}
+}
+
+o.shadow = 128
+o.stakeCanHitNotLinkedJoint = true
+o.burnPFX = "masoburn"
+o.burnPFXSize = 0.15
+o.flamerFX = "flamethr"
+o.flameDamage = 10
+
+o.AiParams = {
+	aiGoals = {"idle","closeAttack","hunt","hear","FarAttack"},
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 230,				-- kat widzenia
+	viewDistance360 = 8,			-- zasieg widzenia z katem widzenia 360 stopni
+
+	weaponDamage = 20,
+	attackRange = 3,
+	attackRangeAngle = 90,
+	delayBetweenAttacks = -1,
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60},-- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	changePosAfterFire = 0,		-- szansa, ze zmieni pozycje po strzale
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0,  	-- szansa, ze monster ucieknie po strzale
+	escapeTime = 30,			-- typowy czas ucieczki
+
+	updateSpeed = 0.3,
+	alwaysSee = false,
+	huntPlayer = false,
+	doNotRotateWhenShooting = false,
+
+	continousAttack = false,
+	disableEscapeWhenTooClose = true,
+	weapon = {
+		maxDist = 9,
+		minDist = 1,
+		maxYaw = 45,
+		maxPitch = 45
+	},
+
+	FarAttacks = {"attack1"},
+
+	weaponBindPos = "weapon_joint",
+	minDelayBetweenBurn = 1.0,
+
+	Explosion = {				-- do wybuchu broni
+		ExplosionStrength = 3000,
+		ExplosionRange = 6,
+		Damage = 200
+	}
+}
+

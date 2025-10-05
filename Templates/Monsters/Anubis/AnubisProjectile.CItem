@@ -1,0 +1,5 @@
+o.BaseObj = "Quarrel.CItem"
+o.Scale = 0.01
+o.Damage = 10
+o.bindParticle = {"c_headfx", 0.2, 0,0,0.4}
+o.hitGroundParticle = {"arrow_hitground", 0.4}

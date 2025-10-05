@@ -1,0 +1,8 @@
+o.BaseObj = "Butcher.CActor"
+o.Scale = 0.7
+o.Health = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass = 200
+}

@@ -1,0 +1,4 @@
+o.BaseObj = "HellBiker_V4_Nail.CItem"
+o.Mesh = "polySurfaceShape1"
+o.Pack = "P_Tang.dat"
+o.Damage = 10

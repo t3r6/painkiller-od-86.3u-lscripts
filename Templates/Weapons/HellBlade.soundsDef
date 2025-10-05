@@ -1,0 +1,33 @@
+o.s_SubClass.SoundsDefinitions =
+{
+    path = "weapons/hellblade/",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+	throw_swish =
+	{
+       samples = {"hellblase_throwswish2","$/actor/zombie/zombie_swish2"} --"hellblase_throwswish3"
+	},
+    hellblade_swish =
+    {
+		path = "actor/zombie/",
+        samples = {"zombie_swish1"} --"hellblade_swish"
+    },
+    dark_swish0 =
+    {
+        samples = {"dark_swish"}
+    },
+    dark_swish =
+    {
+        samples = {"dark_swish1","dark_swish2","dark_swish3"}
+    },
+    heater_shot =
+    {
+        samples = {"phantomblades"}
+    },
+    out_of_ammo =
+    {
+        path = "weapons/assault-rifle/",
+        samples = {"weapon_rifle_empty"}
+    }
+}

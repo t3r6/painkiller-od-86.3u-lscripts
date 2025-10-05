@@ -1,0 +1,184 @@
+o.Model = "tentacle_monster"
+o.Scale = 1.7
+o.Health = 189
+o.CreatePO = true
+o.WalkSpeed = 5.0
+o.RunSpeed = 1.0
+o.RotateSpeed = 0
+o.DisableRotate = true
+o.enableGibWhenHPBelow = -59
+o.throwHeart = true
+o.NeverMove = true
+o.NeverRun = true
+o.TestDeathZone = false
+o.Pinned = true
+o.DontIdleafterWalk = true
+o.transformIntoBigVampFX = "FX_transform"
+o.enableTransformHP = -150
+o._treasuresGained = 99999
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 1500,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass = {
+	rotateHead = math.pi*2,			-- zakres
+	rotateHeadBone = "chapadlo_002",
+	rotateHeadMaxSpeed = 1,
+	rotateHeadRight = Vector:New(1, 1.0, -1),
+	rotateHeadLeft =  Vector:New(1, 1.0, -1),
+	rotateHeadCoords = Vector:New(1, 1, 2),
+
+	Animations = {
+--		idle = {2.0, false,{{0.2,'visme'},}},
+		idle = {2.0, false},
+		enter = {2.0, false,{
+			{0.0,'visme'},
+			{0.0,'startg'},
+		}},
+		leave = {1.0, false,{{0.0,'endg'},
+			{0.0,'PlaySound',"ten_leave"},
+			{0.1,'leavemud'},
+			{1.0,'pin',false},
+		}},
+		walk = {1.4, false, {}},
+		attack1 = {1, false, {		-- close
+			{0.0,'PlaySound',"atakvoice"},
+			{0.0,'PlaySound',"ten_swish"},
+			{0.4,'damage'}
+		}},
+		attack2 = {1, false, {
+			{0.0,'PlaySound',"shoot"},
+			{0.0,'PlaySound',"ten_steam"},
+			{0.0,'gas'},
+			{0.3,'damage',nil,nil,'gas',true},
+			{0.2,'gas'},
+			{0.5,'damage',nil,nil,'gas',true},
+			{0.7,'damage',nil,nil,'gas',true},
+			{0.9,'damage',nil,nil,'gas',true}
+		}}
+	},
+
+	Ambients = {"idle"},
+	NearAttacks = {"attack1","attack2"},
+
+	DeathJoints = {
+		'root','bub1','bub2','bub3','chapadlo_003','chapadlo_004','chapadlo_005','chapadlo_006','chapadlo_008','chapadlo_009','chapadlo_010','chapadlo_012'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+			{"chapadlo_008", "bodyfalls", true},		-- joint, {sound}, blood
+			{"chapadlo_004","weaponlost",false},
+			{"chapadlo_001","weaponlost",false}
+		}
+	},
+
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 4.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosionGreen",
+	GibEmitters = {
+		{"root","FX_gib_blood_green",-1},
+		{"chapadlo_0010","FX_gib_blood_green",-1},
+		{"chapadlo_008","FX_gib_blood_green",-1},
+		{"chapadlo_006","FX_gib_blood_green",-1},
+		{"chapadlo_004","FX_gib_blood_green",-1},
+		{"chapadlo_002","FX_gib_blood_green",-1}
+	},
+	gibShader = "palskinned_gbloody",
+	BloodFX = "GBlood.CItem",
+	BodyBloodFX = "BodyBlood_green",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"root", "gibSplash", true},
+			{"bub1", "gibSplash", true},
+			{"bub2", "gibSplash", true},
+			{"bub3", "gibSplash", true},
+			{"chapadlo_002", "gibSplash", true},
+			{"chapadlo_005", "gibSplash", true},
+			{"chapadlo_007", "gibSplash", true},
+			{"chapadlo_010", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 120
+o.shadow = 128
+o.minimumTimeBetweenHitAnimation = 25
+o.disableRotateHeadToZero = true
+
+o.AiParams = {
+	aiGoals = {"idle","attack"},
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 100,			-- kat widzenia
+	viewDistance360 = 70,			-- zasieg widzenia z katem widzenia 360 stopni
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60}, -- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	delayBetweenAttacks = 2,
+	moveDisplacement = 5.0,
+
+	chanceOfEscapeAfterFire = 0.0,	-- szansa, ze moster ucieknie po strzale
+	escapeTime = 120,			-- typowy czas ucieczki
+
+	updateSpeed = 0.33,
+	alwaysSee = true,
+	huntPlayer = false,
+
+	doNotRotateWhenShooting = true,
+	weapon = {
+		bulletsPerShot = 1,
+		maxDist = 1,
+		minDist = 1.0,
+		spreadAngle = 2.0,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "scorpion_shot",
+		fireParticleSize = 0.6
+	},
+
+-- bliski atak --
+	attackRange = 9,
+	secondattackRange = 9,
+	weaponDamage = 10,
+	weapon2Damage = 8,
+	attackRangeAngle = 360,
+--
+	disableEscapeWhenTooClose = true,
+
+---jump
+	BurrowRangeMin = 2,
+	BurrowRangeMax = 80,
+	prepareBurrowAnim = "leave",
+	BurrowAnim = "walk",
+	afterBurrowAnim = "enter",
+	doNotRotateWhileBurrowing = true,
+	minDelayBetweenBurrows = 4.0,
+	BurrowAnimLen = 0.7,
+	BurrowSpeed = 11,
+	BurrowDistanceMinus = 4,
+	BurrowAngle=10,
+}

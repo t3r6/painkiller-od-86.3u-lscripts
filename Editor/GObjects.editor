@@ -1,0 +1,11 @@
+GObjects._Delete = GObjects.Delete
+function GObjects:Delete(obj)
+	if Editor.SelObj == obj then Editor.SelObj = nil end
+	self:_Delete(obj)
+end
+
+GObjects._ToKill = GObjects.ToKill
+function GObjects:ToKill(obj,no_entity)
+	self:_ToKill(obj,no_entity)
+	if Editor.SelObj == obj then Editor.SelObj = nil end
+end

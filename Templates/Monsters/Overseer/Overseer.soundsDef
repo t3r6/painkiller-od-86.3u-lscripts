@@ -1,0 +1,70 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_overseer/",
+	hit = {
+		path = "actor/alastor/",
+		samples = {"alastor_hit","alastor_hit1","alastor_hit2"}, --'overseer_hit1','overseer_hit2','overseer_hit3'
+		dist1 = 8,
+		dist2 = 40
+	},
+	attack_voice = {
+		path = "actor/alastor/",
+		samples = {"alastor_attack1-attackvoice","alastor_breakfloor-middle","alastor_breakfloor-end"}, --'overseer_attackvoice1','overseer_attackvoice2','overseer_attackvoice3'
+		dist1 = 12,
+		dist2 = 40
+	},
+	swish1 = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'swish1'
+		dist1 = 12,
+		dist2 = 40
+	},
+	swish2 = {
+		samples = {'swish2'},
+		dist1 = 12,
+		dist2 = 40
+	},
+	step1 = {
+		path = "actor/blackdemon/",
+		samples = {'bdemon_krokl'}, --'overseer_krokl'
+		dist1 = 5,
+		dist2 = 20
+	},
+	step2 = {
+		path = "actor/blackdemon/",
+		samples = {'bdemon_krokp'}, --'overseer_krokp'
+		dist1 = 5,
+		dist2 = 20
+	},
+	throw = {
+		samples = {'throw'},
+		dist1 = 12,
+		dist2 = 40,
+		disablePitch = true
+	},
+	damage = {
+		samples = {"damage"}
+	},
+	bodyfalls = {
+		path = "actor/devilmonk/",
+		samples = {"devil_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		path = "impacts/",
+		samples = {"stake-ground1"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	onAttackOnce = {
+		path = "actor/alastor/",
+		samples = {"alastor-rotate-voice1","alastor-rotate-voice2","alastor-rotate-voice3"}, --"overseer_attackvoice1","overseer_attackvoice2","overseer_attackvoice3"
+		dist1 = 16,
+		dist2 = 60
+	},
+	death = {
+		samples = {"overseer_death1","overseer_death2","overseer_death3"},
+		dist1 = 16,
+		dist2 = 60
+	}
+}

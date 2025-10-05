@@ -1,0 +1,24 @@
+o.s_SubClass.SoundsDefinitions =
+{
+	path = "items/soul/",
+	disablePitch = true,
+	pickup =
+	{
+		path = "multiplayer/",
+		samples = {"take-backpack"},
+		dist1 = 15,
+		dist2 = 50
+	},
+	pickup_blue =
+	{
+		samples = {"item-soul-take", "item-soul-take1", "item-soul-take2", "item-soul-take3", "item-soul-take4"},
+		dist1 = 15,
+		dist2 = 50
+	},
+	pickup_red =
+	{
+		samples = {"item-soul-red"},
+		dist1 = 15,
+		dist2 = 50
+	}
+}

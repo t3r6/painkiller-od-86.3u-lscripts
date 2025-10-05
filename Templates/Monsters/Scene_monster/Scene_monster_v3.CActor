@@ -1,0 +1,4 @@
+o.BaseObj = "Scene_monster.CActor"
+o.Model = "scene_monster_v3"
+
+o.s_SubClass.SoundsDefinitions.monster_voice.samples = {'white_voice1','white_voice2','white_voice3','white_voice4','white_voice5','white_voice6','white_voice7','white_voice8','white_voice9'}

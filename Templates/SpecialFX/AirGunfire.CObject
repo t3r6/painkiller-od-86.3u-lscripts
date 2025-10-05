@@ -1,0 +1,22 @@
+o._fx = "tankshot"
+o.Chance = 2
+o.Scale = 2
+
+function o:OnInitTemplate()
+	self._percentChance = self.Chance/100
+end
+
+function o:Update()
+	if math.random() < self._percentChance then
+	 	AddPFX(self._fx, self.Scale, self.Pos)
+		local dist = Dist3D(CX,CY,CZ,self.Pos.X,self.Pos.Y,self.Pos.Z)
+		if dist > 200 then
+			PlaySound3D("c8l02_air_combat/cannon_fire_dist"..math.random(1,4),self.Pos.X, self.Pos.Y, self.Pos.Z,600,1000,nil)
+		else
+			if dist > 100 then
+				PlaySound3D("c8l02_air_combat/cannon_fire_dist"..math.random(1,4),self.Pos.X, self.Pos.Y, self.Pos.Z,600,1000,nil)
+			end
+			PlaySound3D("c8l02_air_combat/cannon_fire_close"..math.random(1,2),self.Pos.X, self.Pos.Y, self.Pos.Z,100,200,nil)
+		end
+	end
+end

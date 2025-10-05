@@ -1,0 +1,15 @@
+StepProperties.water = {}
+function StepProperties.water:OnStepped(entity)
+	local o = EntityToObject[entity]
+	local snd = "_R"
+	if o._Leg == 2 then snd = "_L" end
+
+	CAcousticEnv:Snd2D(self.StepParams.Sound..snd)
+	local x,y,z = ENTITY.PO_GetPawnHeadPos(entity)
+	ENTITY.RemoveFromIntersectionSolver(entity)
+	local b,d,x,y,z,nx,ny,nz,he,e = WORLD.LineTrace(x,y+0.5,z,x,y-10,z)
+	if b and e then
+		ENTITY.SpawnDecal(e,"splashMutaNemo",x,y,z,0,1,0)
+	end
+	ENTITY.AddToIntersectionSolver(entity)
+end

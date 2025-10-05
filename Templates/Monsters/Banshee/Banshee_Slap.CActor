@@ -1,0 +1,17 @@
+o.BaseObj = "Banshee_NoScream.CActor"
+o.NeverRun = false
+
+o.s_SubClass.NearAttacks = {"atak2"}
+o.s_SubClass.Animations.atak2  = {1.4, true, {
+	{1.0,'PlaySound',"swish"},
+	{1.3,'Attack'},
+},nil,true}
+
+o.AiParams.aiGoals = {"idle","attack","hunt","hear"}
+o.AiParams.weaponDamage = 12
+o.AiParams.attackRange = 1.8
+o.AiParams.attackRangeAngle = 90
+o.AiParams.hearing = 2.5
+o.AiParams.perception = 1.0
+o.AiParams.delayBetweenAttacks = 4
+o.AiParams.chanceOfEscapeAfterFire = 0

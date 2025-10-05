@@ -1,0 +1,21 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_hengun/",
+	idle_sound = {
+		samples = {"chicken_idle1","chicken_idle2"},
+	    dist1 = 1,
+		dist2 = 15
+	},
+	impact = {
+		path = "impacts/",
+		samples = {"chest-wood-impact1","chest-wood-impact2","chest-wood-impact3"},
+		dist1 = 16,
+		dist2 = 60,
+		volume = 70
+	},
+	gib = {
+		path = "actor/gibs/",
+		samples = {"hengun_gib"},
+	    dist1 = 10,
+		dist2 = 60
+	}
+}

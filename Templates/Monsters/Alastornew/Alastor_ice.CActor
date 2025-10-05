@@ -1,0 +1,14 @@
+o.BaseObj = "Alastor_fire.CActor"
+o.flamerFX = "alice"
+o.burnPFX = "blueburn"
+o.walkdist = 5
+o.Poison = {
+	checkSpeed = 2,
+	Range = 8,
+	TimeOut = 60,
+	Freq = 9999,
+	SlowDown = 0.2,
+}
+
+o.s_SubClass.SoundDir = "mw_alastor_fire"
+Alastor_ice._CustomAiStates.groundAttackAlastor.minAttackDistance = 8.0

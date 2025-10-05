@@ -1,0 +1,69 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {'hellbv4-hit1','hellbv4-hit2','hellbv4-hit3','hellbv4-hit4'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	stepr = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-krokp'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	stepl = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-krokl'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	run = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-run1_1','hellb-run2_2','hellb-run1_2','hellb-run2_1'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	onAttackOnce = {
+		samples = {"hellbv4-halt1","hellbv4-halt2","hellbv4-halt3"},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.75
+	},
+	shot = {
+		samples = {'hellbv4-nail-shoot'},
+		dist1 = 16,
+		dist2 = 52
+	},
+	bodyfalls = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-boddyfalls1','hellb-boddyfalls2'}, --'hellbv3-boddyfalls1','hellbv3-boddyfalls2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	atak1 = {
+		samples = {'hellbv4-atak1_1','hellbv4-atak1_2','hellbv4-atak1_3'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	atak2 = {
+		samples = {'hellbv4-atak2_1','hellbv4-atak2_2'},
+		dist1 = 16,
+		dist2 = 52,
+		playChance = 0.25
+	},
+	weaponlost = {
+		samples = {"hellbv4-weapon-lost1","hellbv4-weapon-lost1"},
+		dist1 = 16,
+		dist2 = 60
+	},
+
+	death = {
+		samples = {"hellbv4-death1","hellbv4-death2","hellbv4-death3"},
+		dist1 = 16,
+		dist2 = 60
+	},
+    damage = {
+		samples = {"hellbv4-pipe-hit"}
+	}
+}
+

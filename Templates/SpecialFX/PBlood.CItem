@@ -1,0 +1,17 @@
+o.BaseObj = "Blood.CItem"
+
+function PBlood:OnPrecache()
+	Cache:PrecacheDecal("bloodSmall_purple")
+	Cache:PrecacheDecal("bloodSmall2_purple")
+	Cache:PrecacheDecal("bloodSmall3_purple")
+end
+
+function PBlood:OnCollision(x,y,z,nx,ny,nz,e)
+	local size = FRand(1,2)
+	local b = {'bloodSmall_purple','bloodSmall2_purple','bloodSmall3_purple'}
+	ENTITY.SpawnDecal(e,b[math.random(1,3)],x,y,z,nx,ny,nz,size)
+	if ny<0.1 and ny>-0.1 then
+		ENTITY.SpawnOrientedDecal(e,'bloodLeak_purple',x,y-size/3,z,nx,ny,nz,0,-2.5,0,size*0.7)
+	end
+	GObjects:ToKill(self)
+end

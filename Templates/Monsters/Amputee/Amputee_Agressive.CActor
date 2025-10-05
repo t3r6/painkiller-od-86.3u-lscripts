@@ -1,0 +1,3 @@
+o.BaseObj = "Amputee.CActor"
+o._aggressive = true
+o.AiParams.aiGoals = {"amputeeIdle","amputeeAttack"}

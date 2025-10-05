@@ -1,0 +1,21 @@
+o.s_SubClass.ParticlesDefinitions = {
+	sprejflame1 = {
+		pfx = 'spray_green',
+		scale = 0.6,
+		joint = "sprej",
+		offset = Vector:New(0,0,0)
+	},
+	sprejflame2 = {
+		pfx = 'spray_violet',
+		scale = 0.6,
+		joint = "sprej",
+		offset = Vector:New(0,0,0)
+	},
+	sprejflame3 = {
+		pfx = 'spray_silver',
+		scale = 0.6,
+		joint = "sprej",
+		offset = Vector:New(0,0,0)
+	}
+}
+

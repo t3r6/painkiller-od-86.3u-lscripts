@@ -1,0 +1,84 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_anubis/",
+	idle_howl = {
+		samples = {'anubis_howl'},
+		dist1 = 8,
+		dist2 = 30
+	},
+	idle_voice = {
+		samples = {'anubis_idle1','anubis_idle2','anubis_idle3'},
+		dist1 = 6,
+		dist2 = 40
+	},
+	swish = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'anubis_swish'
+		dist1 = 8,
+		dist2 = 30
+	},
+	shield = {
+        path = "actor/hellbiker/",
+		samples = {"hellb-attack-head-hit"}, --'anubis_shieldhit'
+		dist1 = 8,
+		dist2 = 30
+	},
+	bodyfalls = {
+		samples = {'anubis_bodyfalls1','anubis_bodyfalls2'},
+		dist1 = 8,
+		dist2 = 60
+	},
+	shoot = {
+		samples = {'anubis_shoot'},
+		dist1 = 15,
+		dist2 = 80
+	},
+	atak = {
+		samples = {'anubis_at1','anubis_at2'},
+		dist1 = 10,
+		dist2 = 30,
+		playChance = 0.5
+	},
+	onAttackOnce = {
+		samples = {'anubis_halt1','anubis_halt2','anubis_halt3'},
+		dist1 = 20,
+		dist2 = 50
+	},
+	hit = {
+		samples = {'anubis_hit1','anubis_hit2','anubis_hit3'},
+		dist1 = 10,
+		dist2 = 70
+	},
+	hitSpear = {
+		path = "impacts/",
+		samples = {'bullet-wood','bullet-wood2','bullet-wood3'},
+		dist1 = 22,
+		dist2 = 52
+	},
+	weaponlost = {
+		path = "impacts/",
+		samples = {"wood-fallsdown1","wood-fallsdown2","wood-fallsdown3"}, --'anubis_weapon-lost1','anubis_weapon-lost2','anubis_weapon-lost3'
+		dist1 = 10,
+		dist2 = 60
+	},
+	death = {
+		samples= {'anubis_death1','anubis_death2'},
+		dist1 = 10,
+		dist2 = 60
+	},
+	gib = {
+		samples = {"anubis_gib"},
+	    dist1 = 10,
+		dist2 = 60
+	},
+	damage = {
+		path = "actor/zombie/",
+		samples = {'zombie_hits_hero'}, --'anubis_hits_hero'
+		dist1 = 30,
+		dist2 = 70
+	},
+	bodyfalls = {
+		samples = {"anubis_bodyfalls1","anubis_bodyfalls2"},
+		dist1 = 16,
+		dist2 = 60
+	}
+}

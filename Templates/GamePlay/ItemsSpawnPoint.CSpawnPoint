@@ -1,0 +1,91 @@
+ItemsSpawnPoint.SpawnTemplate = "BarrelBig.CItem"
+ItemsSpawnPoint.Rot = Quaternion:New()
+
+function ItemsSpawnPoint:OnLaunch()
+	if not self._Launched then
+		self._Launched = true
+		GObjects.TickListRest:Add(self)
+	end
+end
+
+function ItemsSpawnPoint:RestoreFromSave()
+    if self._Launched and self._SpawnCount < self.GroupCount then
+        GObjects.TickListRest:Add(self)
+    end
+end
+
+function ItemsSpawnPoint:Spawn()
+    if not self._FirstSpawn then
+        self._FirstSpawn = true
+        if self.OnFirstSpawn then self:OnFirstSpawn() end
+    end
+    local newName = self._Name.."_"..self._SpawnedMonstersCountActual
+    --Game:Print(self._Name.."_"..self._SpawnedMonstersCountActual)
+    --if debugMarek then
+		while (getfenv()[newName]) do
+			--MsgBox("ERROR: "..self._Name.."_"..self._SpawnedMonstersCountActual.." EXISTS!")
+            self._SpawnedMonstersCountActual = self._SpawnedMonstersCountActual + 1
+            newName = self._Name.."_"..self._SpawnedMonstersCountActual
+		end
+    --end
+
+    local obj = GObjects:Add(newName,CloneTemplate(self.SpawnTemplate))
+
+    self._SpawnedMonstersCountActual = self._SpawnedMonstersCountActual + 1
+    if self.NotCountable then
+        obj.NotCountable = self.NotCountable
+    end
+    obj.Pos:Set(self.Pos)
+    obj.Rot:Set(self.Rot)
+    --obj.AIType = nil
+	obj._ObjspawnPoint = self
+    self:OnSpawn(obj)
+    obj:Apply()
+    if obj.Synchronize then obj:Synchronize() end
+
+    local sfx = self.SpawnFX
+    if sfx ~= "" then
+		if sfx == "MonsterSpawnNoneFX.CAction" and Game.BulletTime then
+			sfx = "MonsterSpawn.CAction"
+		end
+        ENTITY.EnableDraw(obj._Entity,false)
+        local action = CloneTemplate(sfx)
+        -- doklejam self.Actions.OnMonsterSpawn
+        --if self.Actions then
+        --   for i,v in self.Actions.OnMonsterSpawn do
+        --        table.insert(action.Sequence,{v})
+        --    end
+        --end
+        local fx = GObjects:Add(TempObjName(),action)
+        fx._ObjParent = obj
+        fx:Apply()
+    else
+        if self.Actions then
+            obj:LaunchAction(self.Actions.OnMonsterSpawn)
+        end
+    end
+
+    if self._EnableDemonic then
+        --Game:Print("enable demonic for "..obj._Name)
+        ENTITY.EnableDemonic(obj._Entity,true,true)
+        self._EnableDemonic = nil
+    end
+
+	if obj._died then
+		self._SpawnedMonstersCount = self._SpawnedMonstersCount - 1
+		if self._SpawnedMonstersCount <= 0 and self._SpawnCount >= self.GroupCount then
+			if self.Actions then
+				self:LaunchAction(self.Actions.OnLastMonsterDie)
+			end
+			GObjects:ToKill(self)
+		end
+	else
+		self._SpawnedMonsters:Add(obj)
+	end
+
+    return obj
+end
+
+function ItemsSpawnPoint:OnSpawn(obj)
+    if self._part then PARTICLE.Die(self._part) end
+end

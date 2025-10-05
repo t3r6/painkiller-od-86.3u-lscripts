@@ -1,0 +1,36 @@
+PPoison.ColorOfQuad = Color:New(255, 10, 10)
+PPoison.QuadAlphaMax = 50
+PPoison._col = 0
+o.BaseName = "PPoison.CProcess"
+
+function PPoison:Render()
+	if Player._poisoned then
+		self._col = self._col + DELTA
+		if self._col > 1 then
+			self._col = 1
+		end
+	else
+		self._col = self._col - DELTA
+		if self._col < 0 then
+			GObjects:ToKill(self)
+		end
+	end
+	self.ColorOfQuad.A = self.QuadAlphaMax * self._col
+	HUD.DrawQuad(0,0,0,SCREEN_WIDTH,SCREEN_HEIGHT,self.ColorOfQuad:Compose())
+end
+--============================================================================
+function PPoison:Delete()
+	Lev.r_procPoison = nil
+end
+--============================================================================
+function PPoison:AddToTables()
+	GObjects.ClassLists[self._Class]:Add(self)
+
+    GObjects.RenderListQuads:Add(self)
+end
+--============================================================================
+function PPoison:RemoveFromTables()
+	GObjects.ClassLists[self._Class]:Remove(self)
+
+    GObjects.RenderListQuads:FastRemove(self)
+end

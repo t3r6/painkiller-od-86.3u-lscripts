@@ -1,0 +1,127 @@
+o.Model = "vamp_small"
+o.Scale = 1.4
+o.CreatePO = true
+o.WalkSpeed = 4.0
+o.RunSpeed = 8.0
+o.RotateSpeed = 15
+o.throwHeart = true
+o.Health = 100
+o.enableTransformHP = -69	-- bedzie sie trasformowal w big_vampa, gdy w chwili smierci ma wiecej hp
+o.transformIntoBigVampFX = "FX_transform"
+o.deathtype = "normal"
+
+o.s_SubClass = {
+	rotateHead = 3.1415 * 0.25,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+
+	Animations = {
+		idle = {1.0, false},
+		idle_scream = {0.7, false},
+		walk = {1.0, false,{
+			{0.45,'PlaySound',"step1"},
+			{0.45,'FootFX','s_l_srodstopie'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','s_p_srodstopie'}
+		}},
+		run = {1.2, false,{
+			{0.45,'PlaySound',"step1"},
+			{0.45,'FootFX','s_l_srodstopie'},
+			{0.07,'PlaySound',"step2"},
+			{0.07,'FootFX','s_p_srodstopie'}
+		}},
+		atak = {1.0, false, {
+			{0.0,'PlaySoundHit',"atak"},
+			{0.1,'damage',nil,nil,'damageClaw'},
+			{0.36,'damage',nil,nil,'damageClaw'}
+		}},
+		atak2 = {1.0, false, {
+			{0.0,'PlaySoundHit',"prepare"},
+			{0.2,'PlaySound',"take"},
+			{0.5,'PlaySoundHit',"atak"},
+			{0.66,'ThrowImmid',nil,true,"dlo_prawa_root"},
+			{0.68,'ThrowImmid',nil,true,"dlo_lewa_root"}
+		}},
+		hit1 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}}
+	},
+
+	Ambients = {"idle"},
+	NearAttacks = {"atak"},
+	Hits = {"hit1","hit2"},
+
+	DeathJoints = {
+		's_p_kostka','n_p_kolano','n_p_biodro','s_l_kostka',
+		'n_l_kolano','n_l_biodro','dlo_lewa_root','r_l_lokiec',
+		'r_l_bark','dlo_prawa_root','r_p_lokiec','r_p_bark',
+		'k_ogo','k_zebra','k_ramiona',
+		'k_glowa',
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.0,
+		MinTime = 0.6,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_p_lokiec", "bodyfalls", true},
+			{"r_l_lokiec", "bodyfalls", true}
+		}
+	},
+
+	shader3Layers = true
+}
+
+o.DeathTimer = 120
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","FarAttack","closeAttack","hunt","hear"},
+
+	vampSmall_targeting = true,
+	weaponDamage = 10,
+	attackRange = 2.2,
+	viewDistance = 50,
+	viewAngle = 180,
+	viewDistance360 = 50,
+
+	escapeTime = 70,
+	moveDisplacement = 1.5,
+
+	hearing = 1.9,
+	perception = 1.0,
+	walkStep = 7.0,
+	updateSpeed = 0.25,
+
+	GuardStill = true,
+	guardAngle = {0,0},
+	guardAngleRandom = true,			-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {},
+	stopAfterWalking = 0.1,
+	stopAfterWalkingTime = {40,90},
+
+	changePosAfterFire = 0.2,
+	chanceOfEscapeAfterFire = 0.0,
+	doNotRotateWhenShooting = false,
+	delayBetweenAttacks = 25,
+	weapon = {
+		name = "3_daggers",
+		maxDist = 35,
+		minDist = 2.2,
+		maxYaw = 45,
+		maxPitch = 45
+	},
+	disableEscapeWhenTooClose = true,
+
+	FarAttacks = {"atak2"},
+
+	ThrowableItem = "Dagger.CItem",
+	throwItemBindTo = "dlo_prawa_root",
+	throwAngularVelocitySpeed = -20,
+	throwVelocity = 26
+}
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo

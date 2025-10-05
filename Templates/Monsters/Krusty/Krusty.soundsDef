@@ -1,0 +1,95 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		path = "actor/executioner/",
+		samples = {'exe-krok1'}, --'krusty-krok1'
+		dist1 = 7,
+		dist2 = 26
+	},
+	step2 = {
+		path = "actor/executioner/",
+		samples = {'exe-krok2'}, --'krusty-krok2'
+		dist1 = 7,
+		dist2 = 26
+	},
+	atak = {
+		samples = {'$/actor/executioner/exe-atack2_3','krusty-atak2'}, --'krusty-atak1'
+		dist1 = 8,
+		dist2 = 30
+	},
+	atakburn = {
+		samples = {'$/actor/executioner/exe-atack2_3','krusty-atak2'}, --'krusty-atak1'
+		dist1 = 8,
+		dist2 = 30
+	},
+    hit = {
+		samples = {'krusty-hit1','$/actor/executioner/exe-hit1','$/actor/executioner/exe-hit2'}, --'krusty-hit2','krusty-hit3'
+		dist1 = 16,
+		dist2 = 60
+	},
+    throw = {
+		path = "actor/executioner/",
+		samples = {'exe-atack2_3'}, --'krusty-throw'
+		dist1 = 16,
+		dist2 = 60
+	},
+    swish = {
+		samples = {'krusty-knife-swish','krusty-knife-swish2'},
+		dist1 = 16,
+		dist2 = 50
+	},
+	bodyfalls = {
+		path = "actor/executioner/",
+		samples = {"exe-boddyfalls"}, --"krusty-bodyfalls"
+		dist1 = 16,
+		dist2 = 50
+	},
+	damage = {
+		path = "actor/evilmonk/",
+		samples = {"evil_axe-hit"} --"krusty-damage"
+	},
+	death  = {
+		path = "actor/executioner/",
+		samples = {"exe-death1","exe-death2","exe-death3"}, --"krusty-death1","krusty-death2","krusty-death3"
+		dist1 = 16,
+		dist2 = 60
+	},
+    onAttackOnce = {
+        samples = {"krusty-halt1","$/actor/executioner/exe-halt2","$/actor/executioner/exe-halt1"}, --"krusty-halt2","krusty-halt3"
+   		dist1 = 16,
+		dist2 = 60
+    },
+    blowfire = {
+		path = "doors/",
+        samples = {"firetrap-start"},
+   		dist1 = 16,
+		dist2 = 60
+    }
+}
+o.s_SubClass.SoundsDefinitionsBindings = {
+	walk   = {
+        {1.2,'PlaySound',"step1"},
+		{0.6,'PlaySound',"step2"}
+	},
+	run   = {
+        {0.65,'PlaySound',"step1"},
+		{0.07,'PlaySound',"step2"}
+	},
+    hit1 = {
+    	{0.0,'PlaySoundHit',"hit"}
+    },
+    hit2 = {
+    	{0.0,'PlaySoundHit',"hit"}
+    },
+    atak1 = {
+        {1.0,'PlaySoundHit',"atak"},
+        {0.5,'PlaySound',"swish"},
+        {1.0,'PlaySound',"swish"}
+    },
+    atak2 = {
+        {0.0,'PlaySoundHit',"atakburn"},
+        {0.61,'PlaySound','blowfire'}
+    },
+    atak_fly = {
+        {0.0,'PlaySoundHit',"atakburn"}
+    }
+}

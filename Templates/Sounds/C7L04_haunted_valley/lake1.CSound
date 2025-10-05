@@ -1,0 +1,6 @@
+lake1.Volume = 80
+lake1.Interval = 0
+lake1.RandomShift = 0
+lake1.Falloff = {Start = 15, End = 50}
+lake1.Sound = "c7l04_haunted_valley/lake1"
+

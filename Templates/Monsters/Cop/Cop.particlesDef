@@ -1,0 +1,6 @@
+o.s_SubClass.ParticlesDefinitions = {
+	hitShield = {
+        pfx = "monsterweap_hitground",
+        scale = 0.2
+	}
+}

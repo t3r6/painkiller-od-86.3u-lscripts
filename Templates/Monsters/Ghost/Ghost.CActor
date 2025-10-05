@@ -1,0 +1,56 @@
+o.Model = "ghost"
+o.CreatePO = false
+o.Scale = 1
+o.Health = 9998
+o.WalkSpeed = 4.0
+o.RunSpeed = 6.0
+o.RotateSpeed = 12
+o._DontCheckFloors = true
+o.NotCountable = true
+
+o.s_SubClass = {
+    Animations = {
+        idle = {1.0, false},
+		fly = {1.0, false}
+    },
+    Ambients = {"idle"},
+    flyWalk = "fly",
+    flyRun = "fly",
+    DeathJoints = {}
+}
+o.sndAmbientsWhileLiveMinDelay = 7.0
+o.sndAmbientsWhileLiveMinDelayAdd = 3.0
+
+o.DeathTimer = 30
+o.TimeToLive = 20 * 30
+o.doNotUseWP = true
+o.flyingMode = true
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","ghostAttack"},
+	viewDistance = 16,
+	viewDistance360 = 16,
+	viewAngle = 360,
+
+	hearing = 2.0,
+	collisionCheckSpeed = 0.25,
+	updateSpeed = 0.15,
+	attackRange = 2.0,
+	attackRangeAngle = 180,
+	weaponDamage = 10,
+
+	walkStep = 5.2,
+
+	guardAngle = {40,90},
+	guardAngleRandom = false,
+	guardChangePosition = {0,0},	-- {} - wylacza 1/30sec
+	guardRange = 20,				-- max. walk distance when idle
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {0,0},
+	perception = 2.0,
+	seeThruWalls = true,
+	WalkAreaWhenAttack = false,
+	damageRange = 1.4,
+	damage = 10,
+	damageFreq = 0.5
+}

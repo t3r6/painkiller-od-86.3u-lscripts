@@ -1,0 +1,38 @@
+function BloodEmitter:EditTick(delta)
+	if Editor.SelObj ~= self then
+		-- picking point
+		if MOUSE.LB() == 1 then
+			local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+			if Dist2D(MX,MY,sx,sy) <  15  then
+				Editor.ObjEdited = true
+				if Editor.SelObj ~= self then Editor:SelectObject(self) end
+			end
+		end
+	end
+end
+--============================================================================
+function BloodEmitter:EditRender(delta)
+	R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,Color:New(200,200,200):Compose())
+	if Editor.SelObj == self then
+        local x = self.Pos.X
+        local y = self.Pos.Y
+        local z = self.Pos.Z
+		local dir = Clone(self.Dir)
+		dir:Normalize()
+        R3D.RenderLine(x,y,z,x+dir.X,y+dir.Y+self.RandomN,z+dir.Z*3,R3D.RGB(255,255,0))
+    end
+end
+--============================================================================
+function BloodEmitter:AddToTables()
+	self:_AddToTables()
+
+	Editor.EditRenderList.Areas:Add(self)
+	Editor.EditTickList.Areas:Add(self)
+end
+--============================================================================
+function BloodEmitter:RemoveFromTables()
+	self:_RemoveFromTables()
+
+	Editor.EditRenderList.Areas:FastRemove(self)
+	Editor.EditTickList.Areas:FastRemove(self)
+end

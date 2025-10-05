@@ -1,0 +1,68 @@
+o.Model = "ectoplasmer"
+o.Scale = 0.3	  -- skala broni
+o.Pos = Vector:New(0.95,-1.1,-1.2)   -- /levopravy/hornodolni/predozadni
+o.Ang = Vector:New(-0.08,3.35,0.2)  --parietalni/horizontalni/okolo sve osy
+
+o.ShotCamMove = 0.025
+o.ShotCamRotate = 0.025
+
+o.s_AmmoDefs = {
+	Ectoplasm = 0,
+	GreenGoo = 0
+}
+
+o.s_SubClass = {
+	-- odstep czasu miedzy kolejnymi strzalami (1/30 sec):
+	BallDamage = 130,
+	BallSpeed = 70,
+	FireTimeout	= 10 ,
+	AltFireTimeout = 0.1 * 30,
+	ReloadTimeout = 0.33 * 30,
+	RifleRange = 100,
+	BurnDamage = 5,
+	BurnTimeout = 8,
+
+	FlameRangePoints = { {0,0,12}, {1,1,10}, {1,-1,10}, {-1,1,10}, {-1,-1,10} },
+	FlameDamage = 3,
+
+	-- odrzucanie:
+	EnemyThrowBack = 0,
+	EnemyThrowUp   = 0,
+	Animations =
+	{
+		idle		= {1,0.1 },
+		walk		= {1.0,0.2 },
+		attack1	  = {1, 0.1},
+		attack2_start	  = {1,0},
+		attack2_stop	  = {1,0.1},
+		attack2_prostredek	  = {1,0},
+	},
+}
+
+o.s_MPSubClass = {
+	-- odstep czasu miedzy kolejnymi strzalami (1/30 sec):
+	BallDamage = 80,
+	BallSpeed = 170,
+	FireTimeout	= 8 ,
+	AltFireTimeout = 0.1 * 30,
+	ReloadTimeout = 0.33 * 30,
+	RifleRange = 100,
+	BurnDamage = 5,
+	BurnTimeout = 3,
+
+	FlameRangePoints = { {0,0,12}, {1,1,10}, {1,-1,10}, {-1,1,10}, {-1,-1,10} },
+	FlameDamage = 10,
+
+	-- odrzucanie:
+	EnemyThrowBack = 0,
+	EnemyThrowUp   = 0,
+	Animations =
+	{
+		idle		= {1,0.1 },
+		walk		= {1.0,0.2 },
+		attack1	  = {1, 0.1},
+		attack2_start	  = {1,0},
+		attack2_stop	  = {1,0.1},
+		attack2_prostredek	  = {1,0},
+	},
+}

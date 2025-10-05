@@ -1,0 +1,107 @@
+-- MONSTER's SOUL --
+o.Model = "Energy"
+o.Scale = 0.4
+o.SoulTakeDistance = 1.8
+o.takeDistance = 1.8
+o.HPadd = 1
+o.CatchMaxSpeed = 1
+o.TimeToLive = 9 * 30
+o.s_SubClass = { _templateName = "Energy.CItem" }
+--============================================================================
+function o:OnPrecache()
+	Cache:PrecacheParticleFX("energy")
+end
+--============================================================================
+function o:OnCreateEntity()
+    self:BindFX("energy",0.2,"e1")
+    self:BindFX("energy",0.2,"e2")
+    self:BindFX("energy",0.2,"e3")
+    self:BindFX("energy",0.2,"e4")
+    self:BindFX("energy",0.2,"e5")
+    self:BindFX("energy",0.2,"e6")
+    self.TimeToLive = self.TimeToLive * Game.SoulStayFactor
+    self.takeDistance = self.SoulTakeDistance + Game.SoulCatchDistance
+    self._velocity = 0
+end
+--============================================================================
+function o:Tick(delta)
+	local dist = self.Pos:Dist(PX,PY+1,PZ)
+	self._velocity = self._velocity + delta
+	if self._velocity > self.CatchMaxSpeed then
+		self._velocity = self.CatchMaxSpeed
+	end
+	local v = Vector:New(PX - self.Pos.X, PY + 1 - self.Pos.Y, PZ - self.Pos.Z)
+	v:Normalize()
+	v:MulByFloat(self._velocity)
+	self.Pos.X = self.Pos.X + v.X
+	self.Pos.Y = self.Pos.Y + v.Y
+	self.Pos.Z = self.Pos.Z + v.Z
+	local dist2 = self.Pos:Dist(PX,PY+1,PZ)
+	--Game:Print(dist.." "..dist2)
+	if dist2 < dist then
+		return
+	else
+		self.Pos.X = PX
+		self.Pos.Y = PY
+		self.Pos.Z = PZ
+		if debugMarek then Game:Print("soul catch") end
+	end
+end
+
+function o:OnTake(player)
+	local dist = self.Pos:Dist(PX,PY+1,PZ)
+
+	if Game.SoulCatchDistance > 0 and dist > self.SoulTakeDistance then
+		if self._enableSoulCatch then return true end
+		self._enableSoulCatch = true
+		GObjects.TickListItems:Add(self)
+		return true
+	end
+    if not player then return end
+    player.Health = player.Health + self.HPadd * Game.SoulHealthFactor
+	if not self.NotCountable then
+	    player.SoulsCount = player.SoulsCount + 1
+	    player.TotalSoulsCount = player.TotalSoulsCount + 1
+	end
+    player:PickupFX()
+    Templates[self.s_SubClass._templateName]:Snd2D("pickup")
+
+	if Game.GMode ~= GModes.SingleGame then
+		return
+	end
+
+	if Game.lastchat and Game.lastchat + 350 < Game.currentTime and math.random(100) < 25 then
+		Game:PlayDialogue({132,134})
+	end
+
+	if player.SoulsCount >= Game.Demon_Counter - 2 then
+		if player.SoulsCount >= Game.Demon_Counter then
+			Game.Demon_Counter = Game.Demon_HowManyCorpses
+			player.SoulsCount = 0
+			Game:EnableDemon(true)
+			Game.DemonMorphCount = Game.DemonMorphCount + 1
+		else
+			Game:EnableDemon(true,0.7,nil,nil,0.2,true)
+		end
+	end
+end
+
+function o:AddToTables()
+	GObjects.ClassLists[self._Class]:Add(self)
+
+	GObjects.UpdateListItems:Add(self)
+	GObjects.SynchronizeList:Add(self)
+    if self._Timers and self._Timers.Count > 0 then GObjects.TimerList:Add(self) end
+end
+
+function o:RemoveFromTables()
+	GObjects.ClassLists[self._Class]:Remove(self)
+
+    if self._enableSoulCatch then
+		GObjects.TickListItems:FastRemove(self)
+	end
+
+	GObjects.UpdateListItems:FastRemove(self)
+	GObjects.SynchronizeList:FastRemove(self)
+    GObjects.TimerList:FastRemove(self)
+end

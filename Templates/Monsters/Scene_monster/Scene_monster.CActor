@@ -1,0 +1,135 @@
+o.Model = "scene_monster"
+o.Scale = 2
+o.Health = 39
+o.CreatePO = true
+o.WalkSpeed = 3.0
+o.RunSpeed = 5.0
+o.RotateSpeed = 2
+o.throwHeart = true
+o.enableGibWhenHPBelow = -25
+o._combustion = 0
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    RagdollFriction = 0.4,
+    Mass     = 70
+}
+
+o.s_SubClass = {
+    Animations = {
+        idle = {1.0, false},
+        walk = {1.0, false, {
+        	{0.0,'PlaySound',"monster_voice"},
+        	{0.0,'PlaySound',"wheels1"},
+        	{0.5,'PlaySound',"wheels2"}
+		}},
+        run = {1.0, false, {
+        	{0.0,'PlaySound',"monster_voice"},
+        	{0.0,'PlaySound',"wheels1"},
+        	{0.5,'PlaySound',"wheels2"},
+        	{1.0,'PlaySound',"wheels1"},
+			{0.2,'FootFX','wheel_back'},
+			{0.3,'FootFX','wheel_left'},
+			{0.4,'FootFX','wheel_right'},
+			{0.6,'FootFX','wheel_back'},
+			{0.7,'FootFX','wheel_left'},
+			{0.8,'FootFX','wheel_right'},
+			{1.0,'FootFX','wheel_back'},
+			{1.1,'FootFX','wheel_left'},
+			{1.2,'FootFX','wheel_right'}
+		}},
+        atak1 = {1.3, false, {
+			{0.2,'BindTrails'},
+        	{0.0,'PlaySound',"monster_voice"},
+			{0.2,'PlaySound',"rotate"},
+			{0.5,'damage'},
+			{0.9,'damage'},
+			{0.7,'EndTrails'}
+		}},
+        atak2 = {1.0, false, {
+        	{0.0,'PlaySound',"monster_voice"},
+			{0.6,'BindTrailSword','trail_kolek','r_shoulder','k_szyja','l_shoulder'},
+			{0.5,'PlaySound',"bfall"},
+			{0.5,'damage',nil,nil,nil,true},
+			{0.6,'FootFX','r_hand'},
+			{0.6,'FootFX','l_hand'},
+			{0.6,'FootFX','root'},
+			{0.6,'FootFX','k_szyja'},
+
+			{1.7,'EndTrailSword'}
+		}}
+	},
+
+	Ambients = {"idle"},
+	NearAttacks = {"atak1","atak2"},
+
+	DeathJoints = {
+        'wheel_back','wheel_left','wheel_right','root','bok',
+		'heart','k_ramiona','l_ForeArm','r_ForeArm','k_szyja'
+    },
+
+	ragdollJoint = "heart",
+    RagdollCollisions = {
+        MinStren = 2.8,
+        MinTime = 0.7,
+        Bones = {
+			{"k_szyja", "bonesfall", false},		-- joint, {sounds}, blood
+			{"n_l_biodro", "bonesfall", false},
+			{"k_zebra", "bonesfall", false}
+		}
+    },
+
+    GibExplosionStrength = 7000,
+	GibExplosionRange = 3.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"heart","FX_gib_blood",-1}
+	},
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_p_bark", "gibSplash", true},
+			{"root", "impact", false},
+			{"k_zebra", "gibSplash", true},
+			{"k_ramiona", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 90
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear"},
+
+	updateSpeed = 0.3,
+
+	viewDistance = 40,
+	viewDistance360 = 30,
+	viewAngle = 180,
+
+	weaponDamage = 20,
+	weapon2Damage = 30,
+	attackRange = 2,
+	secondattackRange = 2.8,
+	attackRangeAngle = 360,
+	secondattackRangeAngle = 80,
+
+	perception = 1.0,
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {0,0},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {30,60},
+
+	walkStep = 7.0,
+	hearing = 1,
+	delayBetweenAttacks = 0,
+	moveDisplacement = 3.5,
+
+	chanceOfEscapeAfterFire = 0.03,
+	escapeTime = 50
+}

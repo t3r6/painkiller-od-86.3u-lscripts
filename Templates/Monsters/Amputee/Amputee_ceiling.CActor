@@ -1,0 +1,27 @@
+o.BaseObj = "Amputee.CActor"
+o.Animation = "walk_obrocony"
+o.CreatePO = false
+o.doNotUseWP = true
+o._DontCheckFloors = true
+o.DeadAnimChance = nil
+
+o.s_Physics = {
+	BodyType = BodyTypes.Simple,
+	Mass	 = 60
+}
+
+o.s_SubClass.rotateHead = nil
+o.s_SubClass.rotateHeadBone = nil
+o.s_SubClass.walk = {"walk_obrocony"}
+
+o.RagdollCollDamage = 25
+
+o.AiParams.aiGoals = {"idle"}
+o.AiParams.walkStep = 5.0
+o.AiParams.aggresive = true
+
+o.s_SubClass.Animations.walk_obrocony = {1.0, true, { -- na czworaka
+	{0.7,'PlaySound',"step1"},
+	{0.0,'PlaySound',"step2"},
+	{0.5,'PlaySound',"effort"}
+}}

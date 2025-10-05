@@ -1,0 +1,13 @@
+o.BaseObj = "Butcher.CActor"
+o.Scale = 1.8
+o.Health = 205
+o.WalkSpeed = 0.8
+o.RunSpeed = 1.0
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,	-- pozniej sphere
+	Mass	 = 500,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass.NearAttacks = {"atak1","atak2"}

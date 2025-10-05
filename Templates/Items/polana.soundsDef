@@ -1,0 +1,16 @@
+o.s_SubClass.SoundsDefinitions = {
+	burnin = {
+		samples = {"doors/firetrap-loop"},
+		dist1 = 2,
+		dist2 = 6
+	},
+	DestroySound = {
+		samples = {"doors/firetrap-stop"},
+		dist1 = 15,
+		dist2 = 50
+	},
+	SoundHitByBullet = {
+		path = "impacts/",
+		samples = {"belt-impact1","belt-impact2","belt-impact3"}
+	}
+}

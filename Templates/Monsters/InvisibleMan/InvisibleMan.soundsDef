@@ -1,0 +1,86 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_invisible_man/",
+	step1 = {
+		samples = {'$/actor/hellbiker/hellb-krokl','iman-step3'}, --'iman-step1'
+		dist1 = 10,
+		dist2 = 40
+	},
+	step2 = {
+		samples = {'$/actor/hellbiker/hellb-krokp','iman-step3'}, --'iman-step2'
+		dist1 = 10,
+		dist2 = 40
+	},
+	run = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-run1_1','hellb-run2_2','hellb-run1_2','hellb-run2_1'}, --'iman-run1_1','iman-run2_2','iman-run1_2','iman-run2_1'
+		dist1 = 4,
+		dist2 = 30
+	},
+	laugh = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-shooting-laugh1','hellb-shooting-laugh2'}, --'hellb-shooting-laugh1','iman-shooting-laugh2'
+		dist1 = 16,
+		dist2 = 52,
+		playChance = 0.5
+	},
+	bodyfalls = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-boddyfalls1','hellb-boddyfalls2'}, --'iman-boddyfalls1','iman-boddyfalls2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	onAttackOnce = {
+		samples = {"iman-halt1","iman-halt2"},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.5
+	},
+	shootend = {
+		path = "actor/hellbiker/",
+		samples = {"hellb-weapon-shoot-end"}, --"iman-weapon-shoot-end"
+		dist1 = 16,
+		dist2 = 52
+	},
+	swish1 = {
+		samples = {"iman-swish1"},
+		dist1 = 8,
+		dist2 = 40
+	},
+	swish2 = {
+		path = "actor/zombie/",
+		samples = {"zombie_swish1"}, --"iman-swish2"
+		dist1 = 8,
+		dist2 = 40
+	},
+	weaponlost = {
+		path = "actor/hellbiker/",
+		samples = {"hellb-weapon-lost"}, --"iman-weapon-lost"
+		dist1 = 16,
+		dist2 = 60
+	},
+	shells = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-weapon-shells2','hellb-weapon-shells1'}, --'iman-weapon-shells2','iman-weapon-shells1'
+		dist1 = 16,
+		dist2 = 52
+	},
+	hit = {
+		samples = {'iman-hit1','iman-hit2','iman-hit3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	death = {
+		samples = {'iman-death1','iman-death2','iman-death3'},
+   		dist1 = 30,
+		dist2 = 70
+	},
+	OnSpawn = {
+		samples = {'iman-hit1','iman-hit2','iman-hit3'},
+   		dist1 = 30,
+		dist2 = 70
+	},
+	damage = {
+		path = "actor/blackdemon/",
+		samples = {"bdemon-hand-hit"} --"iman-hero-hit"
+	}
+}

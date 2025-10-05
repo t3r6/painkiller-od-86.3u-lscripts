@@ -1,0 +1,10 @@
+o.BaseObj = "BlueBreath.CItem"
+o.fxx = 'Kerberos_breath_green'
+
+o.Poison = {
+	checkSpeed = 1,	-- ile razy na sekunde ma spradzac, czy jest w zasiegu trucizny
+	Range = 3,
+	TimeOut = 100,	-- jak dlugo dziala
+	Freq = 24,		-- jak czesto trucizna zadaje rany
+	DamageHp = 4,
+}

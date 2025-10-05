@@ -1,0 +1,3 @@
+Point_Blue["Color"] = Color:New(0,0,255,0)
+Point_Blue["Range"] = 10
+Point_Blue["Type"] = 2

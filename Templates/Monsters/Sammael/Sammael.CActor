@@ -1,0 +1,130 @@
+o.Model = "sammael"
+o.Scale = 2.7
+o.Health = 1000
+o.FlySpeed = 8.0
+o.WalkSpeed = 1.0
+o.ToughOne = true
+o.ScreamDamage = 10
+o.CreatePO = true
+o.RotateSpeed = 4
+o._DontCheckFloors = true
+o.checkColInFlight = 0.3
+o.disableFreeze = true
+o.IsBoss = true
+o.NotCountable = true
+
+o.smoothFly = 2.8		-- dobrac
+
+o.s_Physics = {
+    BodyType = BodyTypes.Simple,
+    BodyScale = 0.5,
+    Mass     = 20000,
+    --Friction = 0.9,
+}
+
+o.s_SubClass = {
+	rotateHead = 0.2,
+	rotateHeadBone = "neck",
+	rotateHeadMaxSpeed = 0.5,
+
+    Animations =  {
+        idle = {1.0, false},
+        fly  = {1.0,  false,{
+      		{0.1,'PlaySound',"sfly"}
+		}},
+        summon = {1.0, false,{
+      		{0.1,'PlaySoundHitBinded',"scream"},
+			{1.0,'BindFX','summon'},
+--			{2.0,'BindFX','summon'},
+--			{3.0,'BindFX','summon'},
+--			{4.0,'BindFX','summon'},
+			{4.0,'BindFX','summon_end'}
+		}},
+        swarm = {1.0, false,{
+      		{0.1,'PlaySoundHitBinded',"atak"},
+      		{0.6,'PlaySound',"swish"},
+			{0.29,'BindFX','swarm'},
+			{0.8,'ThrowImmid'}
+		}},
+        fireball  = {1.0, false,{
+      		{0.1,'PlaySoundHitBinded',"atak"},
+      		{0.6,'PlaySound',"sswish"},
+			{0.0,'BindTrailSword','trail_sword','sword_2','sword_3','sword_tip'},
+			{0.59,'BindFX','ballblast'},
+			{0.6,'ThrowImmid','nil','true'},
+			{0.8,'EndTrailSword'}
+		}},
+        death1 = {1.0, false,{
+      		{0.1,'PlaySoundHit',"death"},
+			{0.0,'BindFX','deathflames'}
+		}}
+    },
+
+    flyWalk = "fly",			-- potrzebne?
+	Deaths = {"death1"},
+
+    DeathJoints = {
+		"l_hand","r_hand","neck","l_wing","r_wing","r_wing2","l_wing2","l_leg","r_leg","r_l_soutane1","r_r_soutane1","r_r_soutane2","r_l_soutane2"
+    },
+
+    RagdollCollisions = {
+        MinStren = 2.0,
+        MinTime = 0.7,
+        Bones = {
+			{"root", {"$/impacts/meat-splash5"}, true},		-- joint, {sounds}, blood
+		},
+    }
+}
+
+o.retreatpoints = {
+	Vector:New(2.1128687858582,55.977447509766,36.302890777588),
+	Vector:New(0.1164,90.170013427734,-55.8484),
+	Vector:New(-9.9072599411011,55.42223739624,-124.68962097168)
+}
+
+o.vulnjoints ={"l_wing1","l_wing2","l_wing3","l_wing_tip","r_wing1","r_wing2","r_wing3","r_wing_tip","head","neck"}
+o.Explosionmodifier=2
+
+o.DeathTimer = 120
+
+o.AiParams = {
+	aiGoals = {"FlyingIdle","SammaelThrow","Retreat"},
+
+	viewDistance = 40000,
+	viewAngle = 360,
+	viewDistance360 = 40000,
+
+	attackRange = 2.6,
+	attackRangeAcid = 4.0,
+	weaponDamage = 5,
+	hearing = 1.0,
+	perception = 1.0,
+	walkStep = 6.0,
+
+	flyUp = 0.5,
+	flyDown = 0.65,
+	updateSpeed = 1.0,
+	soundAmbientDelay = 4.5,
+
+	alwaysSee = true,
+	moveDelays = {8,14},
+	moveUpRange = 6,
+
+	keepMinHeight = 2.0,
+	minDelayBetweenThrow = 0.5,
+	throwAmmo = 9999,
+	throwRangeMax  = 3000,
+	throwVelocity = 40,
+	throwRangeMin  = 4,
+	throwMaxAnglePitchDiff = 60,
+	throwMaxAngleYawDiff = 60,
+	throwDistMinus = 0.0,				-- < 0.0 celuje za gracza, > 0.0 przed gracza
+	throwAngularVelocitySpeed = 4.0,
+	ThrowableItem = "Sammael_Fireball.CItem",
+	throwItemBindTo = "sword_tip",
+	throwAnim = "fireball",
+	throwItemBindToOffset = Vector:New(0,0,0),
+	throwDeltaY = 1.5,                -- na taka wysokosc gracza celuje
+
+	seeThruWalls = true
+}

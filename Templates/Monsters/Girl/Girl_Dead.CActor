@@ -1,0 +1,4 @@
+o.BaseObj = "Girl.AActor"
+o.Scale = 0.7
+o.Health = -1
+o.NotCountable = true

@@ -1,0 +1,111 @@
+o.Model = "wingeddemon"
+o.Scale = 1.28
+o.Health = 35
+o.FlySpeed = 22.0
+o.WalkSpeed = 2.0
+o.CreatePO = true
+o.RotateSpeed = 34
+o._DontCheckFloors = trueS
+o.checkColInFlight = 0.3
+o.enableGibWhenHPBelow = 0
+
+o.s_Physics = {
+	BodyType = BodyTypes.Simple,
+	BodyScale = 0.5,
+	Mass	 = 20
+}
+
+o.s_SubClass = {
+	Animations =  {
+		idle = {1.0, false},
+		fly = {1.2, false},
+		atak = {1.4, false,{
+			{1.0, "damageCustom"}
+		}},
+		atakAcid = {1.4, false,{
+			{1.0, 'ThrowImmid'}
+		}},
+		hit	= {1.0, false}
+	},
+
+	Hits = {"hit"},
+	flyWalk = "fly",			-- potrzebne?
+
+	DeathJoints = {
+		'root','joint3','joint9','joint11','joint13'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.0,
+		MinTime = 0.7,
+		Bones = { -- joint, {sounds}, blood
+			{"root", {"$/impacts/meat-splash5"}, true},
+			{"joint11", "gibSplash", true},
+			{"joint13", "gibSplash", true}
+		}
+	},
+
+	GibExplosionRange = 5.0,
+	GibExplosionDeltaY = -0.5,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"root","FX_gib_blood",1},
+		{"joint15","FX_gib_blood",1},
+		{"joint11","FX_gib_blood",-1},
+		{"joint13","FX_gib_blood",1},
+		{"joint6","FX_gib_blood",1},
+		{"joint8","FX_gib_blood",-1},
+		{"joint9","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"root", "gibSplash",true},
+			{"joint15","gibSplash",true},
+			{"joint11","gibSplash",true},
+			{"joint13","gibSplash",true},
+			{"joint6","gibSplash",true},
+			{"joint8","gibSplash",true},
+			{"joint9","gibSplash",true}
+		}
+	}
+}
+
+o.DeathTimer = 120
+o.TimeToLive = 50 * 30
+o.smoothFly = 2.8		-- dobrac
+
+o.AiParams = {
+	aiGoals = {"DemonIdle","DemonAtak"},
+
+	viewDistance = 40,
+	viewAngle = 360,
+	viewDistance360 = 40,
+
+	attackRange = 2.6,
+	attackRangeAcid = 4.0,
+	weaponDamage = 5,
+
+	updateSpeed = 0.2,
+	soundAmbientDelay = 4.5,
+
+	throwAcid = false,
+
+	alwaysSee = true,
+	moveDelays = {8,14},
+	moveUpRange = 6,
+
+	keepMinHeight = 4.0,
+
+	throwAngle = 0,
+	throwDistMinus = 0.0,				-- < 0.0 celuje za gracza, > 0.0 przed gracza
+	throwAngularVelocitySpeed = 4.0,
+	ThrowableItem = "Winged_Demon_Acid.CItem",
+	throwItemBindTo = "joint10",
+	throwItemBindToOffset = Vector:New(0,0,0),
+	throwDeltaY = 1.5				-- na taka wysokosc gracza celuje
+}

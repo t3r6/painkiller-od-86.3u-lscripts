@@ -1,0 +1,30 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/amputee/",
+	throw_up = {
+		samples = {'amp_throw_up'},
+		dist1 = 8,
+		dist2 = 50
+	},
+	throw2 = {
+		samples = {'amp_atack_throw_up','amp_atack_throw_up2'},
+		dist1 = 4,
+		dist2 = 30
+	},
+	bodyfalls = {
+		samples = {"amp_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	death = {
+		samples = {"amp_death1","amp_death2","amp_death3","amp_death4"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	hurt = {
+		samples = {"amp_hit1","amp_hit2","amp_hit3"},
+		dist1 = 16,
+		dist2 = 60
+	}
+}
+
+o.s_SubClass.SoundsDefinitionsBindings = nil

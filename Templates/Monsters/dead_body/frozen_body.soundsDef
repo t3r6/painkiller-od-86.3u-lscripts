@@ -1,0 +1,12 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "impacts/",
+	bodyfalls = {
+		samples = {"meat_frozen-splash1", "meat_frozen-splash2", "meat_frozen-splash3", "meat_frozen-splash4"},
+		dist1 = 20,
+		dist2 = 50
+	},
+	damageByRagdoll = {
+        path = "actor/hellbiker/",
+		samples = {"hellb-attack-head-hit"}
+	}
+}

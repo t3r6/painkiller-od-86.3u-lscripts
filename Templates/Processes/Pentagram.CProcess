@@ -1,0 +1,31 @@
+o.BaseName = "Pentagram.CProcess"
+o.Obj = nil
+o.Time = 5
+
+--============================================================================
+function Pentagram:New(obj,tm)
+    local o = Clone(self)
+	o.Obj = obj
+	o.Time = tm
+	obj.HasPentagram = true
+	BindSoundToEntity(obj._Entity,"items/item-pentagram-loop-mono",15,30,true,-1,nil,nil,nil,nil,0)
+    return o
+end
+--============================================================================
+function Pentagram:Tick(delta)
+    if not self.Obj then
+        GObjects:ToKill(self)
+        return
+    end
+	if self.Obj.ToKill then GObjects:ToKill(self) end    
+	
+	self.Time = self.Time - delta
+	
+	if self.Time <= 0 then
+		self.Obj.HasPentagram = nil
+		ENTITY.KillAllChildrenByName(self.Obj._Entity,"items/item-pentagram-loop-mono")
+		PlaySound2D("items/item-pentagram-timeout",100,true,true)
+		GObjects:ToKill(self)
+	end
+end
+--============================================================================

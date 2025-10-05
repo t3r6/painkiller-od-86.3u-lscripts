@@ -1,0 +1,96 @@
+o.Model = "henhouse"
+o.Scale = 1.4
+o.CreatePO = true
+o.Health = 150
+o.WalkSpeed = 6.0
+o.RotateSpeed = 2
+o.notBleeding = true
+o.NeverMove = true
+o.enableGibWhenHPBelow = 0.01
+o.throwHeart = true
+
+o.disableRotateHeadToZero = true		-- gdy nie widzi wroga nie obraca glowy przed siebie
+o.doNotUseWP = true
+
+o.Explosion = {				-- po smierci
+	ExplosionStrength = 4000,
+	ExplosionRange = 7.0,
+	Damage = 20.0,
+}
+
+o.s_Physics = {
+    BodyType = BodyTypes.Simple,
+    Mass     = 15000
+}
+
+o.s_SubClass = {
+	rotateHead = math.pi * 2.0,
+    rotateHeadBone = "leg_dwn",
+    rotateHeadMaxSpeed = 0.06,
+    rotateHeadRight = Vector:New(-1, 0, 0),
+    rotateHeadLeft = Vector:New(-1, 0, 0),
+    rotateHeadCoords = Vector:New(2, 1, 1),
+
+	Animations = {
+		idle = {1.0,false},			-- speed, movingcurve, events
+		enter = {1.0,false},			-- speed, movingcurve, events
+		atak = {0.75,false,{
+			{1.0,'ThrowImmid'}
+		}},			-- speed, movingcurve, events
+		left = {1.8,MC.ETransX + MC.ETransZ + MC.ERot,{}, 0.1, true},
+		right = {1.8,MC.ETransX + MC.ETransZ + MC.ERot,{}, 0.1, true},
+    },
+	rotate45L = "left",
+	rotate45R = "right",
+
+    DeathJoints = {
+		'leg_dwn','leg_up','house_p2','house_p4'
+    },
+
+	ragdollJoint = "root",
+
+	GibExplosionStrength = 500000,
+	GibExplosionRange = 4.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "henhouse_death01",
+	GibEmitters = {
+		{"leg_up","henhouse_death01",1},
+		{"house_p4","henhouse_death01",1},
+		{"spawn","henhouse_death01",1},
+		{"house_p2","gibExplosion",1},
+		{"house_p4","gibExplosion",1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+	 	MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"root", "impact", false},
+			{"house_p2", "impact", false},
+			{"house_p4", "impact", false}
+		}
+	}
+}
+
+o.s_IsNotAbleToGibRagdoll = {}
+
+o.DeathTimer = 150
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","FireHen"},
+	viewDistance = 100,
+	viewDistance360 = 10,
+	viewAngle = 360,
+
+	walkStep = 6.0,
+	updateSpeed = 0.33,				-- brain (visibility) update speed, 1.0 - update every frame !!!!
+
+	throwItemBindTo = "spawn",
+	throwItemBindToOffset = Vector:New(0,-5,0),
+	ThrowableItem = "HenDemon.CActor",
+	throwVelocity = 60,
+	throwDistMinus = 0.0			-- <0 celuje za gracza, 0> przed gracza
+}

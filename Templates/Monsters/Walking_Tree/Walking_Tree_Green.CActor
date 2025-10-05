@@ -1,0 +1,198 @@
+o.Model = "walking_tree"
+o.Scale = 0.15
+o.CreatePO = true
+o.Health = 320
+o.WalkSpeed = 1
+o.RunSpeed = 1
+o.RotateSpeed = 8
+o.enableGibWhenHPBelow = -69
+o.throwHeart = true
+o._combustion = 0
+
+o.ToughOne = true
+o.ScreamDamage = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,	-- pozniej sphere
+	Mass	 = 400,
+	InertiaTensorMultiplier = 0.5
+}
+
+o.s_SubClass = {
+	rotateHead = 0.45,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+    rotateHeadRight = Vector:New(0.0, 0.0, -1.0),
+    rotateHeadLeft =  Vector:New(0.0, 0.0, -1.0),
+    rotateHeadCoords = Vector:New(1, 1, 2),
+
+	Animations = {
+		idle = {1.0,false},
+	 	left = {3.0, MC.ETransX + MC.ETransZ + MC.ERot, {
+			{0.75,'PlaySound',"step2"},
+			{1.5,'PlaySound',"step1"}
+		}},
+	 	right = {3.0, MC.ETransX + MC.ETransZ + MC.ERot, {
+			{0.75,'PlaySound',"step2"},
+			{1.5,'PlaySound',"step1"}
+		}},
+		walk = {3.0,true,{
+			{0.0,'PlaySound',"step_noise"},
+			{0.0,'PlaySound',"step1"},
+			{0.9,'PlaySound',"step2"}
+		}},
+		run = {1.35,true,{
+			{0.0,'FootFX','LeftToeBase'},
+			{0.0,'PlaySound',"step_noise"},
+			{0.0,'PlaySound',"step1"},
+			{0.5,'PlaySound',"step1"},
+			{0.5,'FootFX','RightToeBase'}
+		}},
+		atak1 = {1,false,{
+			{0.5,'damage',8,4},
+			{0.9,'damage',8,4},
+			{0.0,'PlaySound',"atak1"},
+			{0.4,'PlaySound',"swish1"},
+			{1.0,'PlaySound',"swish2"}
+		}},
+		atak2 = {0.75,false,{
+			{0.3, 'PlaySound',"atak2voice"},
+			{0.3, 'Flame'},
+			{0.3, 'CheckDamageFromFlame'},
+			{0.5, 'CheckDamageFromFlame'},
+			{0.7, 'CheckDamageFromFlame'},
+			{0.9, 'CheckDamageFromFlame'},
+			{1.1, 'CheckDamageFromFlame'},
+			{1.2, 'CheckDamageFromFlame'},
+			{1.21, 'EndFlame'}
+		}},
+		hit1 = {1.0,false,{
+			{0.0,'EndFlame'},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0,false,{
+			{0.0,'EndFlame'},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.0, false, {
+			{0.0,'PlaySound',"$/actor/deaths/tree_death"},
+			{0.7,'PlaySound',"$/actor/deaths/tree_death2"},
+			{0.7,'PlaySound',"$/actor/deaths/tree_death2"},
+			{0.7,'PlaySound',"$/actor/deaths/tree_death2"}
+		}},
+		death2 = {1.0, false, {
+			{0.0,'PlaySound',"$/actor/deaths/tree_death"},
+			{0.5,'PlaySound',"$/actor/deaths/tree_death2"},
+			{0.5,'PlaySound',"$/actor/deaths/tree_death2"},
+			{0.5,'PlaySound',"$/actor/deaths/tree_death2"}
+		}}
+	},
+
+	Ambients = {"idle"},
+	rotate90L = "left",
+	rotate90R = "right",
+	NearAttacks = {"atak1"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	DeathJoints = {
+		'LeftFoot','RightFoot','LeftUpLeg','RightUpLeg',
+		'r_p_bark','r_l_bark','LeftForeArm','RightForeArm',
+		'k_ogo','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = {
+			{"root", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_p_bark", "bodyfalls", true},
+			{"r_l_bark", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 12000,
+	GibExplosionRange = 1.8,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosionYellow",
+	gibBindSound = true,
+	GibEmitters = {
+		{"Branch","leaves",-1},
+		{"RightShoulder","leaves",-1},
+		{"root","leaves",-1}
+	},
+	gibShader = "palskinned_3layers_ybloody",
+	shader3Layers = true,
+	BloodFX = "YBlood.CItem",
+	BodyBloodFX = "BodyBlood_yellow",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_ogo", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","FarAttack","closeAttack"},
+
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 25,
+	attackRange = 4.999,
+	attackRangeAngle = 100,
+	hearing = 1.0,
+	perception = 1.0,
+
+	guardAngle = {-120,120},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {90,120},
+
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0,
+	escapeTime = 60,
+
+	updateSpeed = 0.6,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	delayBetweenAttacks = 15,
+	weapon = {
+		maxDist = 13.0,
+		minDist = 5,
+		maxYaw = 60,
+		maxPitch = 45
+	},
+
+	FarAttacks = {"atak2"},
+
+	weaponBindPos = "Jaw",					-- skad wylatuja pociski (i Particle)
+
+	flameRange = 12.0,
+	flameDamage = 11.0,
+
+	disableEscapeWhenTooClose = true,
+	doNotBreakFarAttack = true,
+	doNotRotateWhenShooting = false
+}

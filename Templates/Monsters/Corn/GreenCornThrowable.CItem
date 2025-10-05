@@ -1,0 +1,6 @@
+o.BaseObj = "CornThrowable.CItem"
+
+o.s_SubClass.ParticlesDefinitions.whenHitGround = {
+    pfx = "DevilKosaKula",
+    scale = 0.2
+}

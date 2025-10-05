@@ -1,0 +1,110 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_insanevillager/",
+    damage = {
+		path = "actor/amputee/",
+		samples = {"amp_hand_hit"},
+		dist1 = 16,
+		dist2 = 60
+    },
+	step = {
+		path = "actor/leper/",
+		samples = {'lep_walk1_krok1','lep_walk3_krok1','lep_walk4_krok1'}, --'villager_walk_krok1','villager_walk_krok2','villager_walk_krok3'
+		dist1 = 6,
+		dist2 = 20
+	},
+	hit = {
+		samples = {'villager-hit1','villager-hit2','villager-hit3','villager-hit4'},
+		dist1 = 6,
+		dist2 = 60
+	},
+	walk_voice1 = {
+		path = "actor/leper/",
+		samples = {'lepper-walk-voice1','lepper-walk-voice2','lepper-walk-voice3'},
+		dist1 = 6,
+		dist2 = 50,
+		playChance = 0.35
+	},
+	walk_voice2 = {
+		path = "actor/leper/",
+		samples = {'lepper-walk-voice4','lepper-walk-voice5','lepper-walk-voice6'},
+		dist1 = 6,
+		dist2 = 50,
+		playChance = 0.35
+	},
+	walk_voice3 = {
+		path = "actor/leper/",
+		samples = {'lepper-walk-voice3','lepper-walk-voice4','lepper-walk-voice7'},
+		dist1 = 6,
+		dist2 = 50,
+		playChance = 0.35
+	},
+	idle4 = {
+		path = "actor/leper/",
+		samples = {'lepper-idle4'}, --'villager-idle4'
+		dist1 = 6,
+		dist2 = 40,
+		playChance = 0.12
+	},
+	idle5 = {
+		path = "actor/leper/",
+		samples = {'lepper-idle5'}, --'villager-idle5'
+		dist1 = 6,
+		dist2 = 40,
+		playChance = 0.12
+	},
+	idle6 = {
+		path = "actor/leper/",
+		samples = {'lepper-idle6'}, --'villager-idle6'
+		dist1 = 6,
+		dist2 = 40,
+		playChance = 0.12
+	},
+	atak1 = {
+		samples = {'villager-atak1_1','villager-atak1_2','villager-atak1_3'},
+		dist1 = 12,
+		dist2 = 40
+	},
+	swish_atak1 = {
+		path = "actor/amputee/",
+		samples = {'amp_swish'}, --'villager_swish1'
+		dist1 = 16,
+		dist2 = 40
+	},
+	atak2 = {
+		samples = {'villager-atak2_1','villager-atak2_2','villager-atak2_3'},
+		dist1 = 12,
+		dist2 = 40
+	},
+	swish_atak2 = {
+		path = "actor/leper/",
+		samples = {'$/actor/zombie_soldier/zombs_swish','lepper-hand-swish2'}, --'villager-hand-swish1','villager-hand-swish2'
+		dist1 = 12,
+		dist2 = 40
+	},
+	weaponlost = {
+		path = "impacts/",
+		samples = {'widle1','widle2'},
+		dist1 = 18,
+		dist2 = 36
+	},
+	onAttackOnce = {
+		path = "actor/leper/",
+		samples = {"lepper-halt1","lepper-halt2","lepper-halt3"}, --"villager-halt1","villager-halt2","villager-halt3"
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.75
+	},
+	death = {
+		path = "actor/leper/",
+		samples = {"lepper-death1","lepper-death2","lepper-death3","lepper-death4"}, --"villager-death1","villager-death2","villager-death3","villager-death4"
+		dist1 = 20,
+		dist2 = 60
+	},
+    bodyfalls = {
+		path = "actor/amputee/",
+		samples = {"amp_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60
+	}
+}
+

@@ -1,0 +1,40 @@
+o.Model = "meat"
+o._lastBlood = 0
+o.IsOrganic = true
+o.Scale = 1.0
+
+o.OnCollision = o.StdRagdollOnCollision
+o.BloodFX = CActor.BloodFX
+
+o.s_SubClass.RagdollCollisions = {
+	MinStren = 1.5,
+	MinTime = 1.0,
+	Bones = {
+		{"root","gibSplash",true},
+		{"f4","gibSplash",true},
+		{"f2","gibSplash",true}
+	}
+}
+
+function o:OnCreateEntity()
+	MDL.EnableRagdoll(self._Entity,true)
+end
+
+function o:OnDamage(damage, owner, attacktype, x, y, z, nx, ny, nz)
+	if x and not self._frozen then
+		if self._lastBlood + 2 < Game.currentTime then
+			self._lastBlood = Game.currentTime
+			self:BloodFX(x,y,z,nx,ny,nz)
+		end
+	end
+end
+
+function o:EnableCollisions()
+	MDL.SetRagdollCollisionGroup(self._Entity, ECollisionGroups.RagdollNonColliding)
+	self._raggDollPrecomputedCollData = {}
+	for i,v in self.s_SubClass.RagdollCollisions.Bones do
+		local j = MDL.GetJointIndex(self._Entity, v[1])
+		ENTITY.EnableCollisionsToRagdoll(self._Entity, j, self.s_SubClass.RagdollCollisions.MinTime, self.s_SubClass.RagdollCollisions.MinStren)
+		self._raggDollPrecomputedCollData[j] = {v[2], v[3]}
+	end
+end

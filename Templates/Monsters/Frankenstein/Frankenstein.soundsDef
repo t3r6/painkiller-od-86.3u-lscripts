@@ -1,0 +1,84 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_frankenstein/",
+	stepl = {
+		path = "actor/executioner/",
+		samples = {'exe-krok1'}, --'frank_krok1'
+		dist1 = 10,
+		dist2 = 30
+	},
+	stepr = {
+		path = "actor/executioner/",
+		samples = {'exe-krok2'}, --'frank_krok2'
+		dist1 = 10,
+		dist2 = 30
+	},
+	swish1 = {
+		path = "actor/zombie_soldier/",
+		samples = {'zombs_swish'}, --'frank_swish1'}
+		dist1 = 10,
+		dist2 = 30
+	},
+	swish2 = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'frank_swish2'
+		dist1 = 10,
+		dist2 = 30
+	},
+	attack1 = {
+		samples = {'frank_attack1'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	attack1_voice = {
+		samples = {'frank_at1'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	attack2_voice = {
+		samples = {'frank_at2a','frank_at2b','frank_at2c'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	idle_voice = {
+		samples = {'frank_idle1','frank_idle2','frank_idle3','frank_idle4','frank_idle5'},
+		dist1 = 10,
+		dist2 = 30,
+		playChance = 0.2
+	},
+	onAttackOnce = {
+		samples = {"frank_at2a","frank_at2b","frank_at2c"},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.5
+	},
+	hit = {
+		samples = {'frank_hit1','frank_hit2','frank_hit3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	bodyfalls = {
+		path = "actor/sado/",
+		samples = {"sado_bodyfalls"}, --"frank_bodyfalls"
+		dist1 = 12,
+		dist2 = 48
+	},
+	weaponlost = {
+		path = "actor/zombie/",
+		samples = {"zombie-weapon-lost1","zombie-weapon-lost2","zombie-weapon-lost3"}, --"frank_weapon-lost1","frank_weapon-lost2","frank_weapon-lost3"
+		dist1 = 12,
+		dist2 = 48
+	},
+	death = {
+		samples = {"frank_death1","frank_death2"},
+		dist1 = 20,
+		dist2 = 60
+	},
+	damage = {
+		path = "actor/zombie/",
+		samples = {"zombie_hits_hero"} --"frank_hits_hero"
+	},
+	zap = {
+		path = "actor/hellangel/",
+		samples = {"zap"}
+	}
+}

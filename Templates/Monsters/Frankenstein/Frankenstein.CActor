@@ -1,0 +1,214 @@
+o.Model = "frankenstein"
+o.throwHeart = "red"
+o.Health = 350
+o.Scale = 1.2
+o.enableGibWhenHPBelow = -43
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.RotateSpeed = 14
+o.ToughOne = true
+o.ScreamDamage = 50
+o.Animation = "idle_default"
+o.disableFreeze = true
+o.customgibexpsound = {"actor/gibs/frankenstein_gib"}
+o.DeadAnimChance = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 1150,
+	InertiaTensorMultiplier = 0.9
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,			-- zakres
+	rotateHeadBone = "neck",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-0.5, -1.0, 1.0),
+	rotateHeadLeft =  Vector:New(-0.5, -1.0, 1.0),
+	rotateHeadCoords = Vector:New(2, 2, 3),
+
+	Animations = {
+		idle_default = {1.0, false,{
+			{0.1,'PlaySoundHit',"idle_voice"}
+		}},
+		walk	 = {1.21, true, {
+			{0.1,'PlaySoundHitBinded',"idle_voice"},
+			{1.2,'FootFX','s_l_srodstopie'},
+			{0.6,'FootFX','s_p_srodstopie'},
+			{0.6,'PlaySound',"stepr"},
+			{1.5,'PlaySound',"stepl"}
+		}},
+		run	  = {1.85, true, {	-- 1.6
+			{0.1,'PlaySoundHitBinded',"idle_voice"},
+			{1.2,'FootFX','s_l_srodstopie'},
+			{0.6,'FootFX','s_p_srodstopie'},
+			{0.6,'PlaySound',"stepr"},
+			{1.2,'PlaySound',"stepl"}
+		}},
+		attack1 = {1.0, false, {
+			{0.0,'PlaySound',"zap"},
+			{0.0,'Charge'},
+			{0.2,'PlaySound',"attack1"},
+			{0.0,'PlaySoundHit',"attack1_voice"},
+			{0.9, 'ThrowImmid',nil,true},
+			{1.2, 'ThrowImmid',nil,true},
+			{1.5, 'ThrowImmid',nil,true},
+
+			{1.7,'EndCharge'}
+		}},
+		attack2 = {1.5, false, {
+			{0.0,'PlaySound',"zap"},
+			{0.0,'PlaySoundHit',"attack2_voice"},
+			{0.6,'PlaySound',"swish1"},
+			{0.7, 'damage'},
+			{1.1,'PlaySound',"swish2"},
+			{1.1, 'damage'}
+		}},
+		hit1 = {1.0, false, {
+			{0.1,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.0,'Bindsparks'},
+			{0.1,'PlaySoundHit',"hit"},
+			{0.5,'Endsparks'}
+		}},
+		death1 = {1.4, false, {
+			{0.0,'PlaySound',"$/actor/deaths/frankenstein_elec2"},
+			{0.4,'PlaySound',"$/actor/hellbiker_v4/hellbv4-weapon-lost1"},
+			{0.4,'PlaySound',"$/actor/hellbiker_v4/hellbv4-weapon-lost2"},
+
+			{0.0,'BindFX','dsparks1'},
+			{0.0,'BindFX','dsparks2'},
+			{0.0,'BindFX','dsparks3'},
+			{0.0,'BindFX','dsparks4'},
+			{0.0,'BindFX','dsparks5'},
+			{0.0,'BindFX','dsparks6'},
+			{0.0,'BindFX','dsparks7'},
+			{0.0,'BindFX','dsparks8'},
+			{0.0,'BindFX','dsparks9'}
+		}},
+		death2 = {1.8, false, {
+			{0.0,'PlaySound',"$/actor/deaths/frankenstein_elec"},
+
+			{0.2,'BindFX','dsplat'},
+			{0.4,'BindFX','dsplat'},
+			{0.8,'BindFX','dsplat'},
+			{1.2,'BindFX','dsplat'}
+		}}
+	},
+
+	Ambients = {"idle_default"},
+	NearAttacks = {"attack2"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+--		joint21 = true
+	},
+
+	DeathJoints = {
+		"l_foot","r_foot","l_leg","r_leg",
+		"l_arm","r_arm","l_arm_roll","r_arm_roll",
+		"spine_0","spine_2","neck"
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.0,
+		MinTime = 0.6,
+		Bones = {
+			{"neck", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"joint21", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"r_up_leg","FX_gib_blood",-1},
+		{"l_up_leg","FX_gib_blood",-1},
+		{"l_arm","FX_gib_blood",-1},
+		{"r_arm","FX_gib_blood",1},
+		{"spine_1","FX_gib_blood",1},
+		{"neck","FX_gib_blood",-1},
+		{"spine_3","Frankenstein_sparks",-1},
+		{"root","Frankenstein_sparks",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"l_arm", "gibSplash", true},
+			{"r_arm", "gibSplash", true},
+			{"spine_1", "gibSplash", true},
+			{"neck", "gibSplash", true}
+		}
+	}
+}
+
+o.AiParams = {
+	aiGoals = {"idle","throw","hear","hunt","attack"},
+
+	viewDistance = 50,
+	viewDistance360 = 5,
+	viewAngle = 170,
+	hearing = 1.0,
+	perception = 1.0,
+	walkStep = 6.0,
+	delayBetweenAttacks = 30,
+	moveDisplacement = -1,
+
+	chanceOfEscapeAfterFire = 0.03,
+	escapeTime = 150,
+
+	updateSpeed = 0.33,
+	alwaysSee = false,
+	huntPlayer = true,
+
+	weapon = {
+		bulletsPerShot = 1,
+		maxDist = 50,
+		minDist = 6.0,
+		spreadAngle = 0,
+		damagePerBullet = 0,
+		PO_HitForce = 0
+	},
+	weaponAmmo = 999,
+	doNotRotateWhenShooting = false,
+	guardAngle = {0,0},
+	guardAngleRandom = true,
+	guardChangePosition = {30,60},
+	guardRange = 12,
+	stopAfterWalking = 0.5,
+	stopAfterWalkingTime = {20,40},
+
+	delayBetweenAttacks = 5,
+	moveDisplacement = 3.5,
+	attackRange = 3,
+	weaponDamage = 15,
+
+	FarAttackPriority = 1,
+
+	throwAnim = "attack1",
+	throwRangeMin = 5,
+	throwRangeMax = 30,
+	minDelayBetweenThrow = 2,
+	throwAmmo = 99999,
+
+	FarAttacks = {"attack1"},
+
+	disableEscapeWhenTooClose = true,
+
+	ThrowableItem = "Fthrow.CItem",
+	throwItemBindTo = "weapon_head",
+	throwVelocity = 42
+}
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo

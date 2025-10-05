@@ -1,0 +1,20 @@
+o.BaseObj = "Walking_Tree_Green.CActor"
+o.Scale = 0.14
+o.Health = 380
+
+o.s_SubClass.xchgTextures = {
+	{"walking_tree","walking_tree_v2"}
+}
+
+o.s_SubClass.GibEmitters = {
+	{"Branch","leaves2",-1},
+	{"RightShoulder","leaves2",-1},
+	{"root","leaves2",-1}
+}
+
+function o:OnPrecache()
+	Cache:PrecacheParticleFX("BodyBlood")
+	Cache:PrecacheParticleFX("Walking_Tree_dymm")
+	Cache:PrecacheParticleFX("Walking_Tree_redeyes")
+	Cache:PrecacheParticleFX("Walking_Tree_redattack")
+end

@@ -1,0 +1,99 @@
+o.Model = "P_swarm"
+o.Scale = 6
+o.CreatePO = true
+o.Health = 20
+o.WalkSpeed = 1
+o.FlySpeed = 2
+o.throwHeart = false
+o.RunSpeed = 6
+o.NeverWalk = true
+o.RotateSpeed = 10
+--o.disableFreeze = true
+o.Animation = "atak"
+o.NotCountable = true
+o.smoothFly = 2.8
+o.throwHeart = false
+o.part="swarm"
+o.partscale= 0.2
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 100
+}
+
+o.s_SubClass = {
+	Animations = {
+		atak = {1.0,false,{
+			{0.0,'FootFX','s_l_srodstopie',0.04},
+			{0.7,'FootFX','s_p_srodstopie',0.04}
+		}}
+    },
+
+	run = {"atak"},
+	flyWalk = "atak",
+	flyRun = "atak",
+	Ambients = {"atak"},
+
+    DeathJoints = {
+		'root'
+    },
+
+	ragdollJoint = "root",
+
+	gibFX = "peri",
+	GibEmitters = {
+		{"root","but",-1}
+	}
+}
+
+o.DeathTimer = 140                  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+o.randomizeWalks = 0
+
+o.AiParams = {
+	aiGoals = {"hunt","hear","runToPlayer"},
+
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	weaponDamage = 15,
+	attackRange = 2.5,
+	attackRangeAngle = 120,
+	hearing = 1.5,
+	perception = 1.0,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.45,
+	stopAfterWalkingTime = {30,90},
+
+	walkStep = 4.0,
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 20,
+	moveDisplacement = 2.4,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 100,
+	alwaysSee = true,
+
+	updateSpeed = 0.2,
+
+	actionDistance = 2.6,
+
+	Explosion = {
+		ExplosionStrength = 1500,
+		ExplosionRange = 8,
+		Damage = 12
+	},
+
+	stopBeforeExpl = true,
+
+	runToPlayerRun = true,
+	dontRunWhenHunt = true
+}

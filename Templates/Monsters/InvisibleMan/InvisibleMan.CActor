@@ -1,0 +1,201 @@
+o.Model = "invisible_man"
+o.Scale = 1.3
+o.Health = 120
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.RotateSpeed = 15
+o.enableGibWhenHPBelow = -45
+o.throwHeart = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 150,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass = {
+	rotateHead = 3.1415 * 0.3,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-1.0, -1.0, -0.5),
+	rotateHeadLeft =  Vector:New(-1.0, -1.0, -0.5),
+	rotateHeadCoords = Vector:New(2, 3, 2),
+
+	Animations = {
+		idle = {1.0, false},
+		walk = {1.1, true, {
+			{0.8,'PlaySound',"step1"},
+			{0.3,'PlaySound',"step2"},
+			{0.6,'PlaySoundHitIfNotPlayingLast',"run"},
+   			{1.6,'FootFX','s_l_srodstopie'},
+			{0.8,'FootFX','s_p_srodstopie'}
+		}},
+		run	= {1.1, true, {
+			{0.3,'PlaySound',"step1"},
+			{0.7,'PlaySound',"step2"},
+			{0.6,'PlaySoundHitIfNotPlayingLast',"run"},
+			{1.6,'FootFX','s_l_srodstopie'},
+			{0.8,'FootFX','s_p_srodstopie'}
+		}},
+		attack1 = {1.0, false, {
+			{0.6,'PlaySoundHitBinded',"laugh"},
+			{0.2,'ShootingSound',true},
+			{0.1,'WeaponFire', -3.4},
+			{0.2,'WeaponFire', -3.4},
+			{0.3,'WeaponFire', -3},
+			{0.4,'WeaponFire', -2.6},
+--			{0.5,'WeaponFire', -2.2},
+			{0.6,'WeaponFire', -1.8},
+			{0.7,'WeaponFire', -1.4},
+			{0.8,'WeaponFire', -1.0},
+			{0.9,'WeaponFire', -0.6},
+			{1.0,'WeaponFire', -0.3},
+			{1.0,'PlaySound',"shells"},
+			{1.1,'WeaponFire', 0},
+--			{1.2,'WeaponFire', 0},
+			{1.3,'WeaponFire', 0},
+--			{1.4,'WeaponFire', 0},
+			{1.5,'WeaponFire', 0},
+--			{1.6,'WeaponFire', 0},
+			{1.7,'WeaponFire', 0},
+--			{1.8,'WeaponFire', 0},
+			{1.9,'WeaponFire', 0},
+--			{2.0,'WeaponFire', 0},
+			{2.1,'WeaponFire', 0},
+--			{2.2,'WeaponFire', 0},
+			{2.3,'WeaponFire', 0},
+--			{2.4,'WeaponFire', 0},
+			{2.5,'WeaponFire', 0},
+			{2.56,'ShootingSound',false},
+			{2.7,'PlaySound',"shells"}
+		}},
+		attack2 = {1.5, true, {
+			{0.2,'PlaySound',"swish1"},
+			{0.4,'PlaySound',"swish2"},
+			{0.7,'damage',4,4}
+		}},
+		hit1 = {1.0, false, {
+			{0.2,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.2,'PlaySoundHit',"hit"}
+		}}
+	},
+
+	Ambients = {"idle"},
+	NearAttacks = {"attack2"},
+	Hits = {"hit1","hit2"},
+
+	notBleedingJoints = {
+		R_gun = true		   -- narazie wnetrze tablicy nie wykorzystane (hit w konkretna kosc)
+	},
+
+	DeathJoints = {
+		'L_foot','R_foot','L_leg','R_leg',
+		'R_forearm','L_forearm','R_hand','L_hand',
+		'root','spine2','head'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.0,
+		MinTime = 0.6,
+		Bones = {
+			{"head", "bodyfalls", true},		-- joint, {sound}, blood
+			{"R_forearm", "bodyfalls", true},
+			{"L_forearm", "bodyfalls", true},
+			{"R_gun", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 8000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"L_upleg","FX_gib_blood",-1},
+		{"R_upleg","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"root","FX_gib_blood",-1},
+		{"head","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"L_upleg", "gibSplash", true},
+			{"R_upleg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"head","gibSplash", true},
+			{"R_gun", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 180
+o.shadow = 128
+o.minimumTimeBetweenHitAnimation = 12
+
+o.AiParams = {
+	aiGoals = {"idle","FarAttack","hunt","hear","closeAttack"},
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 150,				-- kat widzenia
+	viewDistance360 = 8,			-- zasieg widzenia z katem widzenia 360 stopni
+	weaponDamage = 20,
+	attackRange = 2.5,
+	attackRangeAngle = 100,
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60},-- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	changePosAfterFire = 0.2,		-- szansa, ze zmieni pozycje po strzale
+	delayBetweenAttacks = 30,
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.03,	-- szansa, ze moster ucieknie po strzale
+	escapeTime = 120,			-- typowy czas ucieczki
+
+	updateSpeed = 0.33,
+	alwaysSee = true,
+	huntPlayer = false,
+
+	doNotRotateWhenShooting = true,
+	weapon = {
+		bulletsPerShot = 1,
+		maxDist = 25,
+		minDist = 2.5,
+		spreadAngle = 0.8,
+		damagePerBullet = 2,
+		PO_HitForce = 100,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "monstershot",
+		fireParticleSize = 0.2,
+		bulletHitWallParticle =	"HB_hitground",
+		bulletHitWallParticleSize = 0.2
+	},
+	weaponBindPos = "Shot",					-- skad wylatuja pociski (i Particle)
+	weaponBindPosShift = Vector:New(0,0,0),
+
+	FarAttacks = {"attack1"},
+	disableEscapeWhenTooClose = true
+}

@@ -1,0 +1,2 @@
+o.BaseObj = "meat.CItem"
+o.TimeToLive = 30

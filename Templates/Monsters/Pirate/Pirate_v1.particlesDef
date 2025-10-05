@@ -1,0 +1,6 @@
+o.s_SubClass.ParticlesDefinitions = {
+	hit = {
+		pfx = "bones_explode",
+		scale = 0.1
+	}
+}

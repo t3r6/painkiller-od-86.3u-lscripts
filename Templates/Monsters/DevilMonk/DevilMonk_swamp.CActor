@@ -1,0 +1,33 @@
+o.BaseObj = "DevilMonkV3.CActor"
+o.Scale = 1.4
+o.Health = 129
+o.WalkSpeed = 1.5
+o.RunSpeed = 1.6
+o.enableGibWhenHPBelow = -49
+
+o.s_SubClass.xchgTextures = {
+		{"devil3tex01","devil_swamptex01"},
+		{"devil3tex02","devil_swamptex02"},
+		{"kosa","devil_swamp_kosa"}
+	}
+
+o.s_SubClass.Animations.atak1 = {2.5, true,{
+							{0.3,'PlaySound',"atak"},
+							{1.1,'BindTrailSword','trail_sword','trail_kosa1','trail_kosa2'},
+							{1.3,'PlaySound',"swish"},
+                            {1.4,'damage'},
+                            {2.0,'EndTrailSword'}
+						}}
+o.s_SubClass.Animations.atak2 = {2.0, true,{
+							{0.25,'PlaySound',"atak"},
+							{0.66,'BindTrailSword','trail_sword','trail_kosa1','trail_kosa2'},
+							{0.7,'PlaySound',"swish"},
+                            {0.8,'damage'},
+							{1.06,'EndTrailSword'}
+						}}
+
+o.AiParams.aiGoals = {"idle","attack","hunt","flee","hear"}
+
+o.AiParams.throwRangeMin = 10
+o.AiParams.lightingDamage = 16
+o.AiParams.lightingDist = 40

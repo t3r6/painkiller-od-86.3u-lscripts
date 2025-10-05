@@ -1,0 +1,179 @@
+o.Model = "cop"
+o.CreatePO = true
+o.Scale = 1.32
+o.Health = 181
+o.WalkSpeed = 1.4
+o.RunSpeed = 1.3
+o.RotateSpeed = 19
+o.enableGibWhenHPBelow = -43
+o.Animation = "idle"
+o.throwHeart = true
+o.stakeCanHitNotLinkedJoint = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 140,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass =
+{
+	rotateHead = 0.3,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.1, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.1, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {1.0,false},			-- speed, movingcurve, events
+		idle2 = {1.0,false, {
+			{0.9,'PlaySound','shield_bang'},
+			{1.7,'PlaySound','shield_bang'},
+			{2.5,'PlaySound','shield_bang'}
+		}},			-- speed, movingcurve, events
+		walk = {1.0,true, {
+			{0.05,'PlaySound',"step1"},
+			{0.05,'FootFX','R_toe'},
+			{0.6,'PlaySound',"step2"},
+			{0.6,'FootFX','L_toe'}
+		}},
+		run = {1.0,true, {
+			{0.08,'PlaySound',"step1"},
+			{0.08,'FootFX','R_toe'},
+			{0.45,'PlaySound',"step2"},
+			{0.45,'FootFX','L_toe'}
+		}},
+		atak1 = {2.0,false, {
+			{0.0,'PlaySoundHit',"cop_attack_voice"},
+			{0.2,'PlaySound',"cop_swish1"},
+			{0.4,'damage'}			-- "damage", PO_Hit back, PO_Hit_up
+		},nil, true},		-- 5 parametr - move pos with anim, a nie jest to animacja chodzeni
+		atak2 = {2.0,false, {
+			{0.0,'PlaySoundHit',"cop_attack_voice"},
+			{0.6,'PlaySound',"cop_swish2"},
+			{0.9,'damage'}
+		},nil, true},
+		atak3 = {1.4,false, {
+			{0.0,'PlaySoundHit',"cop_attack_voice"},
+			{2.0,'PlaySound',"cop_swish3"},
+			{2.0,'ThrowImmid'}
+		}},
+		hit1 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}}
+	},
+
+	NearAttacks = {"atak1","atak2"},
+	Ambients = {"idle","idle2"},
+	Hits = {"hit1","hit2"},
+
+	notBleedingJoints = {
+		L_weapon = true, R_weapon = true
+	},
+
+	DeathJoints = {
+		'L_foot','R_foot','L_leg','R_leg',
+		'r_l_bark','r_p_bark','L_forearm','R_forearm',
+		'root','spine2','head'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 3.0,
+		MinTime = 0.7,
+		Bones = {
+			{"head", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"L_forearm", "bodyfalls", true},
+			{"R_forearm", "bodyfalls", true},
+			{"L_weapon", "shield_hit", false},
+			{"R_weapon", "weaponlost", false}
+		}
+	},
+	CollidableRagdoll = false,
+
+	GibExplosionStrength = 10000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	gibBindSound = true,
+	GibEmitters = {
+		{"root","FX_gib_blood",-1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"L_upleg","FX_gib_blood",-1},
+		{"R_upleg","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"L_up_leg", "gibSplash", true},
+			{"R_up_leg", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"head", "gibSplash", true},
+			{"L_weapon", "shield_hit", false},
+			{"R_weapon", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 120
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear","throw"},
+	viewDistance = 60,
+	viewDistance360 = 50,
+	viewAngle = 160,
+
+	weaponDamage = 15,
+	weaponRange = 3.5,
+	attackRange = 3,
+	attackRangeAngle = 80,
+
+	hearing = 1.5,
+	perception = 1.0,
+
+	guardAngle = {15,90},
+	guardAngleRandom = false,
+	guardChangePosition = {0,15},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {0,15},
+
+	delayBetweenAttacks = 2,
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 0.2,
+	escapeTime = 60,
+
+	updateSpeed = 0.33,
+	huntPlayer = true,
+
+	ThrowableItem = "Can.CItem",
+	throwItemBindTo = "R_hand",
+	throwAnim = "atak3",
+	throwAmmo = 9999,
+	throwRangeMin = 7,
+	throwRangeMax = 35,
+	minDelayBetweenThrow = 4,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwVelocity =  30,
+	throwDistMinus = 0,				-- <0 celuje za gracza, 0> przed gracza
+	throwAngularVelocitySpeed = 30,
+
+	throwItemBindToOffset = Vector:New(0, 0, 0)
+}
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo
+o.AiParams.weaponBindPosShift = o.AiParams.throwItemBindToOffset

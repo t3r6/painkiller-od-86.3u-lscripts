@@ -1,0 +1,55 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_sammael/",
+	dist1 = 100,
+	dist2 = 300,
+	atak = {
+		samples = {'sammael_attack1','sammael_attack2','sammael_attack3'},
+		playChance = 0.25
+	},
+	scream = {
+		samples = {'sammael_attack1','sammael_attack2','sammael_attack3'}
+	},
+	swish = {
+		path = "actor/banshee/",
+		samples = {"banshee_swish"}, --"sammael_swish"
+		dist1 = 20,
+		dist2 = 50
+	},
+	sswish = {
+		path = "actor/zombie/",
+		samples = {"zombie_swish1"}, --"sammael_swordswish"
+		dist1 = 20,
+		dist2 = 50
+	},
+	bodyfalls = {
+		path = "actor/devilmonk/",
+		samples = {"devil_bodyfalls"}, --"bodyfalls"
+		dist1 = 20,
+		dist2 = 50
+	},
+	death  = {
+		samples = {"sammael_death"}
+	},
+    attackAmbient = {
+        samples = {"sammael_attack1","sammael_attack2","sammael_attack3"}
+	},
+	hit = {
+		samples = {"sammael_hit1","sammael_hit2","sammael_hit3"}
+	},
+	damage = {
+		path = "actor/blackdemon/",
+        samples = {"bdemon-hand-hit"}
+    },
+	sfly = {
+        samples = {"sammael_fly"}
+    }
+}
+
+o.s_SubClass.SoundsDefinitionsBindings = {
+    atak   = {
+		{0.0, 'PlaySoundHit', 'atak'}
+	},
+    hit   = {
+		{0.0, 'PlaySoundHit', 'hit'}
+	}
+}

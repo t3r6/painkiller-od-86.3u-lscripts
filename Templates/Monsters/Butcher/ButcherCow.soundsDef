@@ -1,0 +1,84 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_butcher/",
+	cow = {
+		path = "actor/mw_butchercow/",
+		samples = {"cow0","cow1","cow2","cow3"},
+		dist1 = 15,
+		dist2 = 50,
+		playChance = 0.1
+	},
+	stepwalk = {
+		samples = {'butcher_krok1','butcher_krok2','butcher_krok3'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	onAttackOnce = {
+		path = "actor/mw_butchercow/",
+		samples = {'butcher_at1','butcher_at2','butcher_at3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	swish0 = {
+		samples = {'butcher_swish0'},
+		dist1 = 6,
+		dist2 = 32
+	},
+	swish1 = {
+		path = "actor/zombie_soldier/",
+		samples = {'zombs_swish'}, --'butcher_swish1'
+		dist1 = 6,
+		dist2 = 32
+	},
+	swish2 = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'butcher_swish2'
+		dist1 = 6,
+		dist2 = 32
+	},
+	attack = {
+		samples = {'butcher_attack1a','butcher_attack1b'},
+		dist1 = 6,
+		dist2 = 32
+	},
+	attack_voice = {
+		path = "actor/mw_butchercow/",
+		samples = {'butcher_at1','butcher_at2','butcher_at3'},
+		dist1 = 20,
+		dist2 = 32
+	},
+	meat = {
+		samples = {'butcher_meat'}
+	},
+	bodyfalls = {
+		path = "actor/amputee/",
+		samples = {"amp_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	weaponlost = {
+		path = "actor/hellbiker_v4/",
+		samples = {"hellbv4-weapon-lost1","hellbv4-weapon-lost2"},
+		dist1 = 8,
+		dist2 = 40
+	},
+	damage = {
+		path = "actor/hellbiker_v4/",
+		samples = {"hellbv4-pipe-hit"},
+		volume = 50
+	},
+	damageHead = {
+		path = "actor/hellbiker/",
+		samples = {"hellb-attack-head-hit"}
+	},
+	hit = {
+		path = "actor/mw_butchercow/",
+		samples = {"hit1","hit2"},
+		dist1 = 30,
+		dist2 = 70
+	},
+	death = {
+		path = "actor/mw_butchercow/",
+		samples = {'death','death2'}
+	}
+}

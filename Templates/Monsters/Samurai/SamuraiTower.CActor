@@ -1,0 +1,9 @@
+o.BaseObj = "Samurai.CActor"
+o.Health = 155
+
+o.s_SubClass.xchgTextures = {
+		{"samurai_body","samurai_body_v1"},
+		{"samurai_body_add","samurai_body_v1_add"},
+		{"samurai_head","samurai_head_v1"},
+		{"samurai_head_add","samurai_head_v1_add"}
+	}

@@ -1,0 +1,30 @@
+o.BaseObj = "Apoc_zombie_V2.CActor"
+
+function o:CustomOnDeath()
+	if not self._exploded then
+
+		self.Health = self._HealthMax
+		ENTITY.PO_Enable(self._Entity,false)
+		MDL.EnableRagdoll(self._Entity,true,ECollisionGroups.RagdollNonColliding)
+		self.AIenabled = false
+		local gib = self:FakeDeath(self.Pos.X, self.Pos.Y, self.Pos.Z)
+
+		local vv = Vector:New(self:GetJointPos("ROOOT"))
+
+		self._vectorz = {}
+
+		for joint=0,26 do
+			local x,y,z = MDL.GetRagdollJointPos(gib, joint)
+			self._vectorz[joint] = {}
+			self._vectorz[joint].Pos = Vector:New(x,y,z)
+				--self._vectorz[joint].Pos:Sub(self.Pos)
+			self._vectorz[joint].Pos:Sub(vv)
+			self._vectorz[joint].Pos.Y = self._vectorz[joint].Pos.Y + self.MagicNumber
+			self._vectorz[joint].RotDst = Quaternion:New(MDL.GetRagdollJointRotation(gib, joint))
+		end
+
+		self._oleAngle = self.angle
+
+		return true
+	end
+end

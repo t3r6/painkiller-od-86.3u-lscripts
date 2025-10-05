@@ -1,0 +1,3 @@
+o.s_SubClass.SoundsDefinitions.DestroySound = {
+	samples = {"coffin_cover_crash"}
+}

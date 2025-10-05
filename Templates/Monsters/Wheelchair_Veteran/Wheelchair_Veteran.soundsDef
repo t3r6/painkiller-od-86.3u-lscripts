@@ -1,0 +1,97 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_wheelchair_veteran/",
+	hit = {
+		samples = {'wheelchair_hit1','wheelchair_hit2','wheelchair_hit3','wheelchair_hit4'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	run = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-run1_1','hellb-run2_2','hellb-run1_2','hellb-run2_1'}, --'wheelchair_run1_1','wheelchair_run2_2','wheelchair_run1_2','wheelchair_run2_1'
+		dist1 = 10,
+		dist2 = 40
+	},
+	shot = {
+		samples = {'wheelchair_shot'},
+		dist1 = 16,
+		dist2 = 52
+	},
+	bodyfalls = {
+		path = "actor/hellbiker/",
+		samples = {'hellb-boddyfalls1','hellb-boddyfalls2'}, --'wheelchair_boddyfalls1','wheelchair_boddyfalls2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	chairfalls = {
+		path = "actor/executioner/",
+		samples = {"exe-boddyfalls"},
+		dist1 = 10,
+		dist2 = 50
+	},
+	chimneyfalls = {
+		path = "impacts/",
+        samples = {"gasbotlle-impact1","gasbotlle-impact2","gasbotlle-impact3"},
+        dist1 = 10,
+        dist2 = 50
+	},
+	atak1hit = {
+		samples = {'wheelchair_atakhit1','wheelchair_atakhit2','wheelchair_atakhit3'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	atak1swish1 = {
+		path = "actor/evilmonk/",
+		samples = {'evil_throwaxe-swishonce'}, --'wheelchair_swish1'
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	atak1swish2 = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish2'}, --'wheelchair_swish2'
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	atak1missed = {
+		path = "actor/hellbiker_v4/",
+		samples = {'hellbv4-pipe-onground2','hellbv4-pipe-onground1'}, --'wheelchair_pipe-onground2','wheelchair_pipe-onground1'
+		dist1 = 5,
+		dist2 = 30,
+		disablePitch = true
+	},
+	weaponlost = {
+		path = "actor/hellbiker_v4/",
+		samples = {'hellbv4-weapon-lost1','hellbv4-weapon-lost2'}, --'wheelchair_weapon-lost1','wheelchair_weapon-lost2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	death = {
+		samples = {'wheelchair_death1','wheelchair_death2','wheelchair_death3'},
+		dist1 = 16,
+		dist2 = 60
+	},
+	damage = {
+		path = "actor/evilmonk/",
+		samples = {'evil_axe-hit'}, --'wheelchair_pipe-hit'
+	},
+	gib = {
+		path = "actor/mw_biomechanoid/",
+		samples = {"biomech_gib"},
+		dist1 = 10,
+		dist2 = 60,
+		joint = "root"
+	},
+	wheel = {
+		samples = {'wheelchair_wheel1','wheelchair_wheel2','wheelchair_wheel3','wheelchair_wheel4'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	onAttackOnce = {
+		samples = {'wheelchair_halt1', 'wheelchair_halt2','wheelchair_halt3','wheelchair_halt4'},
+		dist1 = 30,
+		dist2 = 70
+	}
+}
+

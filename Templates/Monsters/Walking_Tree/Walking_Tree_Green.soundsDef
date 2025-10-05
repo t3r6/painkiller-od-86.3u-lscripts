@@ -1,0 +1,86 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_walking_tree/",
+	step_noise = {
+		samples = {'tree_krok1','tree_krok2','tree_krok3','tree_krok4'},
+		dist1 = 3,
+		dist2 = 20
+	},
+	step1 = {
+		samples = {'tree_step1'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	step2 = {
+		samples = {'tree_step2'},
+		dist1 = 10,
+		dist2 = 30
+	},
+	bodyfalls = {
+		path = "actor/devilmonk/",
+		samples = {"devil_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	swish1 = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'tree_swish1'
+		dist1 = 16,
+		dist2 = 60
+	},
+	swish2 = {
+		path = "actor/amputee/",
+		samples = {'amp_swish'}, --'tree_swish2'
+		dist1 = 16,
+		dist2 = 60
+	},
+	missed = {
+		path = "actor/DocDeath/",
+		samples = {'Dd-missed1','Dd-missed2'}, --'tree_missed1','tree_missed2'
+		dist1 = 8,
+		dist2 = 30
+	},
+	atak1 = {
+		samples = {'tree_at1a','tree_at1b'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	atak2 = {
+		samples = {'tree_at2a','tree_at2b'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	atak2voice = {
+		samples = {'tree_voice_at3'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	onAttackOnce = {
+		samples = {'tree_halt1','tree_halt2','tree_halt3'},
+		dist1 = 20,
+		dist2 = 50
+	},
+	hit = {
+		samples = {'tree_hit1','tree_hit2','tree_hit3'},
+		dist1 = 30,
+		dist2 = 70
+	},
+	death = {
+		samples= {'tree_death1','tree_death2','tree_death3'},
+		dist1 = 16,
+		dist2 = 60
+	},
+	gib = {
+		path = "actor/gibs/",
+		samples = {"tree_gib"},
+	    dist1 = 10,
+		dist2 = 60,
+		joint = "root"
+	},
+	damage = {
+		path = "impacts/",
+		samples = {"stake-body1"} --'tree_damage'
+	}
+}

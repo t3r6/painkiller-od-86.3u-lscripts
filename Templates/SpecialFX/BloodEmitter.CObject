@@ -1,0 +1,24 @@
+o.Dir = Vector:New(10, 2, 0)
+o.Chance = 15
+o.RandomN = 0.7
+
+function o:OnInitTemplate()
+	self._percentChance = self.Chance/100
+end
+
+function o:Update()
+	if math.random() < self._percentChance then
+		local rnd = self.RandomN
+		local ke = AddItem("Blood.CItem",1,Vector:New(self.Pos.X,self.Pos.Y,self.Pos.Z),true)
+	    local vx = self.Dir.X + FRand(-rnd,rnd) -- velocity x
+	    local vy = self.Dir.Y + rnd  -- velocity y
+	    local vz = self.Dir.Z + FRand(-rnd,rnd) -- velocity z
+	    ENTITY.SetVelocity(ke,vx,vy,vz)
+	    local ke = AddItem("VampBlood.CItem",0.1,Vector:New(self.Pos.X,self.Pos.Y+1,self.Pos.Z),true)
+	    local vx = self.Dir.X + FRand(-rnd,rnd) -- velocity x
+	    local vy = self.Dir.Y + rnd  -- velocity y
+	    local vz = self.Dir.Z + FRand(-rnd,rnd) -- velocity z
+	    ENTITY.SetVelocity(ke,vx,vy,vz)
+	end
+end
+

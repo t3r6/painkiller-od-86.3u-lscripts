@@ -1,0 +1,71 @@
+PlayerRadioactiveBox.BaseObj = "PlayerHurtBox.CBox"
+PlayerRadioactiveBox.DamagePerSecond = 1
+
+PlayerRadioactiveBox.s_SubClass = {
+    _boxColor = R3D.RGB(200,0,0),
+	_boxBottomColor = R3D.RGB(50,130,50),
+	_boxTopColor = R3D.RGB(50,200,50),
+	_isInsideRadioactive = false,
+}
+
+--============================================================================
+function PlayerRadioactiveBox:OnApply(old)
+	local s = self.s_SubClass
+	if not Game._sndRadioactive then
+		Game._sndRadioactive = SOUND2D.Create("actor/mw_radioactive_operator/radio_geiger_loop2",false,true)
+	end
+end
+
+function PlayerRadioactiveBox:Update()
+    if not self.Frozen then
+        if not Game:IsServer() then
+            -- SINGLEPLAYER
+            if self._hurtCnt <= 0 then
+				local s = self.s_SubClass
+                if self:IsInside(PX,PY+1,PZ) then
+                    if Player and not Player._died then Player:OnDamage(self.DamagePerSecond, nil, AttackTypes.GreenGoo) end
+					if s._isInsideRadioactive ~= self then
+						s._isInsideRadioactive = self
+						SOUND2D.SetLoopCount(Game._sndRadioactive,0)
+						SOUND2D.Play(Game._sndRadioactive)
+						SOUND2D.SetVolume(Game._sndRadioactive, 75, 75.0)
+					end
+                else
+					if s._isInsideRadioactive == self then
+						s._isInsideRadioactive = false
+						SOUND2D.Stop(Game._sndRadioactive)
+					end
+				end
+                self._hurtCnt = 15
+            else
+                self._hurtCnt = self._hurtCnt - 1
+            end
+        else -- MULTIPLAYER
+            for i,o in Game.Players do
+                if not o._died and o._lava < 0 then
+                    local x,y,z = ENTITY.GetPosition(o._Entity)
+                    if self:IsInside(x,y+1,z) then
+                        o:OnDamage(self.DamagePerSecond, nil, AttackTypes.GreenGoo)
+                        o._lava = 15
+                    end
+                end
+            end
+        end
+    end
+end
+
+function PlayerRadioactiveBox:Delete()
+	local s = self.s_SubClass
+	if LEV_RELEASING then
+		s._isInsideRadioactive = false
+		if Game._sndRadioactive then
+			SOUND2D.Delete(Game._sndRadioactive)
+			Game._sndRadioactive = nil
+		end
+	else
+		if s._isInsideRadioactive == self then
+			s._isInsideRadioactive = false
+			SOUND2D.Stop(Game._sndRadioactive)
+		end
+	end
+end

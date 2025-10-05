@@ -1,0 +1,107 @@
+o.s_Editor = Clone(o.s_Editor)
+o.s_Editor["SpawnTemplate"]  = { "ComboBox", "CSpawnPoint.FillSpawnTemplateBox" }
+o.s_Editor["SpawnAngle.Value"] = { "SpinEdit" , {"%.2f", 0, 6.28, 0.05} }
+
+function o:EditTick(delta)
+    if not Editor.EditAreas then return end
+
+    if Editor.SelObj ~= self and MOUSE.LB() == 1 then
+        -- picking point
+        local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+        if Dist2D(MX,MY,sx,sy) <  15  then
+            Editor.ObjEdited = true
+            Editor:SelectObject(self)
+        end
+    end
+
+    if Editor.SelObj == self then
+        if INP.Key(Keys.X) == 2 then
+            self.SpawnAngle.Value = self.SpawnAngle.Value + 0.01
+        end
+        if INP.Key(Keys.Z) == 2 then
+            self.SpawnAngle.Value = self.SpawnAngle.Value - 0.01
+        end
+        if INP.Key(Keys.T) == 1 then
+            local sp = Clone(self)
+            sp:Spawn()
+        end
+        self.SpawnAngle.Value = math.mod(math.pi*2 + math.mod(self.SpawnAngle.Value, math.pi*2), math.pi*2)
+    end
+end
+
+function o:EditRender(delta)
+    local ztest = true
+    if INP.Key(Keys.LeftCtrl) == 2 then ztest = false end
+
+    if Editor.SelObj == self  then
+        R3D.DrawSphere(0.8,self.s_SubClass._sphereSelectedColor,self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+		if IsBitFlag(Editor.ShowTemplatePreview, 1) then
+			if Templates[self.SpawnTemplate] then
+				if self.s_TemplatePreview and self.s_TemplatePreview.BaseObj ~= self.SpawnTemplate then
+					GObjects:ToKill(self.s_TemplatePreview)
+					self.s_TemplatePreview = nil
+				end
+				if not self.s_TemplatePreview then
+					local obj = CloneTemplate(self.SpawnTemplate)
+					obj.Immortal = true
+					obj.Pos:Set(self.Pos)
+					obj.NotSaveable = true
+					obj.OnCreateEntity = nil
+					obj.OnApply = nil
+					obj.CreatePO = nil
+					obj:Apply()
+					ENTITY.RemoveFromIntersectionSolver(obj._Entity)
+					self.s_TemplatePreview = obj
+				end
+				self.s_TemplatePreview.Pos:Set(self.Pos)
+				if self.s_TemplatePreview.Synchronize then self.s_TemplatePreview:Synchronize() end
+				if self.s_TemplatePreview._Synchronize then self.s_TemplatePreview:_Synchronize() end
+			elseif self.s_TemplatePreview then
+				GObjects:ToKill(self.s_TemplatePreview)
+				self.s_TemplatePreview = nil
+			end
+		end
+    else
+		if self.s_TemplatePreview and not IsBitFlag(Editor.ShowTemplatePreview, 2) then
+			GObjects:ToKill(self.s_TemplatePreview)
+			self.s_TemplatePreview = nil
+		end
+        R3D.DrawSphere(0.8,self.s_SubClass._sphereColor,self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+    end
+
+	if IsBitFlag(Editor.ShowTemplatePreview, 2) then
+		if Templates[self.SpawnTemplate] and Dist3D(self.Pos.X, self.Pos.Y, self.Pos.Z, CX, CY, CZ) < 100 then
+			if self.s_TemplatePreview and self.s_TemplatePreview.BaseObj ~= self.SpawnTemplate then
+				GObjects:ToKill(self.s_TemplatePreview)
+				self.s_TemplatePreview = nil
+			end
+			if not self.s_TemplatePreview then
+				local obj = CloneTemplate(self.SpawnTemplate)
+				obj.Immortal = true
+				obj.Pos:Set(self.Pos)
+				obj.NotSaveable = true
+				obj.OnCreateEntity = nil
+				obj.OnApply = nil
+				obj.CreatePO = nil
+				obj:Apply()
+				ENTITY.RemoveFromIntersectionSolver(obj._Entity)
+				self.s_TemplatePreview = obj
+			end
+			self.s_TemplatePreview.Pos:Set(self.Pos)
+			if self.s_TemplatePreview.Synchronize then self.s_TemplatePreview:Synchronize() end
+			if self.s_TemplatePreview._Synchronize then self.s_TemplatePreview:_Synchronize() end
+		elseif self.s_TemplatePreview then
+			GObjects:ToKill(self.s_TemplatePreview)
+			self.s_TemplatePreview = nil
+		end
+	end
+
+    if self.SpawnAngle.Enabled then
+        local p = self.Pos
+        local px = p.X + math.sin(self.SpawnAngle.Value)
+        local pz = p.Z + math.cos(self.SpawnAngle.Value)
+        R3D.RenderLine(p.X,p.Y,p.Z,px,p.Y,pz,R3D.RGB(200,0,0))
+    end
+
+    R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,self.s_SubClass._boxColor,ztest)
+end

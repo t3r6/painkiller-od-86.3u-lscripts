@@ -1,0 +1,26 @@
+o.s_SubClass.ParticlesDefinitions = {
+	whitesmoke = {
+		pfx = "chopper_engine_white",
+		scale = 0.5,
+		joint = "exhaust",
+		offset = Vector:New(0,0,0)
+	},
+	darksmoke = {
+		pfx = "chopper_engine_dark",
+		scale = 0.5,
+		joint = "exhaust",
+		offset = Vector:New(0,0,0)
+	},
+	hitEquipment = {
+        pfx = "monsterweap_hitground",
+        scale = 0.2
+	},
+	weaponExplosion = {
+		pfx = "FX_xplode1",
+		scale = 0.05,
+		offset = Vector:New(0,0,0),
+		rotateWithJoint = true,
+		joint = "prop_axis",
+		rotateWithJointOffset = Vector:New(-math.pi/2,0,-math.pi/2)
+	}
+}

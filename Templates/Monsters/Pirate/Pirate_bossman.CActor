@@ -1,0 +1,198 @@
+o.Model = "pirat_bossman"
+o.Scale = 1.4
+o.Health = 40
+o.CreatePO = true
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.RotateSpeed = 15
+o.enableGibWhenHPBelow = -60
+o.throwHeart = true
+o.Animation = "idle1"
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 150
+}
+
+o.s_SubClass = {
+	rotateHead = 0.9,			-- zakres
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	SoundDir = "pirate",
+	Animations = {
+		idle1 = {1.0, false},
+		walk = {1.0, true, {
+			{0.0,'FootFX','s_l_srodstopie'},
+			{0.6,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySound',"step"},
+			{0.6,'PlaySound',"step"},
+		}},
+		run	= {1.0, true, {
+			{0.0,'FootFX','s_l_srodstopie'},
+			{0.6,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySound',"step"},
+			{0.6,'PlaySound',"step"},
+		}},
+		atak1 = {1.0, false, {
+			{0.01,'ThrowImmid',nil,nil,"cannon_p_2"},
+			{0.01,'ThrowImmid',nil,nil,"cannon_l_2"},
+
+			{0.0,'PlaySound',"shoot"},
+			{0.0,'PlaySound',"shootvoice"},
+		}},
+		atak2 = {1.5, false, {		-- close
+			{0.0,'PlaySound',"atakvoice"},
+			{1.15,'damage',},
+		}},
+		hit1 = {1.0, false, {
+			{0.2,'PlaySoundHit',"hit"},
+		}},
+		hit2 = {1.0, false, {
+			{0.2,'PlaySoundHit',"hit"},
+		}},
+		death = {1.0, false, {
+			{1.2,'PlaySound',"pirateb_weapon-lost"},
+			{1.8,'PlaySound',"$/actor/deaths/legless_a"},
+			{1.3,'PlaySound',"$/actor/falls/fall5"},
+			{1.4,'PlaySound',"$/actor/deaths/chain_drop3"},
+			{1.6,'PlaySound',"$/actor/falls/fall6"},
+		}},
+		death2= {1.0, false, {
+			{0.2,'PlaySound',"pirateb_weapon-lost"},
+			{1.5,'PlaySound',"$/actor/falls/fall8"},
+			{1.5,'PlaySound',"$/actor/deaths/chain_drop1"},
+			{3.0,'PlaySound',"$/actor/falls/fall3"},
+			{3.1,'PlaySound',"$/actor/deaths/chain_drop3"},
+			{3.2,'PlaySound',"$/actor/falls/fall4"},
+			{3.5,'PlaySound',"$/actor/deaths/chain_drop2"},
+			{3.7,'PlaySound',"$/actor/falls/fall8"},
+		}}
+	},
+
+	Ambients = {"idle1"},
+	Hits = {"hit1","hit2"},
+	NearAttacks = {"atak2"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		cannon_l_1 = true, cannon_p_1 = true
+	},
+
+	DeathJoints = {
+		's_l_kostka','s_p_kostka','n_l_kolano','n_p_kolano',
+		'r_l_lokiec','r_p_lokiec','dlo_lewa_root','dlo_prawa_root',
+		'k_ogo','k_zebra','k_ramiona'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+			{"k_szyja","bodyfalls",true},		-- joint, {sound}, blood
+			{"r_l_lokiec","bodyfalls",true},
+			{"r_p_lokiec","bodyfalls",true},
+			{"cannon_l_1","weaponlost",false},
+			{"cannon_p_1","weaponlost",false}
+		}
+	},
+
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"n_l_biodro","FX_gib_blood",-1},
+		{"n_p_biodro","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"r_l_bark_root","FX_gib_blood",-1},
+		{"r_p_bark_root1","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"n_l_biodro", "gibSplash", true},
+			{"n_p_biodro", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"r_l_bark_root", "gibSplash", true},
+			{"r_p_bark_root1", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"cannon_l_1","weaponlost",false},
+			{"cannon_p_1","weaponlost",false}
+		}
+	}
+}
+
+o.DeathTimer = 120
+o.shadow = 128
+o.minimumTimeBetweenHitAnimation = 25
+
+o.AiParams = {
+	aiGoals = {"idle","FarAttack","hunt","hear","flee","closeAttack"},
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 100,			-- kat widzenia
+	viewDistance360 = 10,			-- zasieg widzenia z katem widzenia 360 stopni
+
+-- bliski atak --
+	attackRange = 2.999,
+	weaponDamage = 15,
+	attackRangeAngle = 80,
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60},-- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	changePosAfterFire = 0.6,		-- szansa, ze zmieni pozycje po strzale
+	delayBetweenAttacks = 26,
+	moveDisplacement = 5.0,
+
+	chanceOfEscapeAfterFire = 0.0,	-- szansa, ze moster ucieknie po strzale
+	escapeTime = 120,			-- typowy czas ucieczki
+
+	updateSpeed = 0.33,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	doNotRotateWhenShooting = true,
+	weapon = {
+		bulletsPerShot = 1,
+		maxDist = 40,
+		minDist = 3.0,
+		spreadAngle = 2.0,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "tankshot",
+		fireParticleSize = 0.6
+	},
+
+	weaponBindPos = "cannon_p_2",					-- skad wylatuja pociski (i Particle)
+	secondWeaponBindPos = "cannon_l_2",
+
+	ThrowableItem = "Pirate_bossman_throwable.CItem",
+	throwDeltaY = 1.4,
+	throwAngle = 6,
+	throwAngularVelocitySpeed = 10,
+	throwDistMinus = 0,
+
+	FarAttacks = {"atak1"},
+
+	disableEscapeWhenTooClose = true
+}

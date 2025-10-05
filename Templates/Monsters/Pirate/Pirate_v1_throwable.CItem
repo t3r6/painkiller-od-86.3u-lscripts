@@ -1,0 +1,10 @@
+o.BaseObj = "StickyBomb.CItem"
+o.Scale = 0.25
+o.TimeToExplode = 2*30+5
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+o.Explosion = {
+	ExplosionStrength = 3000,
+	ExplosionRange = 5,
+	Damage = 40,
+}

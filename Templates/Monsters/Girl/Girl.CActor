@@ -1,0 +1,111 @@
+o.BaseObj = "Girl.AActor"
+o.Scale = 1.0
+o.CreatePO = true
+o.WalkSpeed = 1
+o.RunSpeed = 1
+o.RotateSpeed = 15
+o.throwHeart = true
+o.Health = 150
+o.DeadAnimChance = 40
+
+o.DeathTimer = 120
+o.enableGibWhenHPBelow = -45
+
+if Tweak.GlobalData.GermanVersion then
+    o.Model = "girl_german"
+    o.enableGibWhenHPBelow = nil
+end
+
+o.s_SubClass.rotateHead = 3.1415 * 0.2			-- zakres
+o.s_SubClass.rotateHeadBone = "k_szyja"
+o.s_SubClass.rotateHeadMaxSpeed = 0.2
+o.s_SubClass.SoundDir = "girl"
+o.s_SubClass.Animations = {
+	death1 = {1.0, false, {
+		{1.6,'PlaySound',"$/actor/falls/fall8"},
+	    {2.5,'PlaySound',"$/actor/falls/fall4"},
+	    {2.9,'PlaySound',"$/actor/falls/fall1"},
+	    {3.5,'PlaySound',"$/actor/falls/fall2"}
+	}},
+	death2 = {1.5, false, {
+		{2.0,'PlaySound',"$/actor/falls/fall8"}
+	}},
+    idle = {1.0, false},
+    walk = {0.7, true,{
+        {0.0,'FootFX','s_p_srodstopie',0.05},
+        {0.4,'FootFX','s_l_srodstopie',0.05}
+	}},
+    run = {1.5, true, {
+        {0.0,'FootFX','s_p_srodstopie',0.05},
+        {0.4,'FootFX','s_l_srodstopie',0.05}
+	}},
+	atak = {1.5, false, {
+		{3.0,"GirlBurn"}
+	}},
+    hit1 = {1.5, false, {}},
+	hit2 = {1.5, false, {}}	-- 1.6
+}
+
+o.s_SubClass.Hits = {"hit1","hit2"}
+o.s_SubClass.NearAttacks = {"idle"}
+o.s_SubClass.Deaths = {"death1","death2"}
+
+o.s_SubClass.GibExplosionStrength = 6000
+o.s_SubClass.GibExplosionRange = 6.0
+o.s_SubClass.GibExplosionDeltaY = -2.0
+o.s_SubClass.gibFX = "gibExplosion"
+o.s_SubClass.GibEmitters = {
+	{"n_l_biodro","FX_gib_blood",-1},
+	{"n_p_biodro","FX_gib_blood",1},
+	{"r_l_bark","FX_gib_blood",-1},
+	{"r_p_bark","FX_gib_blood",1},
+	{"k_szyja","FX_gib_blood",-1},
+	{"root","FX_gib_blood",-1}
+}
+o.s_SubClass.gibShader = "palskinned_3layers_bloody"
+
+o.s_SubClass.RagdollCollisionsGib = {
+    MinStren = 6.0,
+    MinTime = 0.8,
+    Bones = {
+		{"n_l_biodro", "gibSplash", true},
+		{"n_p_biodro", "gibSplash", true},
+		{"r_l_bark", "gibSplash", true},
+		{"r_p_bark", "gibSplash", true},
+		{"k_szyja", "gibSplash", true},
+		{"root", "gibSplash", true}
+	}
+}
+
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","GirlBurn","hunt","hear"},
+
+	viewDistance = 20,
+	viewAngle = 179,
+	viewDistance360 = 10,
+
+	hearing = 0.5,
+	perception = 1.0,
+	walkStep = 7.0,
+	updateSpeed = 0.25,
+
+	weaponDamage = 20,
+	attackRange = 1.5,
+	attackRangeAngle = 90,
+	delayBetweenAttacks = 30*6,
+
+	changePosAfterFire = 0.2,		-- szansa, ze zmieni pozycje po strzale
+
+	moveDisplacement = 3.0,
+	chanceOfEscapeAfterFire = 0.01,
+	escapeTime = 70,
+
+	guardAngle = {0,0},
+	guardAngleRandom = true,			-- wtedy guardAngle nie jest uwzgledniany
+	guardChangePosition = {},
+	guardRange = 12,
+	stopAfterWalking = 0.3,
+	stopAfterWalkingTime = {40,90}
+}

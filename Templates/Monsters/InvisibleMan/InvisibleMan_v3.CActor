@@ -1,0 +1,23 @@
+o.BaseObj = "InvisibleMan.CActor"
+
+function o:OnCreateEntity()
+	MDL.SetMeshVisibility(self._Entity, "jeans_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "jeans_hole_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "Hat_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface3_2sidedShape", false)
+	self:BindFX("invisible_cigar",0.25,"head",-0.08,-0.08,0.23)
+end
+
+function o:CustomOnGib()
+	MDL.SetMeshVisibility(self._Entity, "polySurfaceShape3", false)
+	MDL.SetMeshVisibility(self._Entity, "warp1", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurfaceShape15", false)
+	MDL.SetMeshVisibility(self._Entity, "Hat_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface3_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface9_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface10_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface11_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface13_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface15_2sidedShape", false)
+	MDL.SetMeshVisibility(self._Entity, "polySurface16_2sidedShape", false)
+end

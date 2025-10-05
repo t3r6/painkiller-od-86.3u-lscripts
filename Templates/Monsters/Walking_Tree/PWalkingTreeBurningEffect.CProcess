@@ -1,0 +1,82 @@
+o.BaseName = "PWalkingTreeBurningEffect.CProcess"
+o.NotSaveable = true
+o._dmgTime = 30
+o.FlameRange = 15
+o._flameScale = 0.04
+o._flameJoints = {}
+
+function PWalkingTreeBurningEffect:New(obj, timeout)
+    local p = Clone(self)
+    p.r_Object = obj
+    if pfx then p.PFX = pfx end
+    obj._burning = true
+    return p
+end
+--============================================================================
+function PWalkingTreeBurningEffect:Init()
+    if self.r_Object._Class == "CActor" then
+        local tdj = self.r_Object.s_SubClass.DeathJoints
+		for i=1,table.getn(tdj) do
+            self._flameJoints[i] = self.r_Object:BindFX("RFT_burn", self._flameScale, tdj[i])
+		end
+    end
+    self._snd = self.r_Object:BindSound("actor/Swamp/Swamp_fire-loop", 10, 50, true, "root")
+
+    local t = Templates["RifleFlameThrower.CWeapon"]
+    t:SndEnt("flame_startburning",self.r_Object._Entity)
+end
+--============================================================================
+function PWalkingTreeBurningEffect:Update()
+	-- jezeli obiekt zostal w miedzy czasie zniszczony to kasuje proces
+    if self.r_Object._ToKill then GObjects:ToKill(self) end
+	
+    if self._dmgTime <= 0 then
+		if math.random(2) == 1 then
+			self.r_Object._disableHits = true
+		end
+		self.r_Object:OnDamage(200 * self._flameScale, nil, AttackTypes.Fire)
+		self.r_Object._disableHits = false
+        self._dmgTime = 30
+    else
+        self._dmgTime = self._dmgTime - 1
+    end
+	
+	if math.mod(self._dmgTime, 15) == 0 and Player then
+		if self._flameScale < 0.20 then
+			self._flameScale = self._flameScale + 0.02
+			local tdj = self.r_Object.s_SubClass.DeathJoints
+			for i=1,table.getn(tdj) do
+				ENTITY.SetScale(self._flameJoints[i], self._flameScale)
+			end
+		end
+		local x,y,z
+		if self.Ragdoll then
+			x,y,z = self.r_Object:GetJointPos("root")
+		else
+			x,y,z = ENTITY.GetPosition(self.r_Object._Entity)
+		end
+		local dist = Dist3D(x,y,z, Player._groundx,Player._groundy, Player._groundz)
+		if dist < self.FlameRange * self._flameScale then
+			Player:OnDamage(5,self.r_Object,AttackTypes.Fire)
+		end
+	end
+end
+--============================================================================
+function PWalkingTreeBurningEffect:OnGib()
+	if not self.r_Object._ToKill then
+		local tdj = self.r_Object.s_SubClass.DeathJoints
+		for i=1,table.getn(tdj) do
+			self._flameJoints[i] = self.r_Object:BindFX("RFT_burn", self._flameScale, tdj[i])
+		end
+		self._snd = self.r_Object:BindSound("actor/Swamp/Swamp_fire-loop", 10, 50, true, "root")
+	end
+end
+--============================================================================
+function PWalkingTreeBurningEffect:Delete()
+    if not self.r_Object._ToKill then
+		self.r_Object._burning = false
+		ENTITY.Release(self._snd)
+		ENTITY.KillAllChildrenByName(self.r_Object._Entity,"RFT_burn")
+		ENTITY.KillAllChildrenByName(self.r_Object._Entity, "actor/Swamp/Swamp_fire-loop")
+    end
+end

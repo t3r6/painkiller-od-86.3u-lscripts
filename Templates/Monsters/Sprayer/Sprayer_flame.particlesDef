@@ -1,0 +1,13 @@
+o.s_SubClass.ParticlesDefinitions = {
+	flame = {
+		pfx = 'flamethr',
+		scale = 0.4,
+		joint = "sprej",
+		offset = Vector:New(0,0,0)
+	},
+	plaminek = {
+		pfx = 'pochodnia',
+		scale = 0.05,
+		joint = "zapalovac1"
+	}
+}

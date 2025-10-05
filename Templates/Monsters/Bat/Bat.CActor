@@ -1,0 +1,47 @@
+o.Model = "bat"
+o.CreatePO = false
+o.Scale = 1
+o.Health = 10
+o.WalkSpeed = 10.0
+o.RotateSpeed = 8
+o._DontCheckFloors = true
+o.NotCountable = true
+
+o.s_Physics = {
+    BodyType = BodyTypes.Simple,
+    Mass     = 15,
+    BodyScale = 0.2
+}
+
+o.s_SubClass = {
+    Animations = {
+        idle = {1.0, false},
+        fly  = {4.5, false}
+    },
+    Ambients = {"idle"},
+    DeathJoints = {"ogon"},
+	RagdollCollisions = {
+        MinStren = 2.0,
+        MinTime = 0.7,
+        Bones = {
+			{"root", {"$/impacts/meat-splash5"}, true}		-- joint, {sounds}, blood
+		}
+    },
+    flyWalk = "fly"
+}
+
+o.smoothFly = 4.0
+o.DeathTimer = 280
+
+o.AiParams = {
+	aiGoals = {"BatEscape","BatHear"},
+	viewDistance = 16,
+	viewDistance360 = 16,
+	viewAngle = 360,
+	
+	hearing = 2.0,
+	collisionCheckSpeed = 0.25,
+	updateSpeed = 0.15,
+	
+	dieAfterActivationTime = 45.0           -- w sec.
+}

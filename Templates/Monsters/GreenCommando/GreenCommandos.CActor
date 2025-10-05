@@ -1,0 +1,22 @@
+o.BaseObj = "LabCommandos.CActor"
+o.Health = 125
+
+o.s_SubClass.GibEmitters = {
+	{"n_p_biodro","FX_gib_blood_green",-1},
+	{"n_l_biodro","FX_gib_blood_green",-1},
+	{"r_l_bark","FX_gib_blood_green",-1},
+	{"r_p_bark","FX_gib_blood_green",1},
+	{"r_p_bark_root","FX_gib_blood_green",1},
+	{"r_l_bark_root","FX_gib_blood_green",-1},
+	{"k_szyjaa","FX_gib_blood_green",-1}
+}
+
+o.s_SubClass.BloodFX = "GBlood.CItem"
+o.s_SubClass.BodyBloodFX = "BodyBlood_green"
+o.s_SubClass.gibFX = "gibExplosionGreen"
+o.s_SubClass.gibShader = "palskinned_gbloody"
+
+o.s_SubClass.xchgTextures = {
+	{"labcomando_texture3","green_comando_texture3"},
+	{"miecho_na_giby","slyz"}
+}

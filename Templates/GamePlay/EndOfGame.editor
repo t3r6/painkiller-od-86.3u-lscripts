@@ -1,0 +1,23 @@
+--============================================================================
+function EndOfGame:EditRender(delta)
+	R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,R3D.RGB(0,255,255))
+	
+	if Editor.SelObj == self and self.Frozen then
+		if not self.s_Preview then
+			self.s_Preview = ENTITY.Create(ETypes.Model,self.Model,"",self.Scale*0.1)
+			MDL.SetAnim(self.s_Preview,"idle",true)
+			WORLD.AddEntity(self.s_Preview)
+			BindFX(self.s_Preview,"endg1",0.1,"e1")
+			BindFX(self.s_Preview,"endg1",0.1,"e2")
+			BindFX(self.s_Preview,"endg1",0.1,"e3")
+			BindFX(self.s_Preview,"endg2",0.1,"e4")
+			BindFX(self.s_Preview,"endg2",0.1,"e5")
+		end
+		ENTITY.SetPosition(self.s_Preview,self.Pos.X,self.Pos.Y,self.Pos.Z)
+		self.Rot:ToEntity(self.s_Preview)
+    elseif self.s_Preview then
+		ENTITY.Release(self.s_Preview)
+		self.s_Preview = nil
+	end
+end
+--============================================================================

@@ -1,0 +1,90 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "actor/mw_scenemonster/",
+	monster_voice = {
+		samples = {'vampire_voice1','vampire_voice2','vampire_voice3','vampire_voice4','vampire_voice5','vampire_voice6','vampire_voice7','vampire_voice8','vampire_voice9'},
+		dist1 = 10,
+		dist2 = 30,
+		playChance = 0.3
+	},
+	hit = {
+		path = "actor/mw_bloody_surgeon/",
+		samples = {"surgeon_hit1","surgeon_hit2","surgeon_hit3"},
+		dist1 = 30,
+		dist2 = 70
+	},
+	wheels1 = {
+		samples = {'wheel1','wheel2','wheel4'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	wheels2 = {
+		samples = {'wheel3','wheel4','wheel5'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	bfall = {
+		samples = {'fall'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	impact = {
+		path = "impacts/",
+		samples = {"pallet-impact1","pallet-impact2","pallet-impact3"},
+		dist1 = 16,
+		dist2 = 60
+	},
+	rotate = {
+		path = "actor/mw_scarecrow/",
+		samples = {'crow_rotate'}, --'rotate'
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true
+	},
+	onAttackOnce = {
+		path = "actor/mw_butcher/",
+		samples = {"butcher_halt1","butcher_halt2"},
+		dist1 = 30,
+		dist2 = 70
+	},
+	swish0 = {
+		path = "actor/mw_butcher/",
+		samples = {'butcher_swish0'},
+		dist1 = 6,
+		dist2 = 32
+	},
+	swish1 = {
+		path = "actor/zombie_soldier/",
+		samples = {'zombs_swish'}, --'butcher_swish1'
+		dist1 = 6,
+		dist2 = 32
+	},
+	swish2 = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'butcher_swish2'
+		dist1 = 6,
+		dist2 = 32
+	},
+	attack = {
+		path = "actor/mw_butcher/",
+		samples = {'butcher_attack1a','butcher_attack1b'},
+		dist1 = 6,
+		dist2 = 32
+	},
+	attack_voice = {
+		path = "actor/mw_butcher/",
+		samples = {'butcher_at1','butcher_at2','butcher_at3'},
+		dist1 = 6,
+		dist2 = 32
+	},
+	meat = {
+		path = "actor/mw_butcher/",
+		samples = {'butcher_meat'}
+	},
+	death = {
+		path = "actor/mw_tortured/",
+		samples = {"lepper-death1","lepper-death2"}
+	},
+}

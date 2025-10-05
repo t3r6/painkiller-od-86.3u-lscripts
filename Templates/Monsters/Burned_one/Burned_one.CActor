@@ -1,0 +1,207 @@
+o.Model = "Burnedone"
+o.Scale = 1.05
+o.CreatePO = true
+o.Health = 90
+o.WalkSpeed = 2
+o.RotateSpeed = 2
+o.NeverRun = true
+o.Animation = "idle3"
+o.enableGibWhenHPBelow = -45
+o.throwHeart = true
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 100
+}
+
+o.s_SubClass = {
+	rotateHead = 0.5,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.14,
+
+	Animations = {
+		idle1 = {1.0,false},
+		idle2 = {1.0,false},
+		idle3 = {1.0,false},
+		idle4 = {1.0,false,{
+			{0.1,'PlaySoundHit',"idle4"}
+		}},
+		idle5 = {1.0,false,{
+			{0.1,'PlaySoundHit',"idle5"}
+		}},
+		idle6 = {1.0,false,{
+			{0.1,'PlaySoundHit',"idle6"}
+		}},
+		walk1 = {1.0,true,{
+			{0.0,'PlaySoundHitBinded',"walk_voice1"},
+			{0.65,'PlaySound',"walk1_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.0,'PlaySound',"walk1_2"}
+			--{1.0,'FootFX','s_l_srodstopie'},
+		}},
+		walk2 = {1.0,true, {
+			{0.0,'PlaySoundHitBinded',"walk_voice3"},
+			{0.65,'PlaySound',"walk1_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.6,'PlaySound',"walk1_1"},
+			{1.6,'FootFX','s_l_srodstopie'}
+		}},
+		walk3 = {1.0,true,{
+			{0.0,'PlaySoundHitBinded',"walk_voice1"},
+			{0.65,'PlaySound',"walk3_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.0,'PlaySound',"walk3_2"}
+			--{1.0,'FootFX','s_l_srodstopie'},
+		}},
+		walk4   = {1.0,true,{
+			{0.0,'PlaySoundHitBinded',"walk_voice2"},
+			{0.65,'PlaySound',"walk4_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.6,'PlaySound',"walk4_1"},
+			{1.6,'FootFX','s_l_srodstopie'}
+		}},
+		walk5 = {1.0,true,{
+			{0.0,'PlaySoundHitBinded',"walk_voice3"},
+			{0.8,'PlaySound',"walk1_2"},
+			{1.4,'PlaySound',"walk3_2"}
+		}},
+		walk6 = {1.0,true, {
+			{0.0,'PlaySoundHitBinded',"walk_voice2"},
+			{0.65,'PlaySound',"walk4_1"},
+			{0.65,'FootFX','s_p_srodstopie'},
+			{1.6,'PlaySound',"walk4_1"},
+			{1.6,'FootFX','s_l_srodstopie'}
+		}},
+		atak1 = {0.7,false,{
+			{1.0,'PlaySound',"fire_throw"},
+			{1.2,'ThrowImmid'}
+		}},
+		atak2 = {0.8,false,{
+			{0.0,'PlaySound',"atak2"},
+			{0.3,'PlaySound',"swish_atak2"},
+			{0.4,'damage'}
+		}},
+		hit1 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0,false,{
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.0, false, {
+		   	{0.8,'PlaySound',"$/actor/falls/fall8"},
+	 		{1.5,'PlaySound',"$/actor/falls/fall4"},
+	 		{2.0,'PlaySound',"$/actor/leper_monk/lepperm-death1"},
+	 		{3.4,'PlaySound',"$/actor/leper_monk/lepperm-death2"}
+		}},
+		death2 = {1.0, false}
+	},
+
+	idlesList = {"idle1","idle2","idle3","idle4","idle5","idle6"},
+	walkList = {"walk1","walk2","walk3","walk4","walk5","walk6"},
+	NearAttacks = {"atak2"},
+	Hits = {"hit1","hit2"},
+	Deaths = {"death1","death2"},
+
+	DeathJoints = {
+		'n_p_kolano','n_l_kolano','r_P_bark','r_L_bark','k_ogo','k_glowa'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.5,
+		MinTime = 0.7,
+		Bones = { -- joint, {sounds}, blood
+			{"r_P_lokiec", "bodyfalls", true},
+			{"r_L_lokiec", "bodyfalls", true},
+			{"k_szyja", "bodyfalls", true}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"n_p_biodro","FX_gib_blood",1},
+		{"n_l_biodro","FX_gib_blood",-1},
+		{"n_p_kolano","FX_gib_blood",1},
+		{"n_l_kolano","FX_gib_blood",-1},
+		{"r_P_bark","FX_gib_blood",1},
+		{"r_L_bark","FX_gib_blood",-1},
+		{"r_P_lokiec","FX_gib_blood",1},
+		{"r_L_lokiec","FX_gib_blood",-1},
+		{"k_szyja","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_3layers_bloody",
+	shader3Layers = true,
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"n_l_biodro", "gibSplash", true},
+			{"n_p_biodro", "gibSplash", true},
+			{"n_l_kolano", "gibSplash", true},
+			{"n_p_kolano", "gibSplash", true},
+			{"r_P_bark", "gibSplash", true},
+			{"r_L_bark", "gibSplash", true},
+			{"r_P_lokiec", "gibSplash", true},
+			{"r_L_lokiec", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_zebra", "gibSplash", true},
+			{"k_glowa", "gibSplash", true}
+		}
+	}
+}
+
+o.DeathTimer = 140				  -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","hunt","hear","flee","throw","attack"},
+
+	viewDistance = 90,
+	viewDistance360 = 6,
+	viewAngle = 100,
+
+	hearing = 1.5,
+	perception = 1.0,
+
+	weaponDamage = 15,
+	attackRange = 2.5,
+	attackRangeAngle = 120,
+	delayBetweenAttacks = 20,
+
+	guardAngle = {0,0},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},
+	stopAfterWalking = 0.4,
+	stopAfterWalkingTime = {30,90},
+
+	walkStep = 5.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	moveDisplacement = 2.0,
+
+	chanceOfEscapeAfterFire = 0.0,
+	escapeTime = 100,
+
+	updateSpeed = 0.1,
+	alwaysSee = false,
+	huntPlayer = false,
+
+	ThrowableItem = "Dustpile.CItem",
+	throwItemBindTo = "dlo_prawa_root1",
+	throwAnim = "atak1",
+	throwAmmo = 9999,
+	throwRangeMin = 5,
+	throwRangeMax = 40,
+	minDelayBetweenThrow = 2,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwAngle = 30,
+	throwDistMinus = -1.0,			-- <0 celuje za gracza, 0> przed gracza
+
+	findPathSpeed = 0.07
+}

@@ -1,0 +1,19 @@
+o.BaseObj = "Energy.CItem"
+o.HPadd = 6
+o.s_SubClass._templateName = "Energyred.CItem"
+--============================================================================
+function o:OnPrecache()
+	Cache:PrecacheParticleFX("energy_red")
+end
+--============================================================================
+function o:OnCreateEntity()
+    self:BindFX("energy_red",0.2,"e1")
+    self:BindFX("energy_red",0.2,"e2")
+    self:BindFX("energy_red",0.2,"e3")
+    self:BindFX("energy_red",0.2,"e4")
+    self:BindFX("energy_red",0.2,"e5")
+    self:BindFX("energy_red",0.2,"e6")
+    self.TimeToLive = self.TimeToLive * Game.SoulStayFactor
+    self.takeDistance = self.SoulTakeDistance + Game.SoulCatchDistance
+    self._velocity = 0
+end

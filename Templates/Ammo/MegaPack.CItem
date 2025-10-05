@@ -1,0 +1,72 @@
+o.Mesh = "polySurfaceShape17745"
+o.Pack = "megapack_ammo.dat"
+o.Scale = 1
+o.RespawnTime = 60
+o.s_SubClass ={}
+o.takeDistance = 1.8
+o.DisabledInVoosh = true
+
+o.s_AmmoMap = {
+	["Shotgun"] = 10,
+	["MiniGun"] = 45,
+	["Grenades"] = 4,
+	["Stakes"] = 8,
+	["Electro"] = 20,
+	["Shurikens"] = 20,
+	["IceBullets"] = 4,
+	["Rifle"] = 30,
+	["FlameThrower"] = 8,
+	["Bolt"] = 15,
+	["HeaterBomb"] = 16,
+	["BrainWorms"] = 10,
+	["BrokenSouls"] = 10,
+	["DarkEnergy"] = 16,
+	["Ectoplasm"] = 10,
+	["GreenGoo"] = 16,
+	["StickyBombs"] = 4,
+	["Skulls"] = 16,
+	["Heads"] = 10,
+	["Arrows"] = 9,
+	["StoneBullets"] = 4,
+	["Cannonball"] = 4,
+	["Bonegun"] = 10
+}
+
+--============================================================================
+function o:OnInitTemplate()
+    self.CubeMap = nil
+    self.DetailMap = nil
+    self.NormalMap = nil
+    self.Destroy = nil
+    self.Impulse = nil
+    self:ReplaceFunction("_Synchronize","Synchronize")
+    self:ReplaceFunction("Synchronize","nil")
+end
+--============================================================================
+function MegaPack:OnCreateEntity()
+    ENTITY.EnableNetworkSynchronization(self._Entity)
+end
+--============================================================================
+function MegaPack:OnTake(player)
+    self.TakeFX(player._Entity)
+	if not self.NotCountable then
+		Game.PlayerAmmoFound =  Game.PlayerAmmoFound + 1
+	end
+end
+--============================================================================
+function MegaPack:TakeFX(pe)
+    local player = EntityToObject[pe]
+    if player then
+		local t = Templates["MegaPack.CItem"]
+		for i,v in t.s_AmmoMap do
+			player.Ammo[i] = player.Ammo[i] or 0
+			player.Ammo[i] = player.Ammo[i] + v * AmmoDifficultyModifier[Game.Difficulty] * Game.AmmoFoundFactor
+		end
+        player:CheckMaxAmmo()
+        if player == Player then player:PickupFX() end
+    end
+
+    Templates["MegaPack.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("MegaPack.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "e")
+--============================================================================

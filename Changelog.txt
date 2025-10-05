@@ -1,0 +1,591 @@
+Version 86.3u (23.10.2024):
+COMMON:
+ - NEW: Added experimental language option in Options Menu.
+ - NEW: Added Polish and Russian translations.
+ - NEW: Added English, Polish, Russian, Spanish, and Italian subtitles.
+ - FIX: Fixed a crash that happened when you load a level with ActiveMeshesData.
+ - FIX: Fixed some overwrite problems with CSound instances.
+ - FIX: Restored some missing particle effects for Hellblade's primary.
+ - FIX: Fixed a critical bug when loading saves.
+ - FIX: Fixed even more caching problems.
+ - FIX: The game no longer waits for sound when quitting via Console or Menu.
+ - FIX: Fixed problems with EggBomb's explosion particles.
+ - FIX: Added a fail-safe for a Havok bug that occurs after loading a save, which prevents an impending crash.
+ - FIX: Restored collision sounds for some items that didn't have one due to a typo.
+ - FIX: You are now able to write in Caps Lock and change the Keyboard Layout when in Console during gameplay.
+ - FIX: Corrected more localization issues.
+ - FIX: When you enter the sound options menu, you will no longer hear the level's sounds suddenly play after applying.
+ - FIX: Made space for the 8th weapon in the fire switch options menu.
+ - FIX: You can no longer rebind the header label in the weapons config menu.
+ - FIX: Added missing weapons in the Weapons Config menu.
+ - FIX: Fixed the Sounds volume, now it affects every sound effect, not just 3D ones.
+ - Continued a lot of fixes that weren't done in the previous patches.
+
+MP:
+ - NEW: You can now enter spectator mode by clicking on the "Spectate" button from the menu.
+ - NEW: You can now disconnect from your own server as the server host.
+ - NEW: When a player joins the spectators, the message is different from when it leaves the game.
+ - NEW: /maplist can now receive a prefix, which will make it show every map that matches the prefix.
+ - NEW: Fully implemented the Soul Reaper gamemode.
+ - CHANGE: Reduced Ectoplasmer's primary damage from 100 to 80.
+ - CHANGE: The maximum amount of Egg Bombs that can be thrown before detonation has been changed from 8 to 5.
+ - CHANGE: Magic Crossbow's Heads are created farther from the player to prevent instant collision.
+ - CHANGE: Increased Egg Bomb's max ammo from 5 to 10.
+ - CHANGE: Killstreaks now appear on the same line with the kill message.
+ - CHANGE: The countdown no longer starts if there is no player in the server, and resets if the server is empty.
+ - CHANGE: Low Quality Multiplayer FX now has some additional changes when enabled:
+   - Ectoplasmer's projectiles will no longer stick to the target.
+   - Screamer's ray is a lot more bland.
+ - CHANGE: Lowered Hellblade's individual skull damage from 40 to 30.
+ - CHANGE: Arrow boxes now give you 15 arrows instead of 9.
+ - CHANGE: Replaced GameSpy's logo with OpenSpy's logo.
+ - CHANGE: Increased Broken Soul ammo packs' amount from 10 to 20.
+ - FIX: Fixed a bug that would overwrite the Startup Weapon if EggBombs are chosen.
+ - FIX: Stone bullets no longer disable teammate's armor if Team Damage is disabled.
+ - FIX: The clock bell sound will now play when the match ends for MP Clients.
+ - FIX: The HUD timer will display the correct time when the match ends for MP Clients.
+ - FIX: The countdown timer no longer has the chance to repeat the same second for MP Clients.
+ - FIX: Voosh can no longer change weapons if the match hasn't started yet.
+ - FIX: You can no longer start a server if the map list contains a map that is not valid.
+ - FIX: The /connect command will no longer load the default port when a port is specified.
+ - FIX: The game now shuts down the server for real when you request so as server host.
+ - FIX: Bots that joined during the countdown now spawn when the countdown is done.
+ - FIX: You no longer spawn as spectator if you start a server after leaving a previous one while being a spectator.
+ - FIX: When you get a MP disconnect error, you will now return to the correct tab in the Internet browser.
+ - FIX: Particle environments are now visible for MP clients.
+ - FIX: The /maplist command now shows only maps available for the current Gamemode.
+ - FIX: Patched a bug that unintentionally made the Screamer's secondary bad.
+
+SP:
+ - NEW: Restored some unused animations for Viking Berserker.
+ - NEW: You can now specify the exact value of gold to set for /pkgold.
+ - NEW: Evil Eyes can now set some flammable enemies ablaze.
+ - NEW: The Walking Tree will behave differently when they are set ablaze.
+ - NEW: Restored an enemy that did not spawn in Air Combat.
+ - NEW: Restored an enemy that did not spawn in Animal Farm.
+ - NEW: Restored five enemies that did not spawn in Village of the Damned.
+ - NEW: Restored eight enemies that did not spawn in Studios.
+ - NEW: Restored an unused attack of Bloody Surgeon and another unused attack for Tortured.
+ - NEW: Burned Ones now have spawn effects.
+ - NEW: Added a new version of Explosive Apocalyptic Zombie that can only be killed via a headshot.
+ - NEW: Restored the scrapped sequence of Samael running away.
+ - CHANGE: Bloody Surgeons are now able to walk instead of always running.
+ - CHANGE: Cyclops' projectile is now a bit harder to destroy.
+ - CHANGE: It will now show "N/A" for levels where you can't unlock the Black Tarot Card in the current difficulty.
+ - CHANGE: Reworked the Beast enemy, fixing its bugs and balancing it.
+ - CHANGE: /pkgold will now give 99999 cumulative gold when a parameter is not specified.
+ - CHANGE: Cerberus' last attack is now just as fast as the earlier attacks.
+ - CHANGE: The Valkyra will always use her shield only if you are very close to her, she will also interrupt her attack just to push you away.
+ - CHANGE: Radioactive Operators and Tanks are now immune to Ectoplasmer's secondary.
+ - CHANGE: Reworked the following Tarot Cards:
+   - Ascendance: You start the level with an additional 20 HP capacity and allows checkpoint health regeneration on higher difficulties. Price increased to 500.
+   - Hellish Armor: You start the level with 100 Golden Armor points. Price increased to 300.
+   - The Sceptre: Enemies will have their HP reduced to 50%.
+   - Last Breath: When you die, you will resurrect with 33 HP and be invincible for 5 seconds; only once per level.
+   - Assault: You bypass enemies' protection. If you hit non-Boss enemies in unprotected zones, you deal 1.5x damage. Now works on Bosses, however, you deal half the damage if you hit them in protected zones. Price increased to 200.
+   - Gamble: Activates the effect of any two random unequipped Golden Tarot Cards. Price increased to 777.
+   - Fear: Enemies will now have 75% of their initial health.
+ - CHANGE: The Butcher now has different health depending on its size.
+ - CHANGE: Replaced some enemies in Animal Farm with the unused ones.
+ - CHANGE: The Hants in Haunted Valley will now jump out of the tower instead of spawning near the window.
+ - CHANGE: It is no longer possible to miss a checkpoint in Asteroids by accident.
+ - CHANGE: Biomechanoid no longer gets stunned when hit in its mechanical parts.
+ - CHANGE: Increased Steam Tank's health to 3000.
+ - CHANGE: If the Steam Tank gets destroyed, its turrets will get deactivated.
+ - CHANGE: The maces in Japanese Massacre are no longer synchronized.
+ - CHANGE: When you take one of the Ragnarok's secret teleporters, you no longer face the ocean at the destination.
+ - CHANGE: Changed the following levels' tarot card criteria:
+   - Cataclysm: Finish the level.
+   - Dead Marsh: Finish the level using only RazorCube and explosives.
+   - Samael's Lair: Beat Samael in less than 05:00.
+ - CHANGE: You can now stun the Cop Flamer if you hit him in the head.
+ - CHANGE: The Guardian now has a "heating up" visual effect when attacking.
+ - CHANGE: Fire Spectre will always gib when it dies.
+ - FIX: You can no longer see monsters appear out of thin air when using Haste.
+ - FIX: You will no longer crash when a dead body falls into the void.
+ - FIX: Fixed the sky in Animal Farm.
+ - FIX: Ravens, Bats, and Hens will no longer hover in air when petrified.
+ - FIX: Repositioned some misplaced items.
+ - FIX: Added missing environment sounds and adjusted existing ones in some levels.
+ - FIX: Cop Flamer Boss's flamethrower's flame is no longer misplaced, and is bigger to suit the flamethrower.
+ - FIX: Patched a possible skip in Riot.
+ - FIX: Fixed some problems with sounds that were not attached to their owner.
+ - FIX: Belial will no longer say his Cyclops dialogue before meeting one.
+ - FIX: You can no longer move the leaf boxes on top of the platform in Studios.
+ - FIX: Demon Mode as well as some enemies' explosives can now gib corpses.
+ - FIX: Fixed a bug that made enemies resume a previous interrupted ranged attack when the target comes back in sight.
+ - FIX: It is now possible to instantly gib a ragdoll if it got petrified.
+ - FIX: Bats now bleed.
+ - FIX: The music will now resume playing after exiting Demon mode or Haste mode.
+ - FIX: You no longer hear splash sounds when walking on surfaces without water in the sewers of Nuclear Plant.
+ - FIX: The Low Quality Multiplayer FX no longer affects the Bonegun.
+ - FIX: Fixed the Tarot Card menu.
+   - The counter will now go down normally instead of instantly setting to the target value.
+   - Patched exploits that allowed duplication of gold, placing tarot cards for a lower value, and incorrect gold refunding.
+   - Fixed a crash that occured when placing a Tarot Card and the balance went negative during the counter decrease.
+   - Fixed a crash that occured when you placed a Tarot Card without having the necessary gold for it during counter decrease.
+ - FIX: Changed Cop Flamer Boss's step sounds so they match its size.
+ - FIX: Evil Girls will no longer remain ablaze indefinitely when loading a save while they are set on fire.
+ - FIX: When you reload a save, all petrified monsters will no longer lose their petrified appearance.
+ - FIX: Restored the texture of the Green Walking Tree.
+ - FIX: Restored missing sound for Magic Crossbow's combo.
+ - FIX: The Walking Tree now sheds resin instead of red blood.
+ - FIX: Fixed head tracking for almost every Overdose enemy.
+ - FIX: Fixed a bug that caused the Geiger sound from a Radioactive Hurtbox to stay indefinitely when quicksaving in one.
+ - FIX: Belial will say his massage dialogue only when he gets hit by Geisha instead of anytime he gets hurt.
+ - FIX: The game no longer freezes when you save while Frozen Pig Avengers are spawned.
+ - FIX: Ice Samurai no longer deals incredibly low damage when melee attacking.
+ - FIX: Enemies will no longer remain stuck melee attacking an enemy who is dead when infighting.
+ - FIX: Master's invisible mechanic is now synchronized with the smoke bomb.
+ - FIX: Master will no longer indefinitely stop functioning if he is hit while doing his smoke bomb mechanic.
+ - FIX: Giant Scorpion and Scarabeus will no longer charge forward when getting hit while jumping.
+ - FIX: Monsters that are already spawned when the level loads are now correctly affected by the Fear Tarot Card.
+ - FIX: You can no longer skip a fight in Japanese Massacre.
+ - FIX: Patched a crash related to Select Best Weapon mechanic.
+ - FIX: A monster in Studios that wasn't counted in the monsters killed counter before is now counted.
+ - FIX: Repositioned every single enemy so that they no longer spawn inside geometry. This also prevents the spawn-kill glitch.
+ - FIX: Tanks will no longer hover in air when destroyed before falling to the ground.
+ - FIX: Tanks will no longer be sent into oblivion when destroyed while in Demon Mode.
+ - FIX: Made the rain in Field Ambulance more immersive.
+ - FIX: Even more Secret Areas that were not counted on the counter are now counted.
+ - FIX: Projectiles of Corns that throw them in a straight line will no longer hover in air.
+ - FIX: Fixed shader replacement problems with enemies that already had shaders on them.
+ - FIX: Patched a bug that caused enemies to loop their spawn animation (only for those that exit from ground) when getting hit.
+ - FIX: Fixed a bug that caused enemies that come out of ground to be invisible at certain view angles.
+ - FIX: You can no longer go through enemies that come out of ground.
+ - FIX: Devil Monk's and Corn's emitted particles no longer disappear if you gib the body.
+ - FIX: Patched a bug that caused enemies with rotation animation to spin when petrified.
+ - FIX: Fixed problems with the screen blood splatters.
+ - FIX: Patched a problem with items that were meant to be set on fire permanently.
+ - FIX: Fixed a bug that caused Girl to emit sparks when hit by Cannongun's secondary.
+ - FIX: Reworked death animations:
+   - It is no longer possible for the enemy to get stuck in idle animation when it is falling.
+   - You can still gib the enemy while in this animation, allowing it to get killed prematurely.
+   - You can now petrify a monster that is doing a death animation.
+   - Enemies no longer have the chance to disappear when triggering the death animation.
+   - The collision is now accurate to the model.
+   - It will no longer trigger if /pkkeepbodies is active.
+ - FIX: Enemies petrified midair will no longer hover in air.
+ - FIX: Krusty's soul no longer has a chance to appear in arbitray positions after getting gibbed.
+ - FIX: The stars in the Map Select menu are now rendered properly.
+ - FIX: Psychonun will no longer wear a helmet if she gibs while not having one.
+ - FIX: Some FXs can no longer be seen through walls:
+   - The dust and fire particles in the final area of Desert.
+   - The explosion from some falling meteorites.
+ - FIX: The camera will no longer end up in the ground after taking the End of Game Portal.
+ - FIX: The balls in Studios now have proper collision.
+ - FIX: The Manager will no longer have a cap appear out of nowhere when shaders are applied to her.
+ - FIX: Reworked the Electrician:
+   - The damage now respects the difficulty modifier and has been adjusted.
+   - The ranged attack's damage is no longer FPS dependent.
+   - The ranged attack no longer lags the game.
+ - FIX: Pirate's sticky bombs are now actually sticky.
+ - FIX: If you die without touching a Checkpoint before, you will now see the loading screen when loading from last Checkpoint.
+ - FIX: Corpses no longer lose collision if they are pinned by the Crossbow.
+ - FIX: Patched a bug that made cars not render unless you looked at the point of where they spawned.
+ - FIX: You will no longer hear a bunch of sounds from previous level resuming all at once after changing the level.
+ - FIX: Enemies no longer rotate their head towards the player when they shouldn't.
+ - FIX: The Hen House no longer has the chance to permanently hover in air after it spawns.
+ - FIX: Master's flute projectiles no longer create sparks when hitting something.
+ - FIX: Patched a rendering problem caused by the Banshee's fadeout effect that affected some sprites.
+ - FIX: Pirates no longer shed blood.
+ - FIX: Nuclear Plant's obstruction lights can now be seen from greater distance.
+ - FIX: Legless Freak's soul will now come out of his body rather than his contraption.
+ - FIX: Cop Flamer now always explodes after shooting him in the gas tank.
+ - FIX: There is no longer a hand floating in air when gibbing the Insane Villager.
+ - FIX: Fixed some problems with Invisible Man's clothing.
+ - FIX: Pirate Zombies' bones can no longer leave blood puddles when it touches the ground.
+ - FIX: Rocketeer no longer teleports during his hit animation.
+ - FIX: Fixed a lot of problems with monsters' sounds:
+   - The Valkyra will no longer make a stabbing noise when she hits you with her shield.
+   - Banshee will no longer play another sound while she is screaming, effectively ending it prematurely.
+   - Fire Spectre no longer makes Psycho Electro sounds.
+   - Biomechanoid now has two more sound effects he didn't use before.
+   - Fire Spectre now has three more sound effects it didn't use before.
+   - Legless Freak now has death sounds.
+   - Rocketeer now has hit sounds and says "shoot him" when he is going to shoot the player and not when he is doing his close attack.
+   - Bossmen no longer make bones sound when colliding in ragdoll mode.
+   - Added sounds for when the Butcher and many other monsters damage you.
+   - A lot of missing collision sound effects were restored.
+ - FIX: Belial now always makes step sounds when he should (landing for example) instead of only making when moving.
+ - FIX: Reworked Scarecrow's whirlwinds:
+   - They can no longer drop souls, bleed, or receive damage.
+   - Their damage is now consistent and no longer have a chance to deal damage so high that it might kill the player instantly.
+   - Their damage hitscan is now accurate.
+   - They no longer lag the game.
+ - FIX: Cyclops is no longer invulnerable during his throw attack. He will also no longer be stuck in invulnerable mode if this animation is interrupted.
+ - FIX: The End Portal no longer leaves a light behind if it were to disappear.
+ - FIX: Cerberus' head shaders no longer disappear if you load a save.
+ - FIX: Fireworker can no longer hit himself with the rocket.
+ - FIX: Explosive Apocalyptic Zombie's head now disappears if it explodes.
+ - FIX: Explosive Apocalyptic Zombies can no longer go through geometry in one of their attacks.
+ - FIX: You can no longer petrify a Fire Spectre.
+ - FIX: Tortured's ranged attack now shoots the intended amount of 4 spikes instead of 3.
+ - FIX: Airship Soldier's gun no longer disappears when gibbed.
+ - FIX: Enemies no longer go through the Animal Farm's truck.
+ - FIX: Magma Demon no longer takes damage from its own meteorite explosion when it spawns.
+ - FIX: Magma Demons will now launch their fireballs from their hands instead of their face.
+ - FIX: Mushrooms no longer "explode" when they are destroyed, fatally damaging the player.
+ - FIX: Snow Giant's icicle will no longer damage you if it is stationary.
+ - FIX: Fixed problems with animations for the immobile variation of Snow Giant.
+ - FIX: Decals no longer remain floating in air if they were attached to a destroyed slab.
+ - FIX: Samael and Cerberus will no longer stop attacking when you bunnyhop a lot.
+ - FIX: Cerberus' howling animation is no longer interrupted early.
+ - FIX: Spiders' explosion can now damage other enemies as well, not just the player exclusively.
+ - FIX: Magma Demon's close attack has been rebalanced.
+ - FIX: You can no longer fall through the platforms in Air Combat.
+
+EDITOR:
+ - NEW: Added ItemsSpawnPoint which can spawn rotated items.
+ - NEW: Added Preview feature for CSpawnPoints.
+ - NEW: Separated the particle environments from CBoxes into their own class, CParticleEnv.
+ - NEW: Added Preview feature for CheckPoints and End Portals.
+ - CHANGE: Music Environments are now considered Acoustic Environments instead of Areas.
+ - FIX: CSounds that are not lowercase will automatically format when saving.
+ - FIX: MonstersSpawnPoints no longer crash the game if you try to spawn a template without having a CPlayer created.
+ - IMPROVEMENT: Removed abundant pointless debug messages.
+
+Version 86.2u Hotfix (12.05.2024):
+Common:
+ - FIX: The Switch Fire is now updated properly in the Cfg file.
+
+MP:
+ - FIX: The game no longer crashes, which rendered MP unplayable.
+
+Version 86.2u (12.04.2024):
+
+Common:
+ - CHANGE: The Hell Blade's secondary ammo draining is now a lot faster.
+ - FIX: Fixed various caching problems.
+ - FIX: The arrows' fire and smoke will now appear at the head of the arrow instead of the tail of the arrow.
+ - FIX: Fixed some major problems caused by time imprecision.
+ - IMPROVEMENT: Removed texture swapped models in favor of automatically switching textures of already loaded models.
+ - IMPROVEMENT: Whole game optimizations.
+
+MP:
+ - CHANGE: Increased the ammo you get from a Cannongun's Rifle ammo pack from 20 to 50.
+ - FIX: The player's ragdoll will now react properly to Magic Crossbow's secondary explosion and EggBomb's explosion.
+
+SP:
+ - NEW: Added new events in Haunted Valley.
+ - NEW: Added a new checkpoint in Desert.
+ - CHANGE: The Mutant Nemos from Desert will now jump out the water bridge instead of spawning near the ledge.
+ - CHANGE: The flamer variant of Sprayer will now actually throw flames instead of random color spray clouds.
+ - CHANGE: Sprayers can now damage other enemies with their spray cloud.
+ - CHANGE: You can now backtrack after the End Portal opens in Riot.
+ - CHANGE: A Pig Avenger from Animal Farm will now jump out of the cart instead of spawning near it.
+ - CHANGE: Belial now whistles and laughs while roaming the level.
+ - CHANGE: Increased Steps of Thunder's base damage from 1 to 3.
+ - CHANGE: Petrifying a corpse during Priest's resurrection will result in the corpse being blown up by the Priest.
+ - CHANGE: The Big Vamp enemy now has an uppercut attack for close range and is no longer guaranteed to gib when it dies.
+ - CHANGE: Slowed down Dead Marsh Devil Monk's attack to be more avoidable.
+ - CHANGE: Priest will now take damage from the Assault Tarot Card when resurrecting an enemy.
+ - CHANGE: You can no longer petrify the Priest when he attempts to resurrect a corpse.
+ - CHANGE: You can no longer save from trap Checkpoints.
+ - CHANGE: Reduced the base ammo you get from a Brain Worms ammo pack from 30 to 20.
+ - CHANGE: Reduced the base ammo you get from a Broken Souls ammo pack from 30 to 20.
+ - CHANGE: Belial will now speak his monster specific dialogues if he actually sees the monster.
+ - CHANGE: Mummies can now damage other enemies with their ash cloud.
+ - CHANGE: Bonegun's petrifier now instantly halts the monster's movement.
+ - CHANGE: Green Corn and Green Commando now shed green blood.
+ - CHANGE: Frankensteins now drop red souls.
+ - CHANGE: Changed Templar's Quarrel collision sound to a more fitting one.
+ - CHANGE: In desert, some enemies will now come out of the wall holes instead of spawning near the holes.
+ - CHANGE: Reworked Chopper Woman enemy and fixed some bugs related to her.
+ - CHANGE: At the end of Village of the Damned, a portal will open for enemies to come trough.
+ - CHANGE: Water Tentacle Monsters's attack range from Dead Marsh has been reduced.
+ - FIX: Fixed a dialogue not playing in Air Combat.
+ - FIX: Belial no longer says the same dialogue 4 times in Nuclear Plant.
+ - FIX: It is no longer possible for Belial to talk two different dialogues at the same time at the beinning of Nuclear Plant.
+ - FIX: Japanese Demon's torso will no longer disappear after getting gibbed.
+ - FIX: Fixed a checkpoint not triggering near the end of Dead Marsh.
+ - FIX: Corrected the position of some misaligned items/Repositioned some items.
+ - FIX: You now make sand step sounds instead of dirt step sounds in Desert.
+ - FIX: Belial no longer says the same dialogue 2 times in Haunted Valley.
+ - FIX: Frozen objects no longer appear unfrozen if you load a save.
+ - FIX: You can no longer collect the Golden Armor in Animal Farm without breaking the container first.
+ - FIX: The Megapacks spawned by the Guardian are no longer floating above ground.
+ - FIX: Fixed some enemy sounds not playing.
+ - FIX: Fixed a Hellbiker not spawning in Riot.
+ - FIX: A gemstone no longer disappears in Haunted Valley.
+ - FIX: It is no longer possible to get out of bounds in Loony Park after End Portal shows up.
+ - FIX: The Sprayer's spray cloud will no longer be fired from a constant angle if the owner rotated.
+ - FIX: The Sprayer no longer makes the spraying sound after being hit or dying.
+ - FIX: You can no longer damage the Sprayer by hitting his spray can/lighter/gun and it no longer produces blood particles.
+ - FIX: Fixed some enemy sounds not working correctly and added sounds that they were missing.
+ - FIX: Sprayers no longer drop objects that they do not posses when they gib.
+ - FIX: Enemies that have fire attacks can now set other things on fire.
+ - FIX: Sprayers will no longer damage the player if they are not inside the spray's gas.
+ - FIX: It is no longer possible to get softlocked in Dead Marsh if you jump down in a certain area.
+ - FIX: It is no longer possible to softlock yourself at the beginning of Riot and in the dark alleyway.
+ - FIX: You can no longer bypass a trigger near the metro entrace.
+ - FIX: An Altar Boy near the end of Village of the Damned is now counted in the scoreboard.
+ - FIX: A golden ring no longer disappears in one of Studios' secrets.
+ - FIX: The spinning doors in Loony Park no longer have invisible walls in front of them.
+ - FIX: Fixed Asteroids Devil Monk's staff's weird collisions.
+ - FIX: You can now hit gib parts of enemies with Razor Cube.
+ - FIX: Butcher's buzzsaw no longer makes sounds after the owner dies.
+ - FIX: Fixed step FXs problems with many enemies:
+   - Pig Avenger's step FXs no longer appear at 0,0,0.
+   - Altar Boy/Biomechanoid no longer produces step FXs.
+   - etc.
+ - FIX: Butcher will no longer have swing trails while not swinging its arms.
+ - FIX: Butcher will no longer teleport when doing its walking animation.
+ - FIX: The body disappearing sounds are now always heard coming from the ragdoll.
+ - FIX: Banshees will no longer blacken the player's screen when hitting somebody else.
+ - FIX: Many enemies will no longer make 2D sounds when attacking somebody else.
+ - FIX: Belial no longer has the chance to play the choking sound when landing from great heights.
+ - FIX: The weapon no longer has a rendering delay of a few ticks when you start the level.
+ - FIX: Belial is less likely to talk after killing a monster.
+ - FIX: You will now hear zap sounds when Electrician damages you with his close electric attack.
+ - FIX: Belial's jumping sound now plays more often when he jumps.
+ - FIX: Cerberus' projectiles can no longer be seen scattered around the map.
+ - FIX: The Tarot Card cooldown no longer carries over when loading another level or loading a save.
+ - FIX: Hellblade's Skulls can now break glass.
+ - FIX: Restored Green Bloody Surgeon's texture.
+ - FIX: Restored some enemies that did not spawn in Field Ambulance.
+ - FIX: The Steam Tank can no longer be pushed from its position after getting destroyed.
+ - FIX: The fire produced from the Steam Tank now has sound.
+ - FIX: Fixed an issue where Belial still talked after dying.
+ - FIX: Repositioned an out of bounds Electrician in Studios.
+ - FIX: Enemies can now drop golden rings if gibbed mid-air by Magic Crossbow's secondary explosion or Egg Bomb's explosion.
+ - FIX: Destroyable slabs no longer cause lag when they get destroyed for the first time.
+ - FIX: Priest will no longer attempt to resurrect a corpse if it is gibbed or far away.
+ - FIX: Damage inflicted to Giant Scorpion's head will carry on to their second phase.
+ - FIX: Restored some enemies that did not spawn in Desert.
+ - FIX: It is no longer possible to go around or jump past the final trigger in Field Ambulance.
+ - FIX: Non-explosive barrels now have sounds, do not produce light, and no longer damage the player.
+ - FIX: Priest's weapon miss mechanic now works properly.
+ - FIX: The Priest will now face the ragdoll when resurrecting if it has been moved.
+ - FIX: Some enemies that fly no longer take fall damage.
+ - FIX: The Priest's mist particles now disappear when he dies.
+ - FIX: The radioactive puddles in Nuclear Plant now make appropriate sounds.
+ - FIX: Fixed some zones that dealt way more damage than intended in Nuclear Plant.
+ - FIX: The electric panel in Riot now makes the appropriate sounds.
+ - FIX: You can no longer petrify the Wheelchair Veteran Boss.
+ - FIX: Green Radioactive Operator's gibs are no longer the same as the Yellow one.
+ - FIX: Radioactive Operator's color is no longer randomized on save load.
+ - FIX: Added hurt zones for some radioactive puddles that didn't have one in Nuclear Plant and Studios.
+ - FIX: Some Boss versions of normal enemies now have Red Souls.
+ - FIX: You no longer make the wrong step sounds when you are under the stairs in Nuclear Plant.
+ - FIX: The Monster spawning rate will now be affected by the slowdown applied by the Haste Tarot Card.
+ - FIX: Magma Demon is now guaranteed to gib when it dies.
+ - FIX: The Mummy's ash cloud will no longer appear from a constant angle if the owner rotated.
+ - FIX: Brain Eaters will now shed green blood instead of red blood.
+ - FIX: Enemies with green blood will now be smeared with green blood instead of red blood when gibbed.
+ - FIX: Fixed some noticeable light problems in Nuclear Plant.
+ - FIX: It is now possible to damage Scene Monsters with Crossbow's Heads and EggBombs.
+ - FIX: Electrician can no longer damage the player twice when he swings his weapon.
+ - FIX: Electrician now has an adequate sound for when it hits the player with his weapon.
+ - FIX: Gladiator's sling no longer sheds blood when hit.
+ - FIX: Sparks will be emitted when an enemy is hit in non-damaging spots (shields for example).
+ - FIX: You can no longer get rings from things that would logicaly not drop them (shields for example).
+ - FIX: Fixed some items not having a collision sound (Templar's sword for example).
+ - FIX: The Mummy will no longer continue its scream from the ash attack if it dies.
+ - FIX: Cyclops' stone can now be destroyed after it had been thrown.
+ - FIX: Cyclops' stone no longer sheds blood.
+ - FIX: You can no longer damage Cyclops by shooting its stone.
+ - FIX: Cyclops' stone now has collision sound when dropped by its owner.
+ - FIX: Scorpion's body will no longer disappear when transitioning into its second phase.
+ - FIX: Bodies affected by the Ectoplasmer's secondary will no langer have its shader missing after loading a save.
+ - FIX: Ectoplasmer's secondary no longer works on petrified bodies.
+ - FIX: The final green teleporter in Asteroids no longer sends you the wrong way.
+ - FIX: Cops will now react when getting damaged.
+ - FIX: You can no longer bypass some areas in Nuclear Plant.
+ - FIX: A door in Haunted Valley is now closed which prevents bypassing an area.
+ - IMPROVEMENT: Removed pointless T-Pose animations of Bloody Surgeon, Legless Freak, Mummy, and Walking Tree.
+ - IMPROVEMENT: Removed duplicate animations of some enemies.
+
+Editor:
+ - NEW: Added new graphical editor elements for some SpecialFXs.
+ - CHANGE: New color for PlayerHurt, Secret Area, and Teleport CBoxes.
+ - FIX: The game no longer crashes if you try to visualize the Impulse of a CItem that has no Impulse.
+ - FIX: The Priest will no longer crash the game when he resurrects somebody in a level with no Waypoints.
+ - FIX: Removed abundant pointless debug messages.
+
+Version 86.1u (15.02.2024):
+
+Common:
+- NEW: Ectoplasmer's projectiles now make a sound when they hit something.
+- NEW: Ectoplasmer's projectiles will now stick to the target for a couple of seconds.
+- NEW: Added /version command.
+- NEW: Added Crossbow combo.
+- NEW: New Weapon Modifier effects:
+  - Razor Cube's primary's range is increased.
+  - Crossbow's secondary in MP will now have a fire explosion.
+  - Screamer's primary ammo consumption is 2x slower in MP, and in SP its chance to consume ammo is 2x less likely.
+  - Hellblade's primary detection radius is larger.
+  - Hellblade's secondary will no longer return when hitting static geometry or tough enemies (does not apply to water).
+  - Ectoplasmer's primary will now cause burn effects while the bullet is lodged into the enemy.
+  - Eggbombs arm instantly when thrown.
+- CHANGE: Changed pickup sounds for Razor Cube, Bonegun, Cannongun, Screamer, Ectoplasmer and Eggbombs.
+- CHANGE: Screamer now makes a sound when it doesn't have ammo.
+- CHANGE: Hellblade's primary will now target the closest joint of an enemy, not the center of the hitbox.
+- CHANGE: Reduced Screamer's size in pickup state.
+- CHANGE: Razor Cube's pickup state now uses the cogwheel icon.
+- CHANGE: Hellblade's secondary will return once you hit 0 instead of -1.
+- CHANGE: You can no longer set the FOV below 70 or above 160.
+- FIX: Ectoplasmer's projectile's particles will now come out of the hole produced instead of near the hole.
+- FIX: Ectoplasmer's projectiles no longer break down into stake remains.
+- FIX: Ectoplasmer's projectiles can no longer pin things to walls.
+- FIX: Fixed the 0 weapon switch delay bug for Ectoplasmer.
+- FIX: Removed weapon precaches that the weapons did not use, and added those that they use.
+- FIX: Bonegun, Ectoplasmer, Hellblade and Screamer display the correct ammo icon above in pickup state.
+- FIX: You no longer shoot 3 arrows with Crossbow if you have 2 or 1.
+- FIX: Hellblade's secondary ammo consumption no longer depends on FPS and no longer sends net messages every tick.
+- FIX: Hellblade's sword marker will no longer be obstructed by geometry; and replaces the crosshair.
+- FIX: Fixed long loading screens.
+- FIX: Corrected missing periods in translation files.
+- FIX: Particles are no longer created at 0,0,0 coordinates:
+  - Dark Energy's ammo particles now show in the correct place for MP Client.
+  - End Portals' missing particles have been restored.
+  - Weapon Modifier's particles no longer show up at 0,0,0.
+  - etc.
+- FIX: The Quad sound plays when you have Quad and detonate Eggbombs or throw Eggbombs.
+- FIX: Weapons' secondary idle animations now play properly.
+- FIX: You can now change FOV while Crossbow is selected.
+- FIX: Crossbow no longer has a quick camera snap when changing FOV while holding another weapon.
+- FIX: Fire now makes the appropriate sound when damaging the player.
+- FIX: Important sounds like the Bonegun's shooting no longer stop playing if there are too many of them.
+- FIX: Inverting weapon fire in menu will now display the proper ammo icon order for some weapons.
+- FIX: Now weapon fire switching works properly if inverted in the config menu.
+- FIX: Screamer's ray and Hellblade's marker are no longer misaligned when going farther away from 0,0,0.
+- FIX: Cannongun will now produce particle trails when secondary is used while having Weapon Modifier.
+- FIX: Some weapons are no longer able to be used if the player was holding the attack button before being charmed.
+- FIX: The Razor Cube's primary will now deal quad damage when having the Rage Powerup.
+- FIX: The Razor Cube's attack icons have been corrected.
+- IMPROVEMENT: A lot of micro-optimizations.
+
+MP:
+- NEW: Patched in "Soul Reaper" scrapped gamemode.
+- NEW: Partially added in a new multiplayer character "Nephilim".
+- NEW: New death messages for Screamer, Hellblade, Ectoplasmer and Eggbombs.
+- NEW: You can now change your player model mid-game with "/model" or in Player Settings.
+- NEW: EggBombs now explode when shot at in MP.
+- CHANGE: Ectoplasmer no longer shows the secondary attack on the HUD.
+- CHANGE: Crossbow's secondary will only consume 1 ammo instead of 6 and has a limit of 100.
+- CHANGE: Increased Ectoplasmer's ammo from 20 to 100.
+- CHANGE: Hellblade's skulls can no longer target teammates.
+- CHANGE: Changed Crossbow's death message and Bonegun's death message.
+- CHANGE: In Voosh, now you can get all 8 weapons, not only the first 4.
+- CHANGE: FFA matches will no longer end if the server is empty.
+- FIX: Cannongun's projectiles now have trails.
+- FIX: Fixed a bug that made the MP Client throw 2 Eggbombs at once.
+- FIX: Screamer's ammo consumption is no longer random, which also prevents the ammo from going negative.
+- FIX: Screamer's laser sound now stops when you are not firing it.
+- FIX: Fixed Screamer's animations.
+- FIX: Hellblade now has its own glow and sound when using secondary, it also no longer gets stuck on geomtery when briefly touching it.
+- FIX: Crossbow's animations have been adjusted to match its fire rate.
+- FIX: Crossbow will only have one head hanging, which disappears if there is no ammo for it.
+- FIX: Eggbombs can no longer be seen in hand after throwing them.
+- FIX: If you threw Eggbombs and died, you will no longer have the detonator in hand when picking up the weapon again.
+- FIX: Razor Cube is no longer giant when dropped by a player.
+- FIX: Fixed some ammo still being able to be picked up even if you have max ammo.
+- FIX: Bonegun is no longer outside the red soul when dropped by player.
+- FIX: Removed net methods that were unnecessary.
+- FIX: The teammate icon no longer changes if you change the Team from "Player Settings".
+- FIX: If you get killed by Crossbow's heads' explosion, it will now display a death message.
+- FIX: Razor Cube no longer makes the Painkiller sound when used by somebody else.
+- FIX: If you are the host of the server, you no longer see other people's Hellblade marker.
+- FIX: Optimized the abysmal code for the Bots' AI, which reduces lag when playing with many bots.
+- FIX: Pickups no longer have an icon above if they were picked up before joinning the server.
+- FIX: Barrels now have sound.
+- FIX: The fan from DMPCF_Warehouse now displays correctly instead of showing as an ammo box.
+- FIX: Projectiles generated by weapons no longer persist from WarmUp phase to Play phase.
+- FIX: Bonegun is no longer given as a second free startup weapon.
+- FIX: Fixed a bug when switching from Cannongun's primary to secondary too fast for MP Client.
+- FIX: The Ectoplasmer's projectile will no longer be shoot off-aim-center if you have Weapon Modifier.
+- FIX: The match will no longer end if a spectator joins/leaves and there are no active players.
+- FIX: The team score in Team Deathmatch works now.
+
+SP:
+- NEW: Belial now has dialogues for when the End Portal appears.
+- NEW: Belial now has a new dialogue for when Samael runs away.
+- NEW: Added a new sound mechanic for gong where the volume of the sound depends on the distance from the hit source (explosions).
+- NEW: Added a new variation for Overseer.
+- NEW: Added more variety in some monsters' behavior.
+- NEW: Extended some levels and added new things in them.
+- CHANGE: Replaced Ectoplasmer's ability to randomly burn enemies near the projectile with its Weapon Modifier.
+- CHANGE: Normal corpses will produce blood particles and frozen ones will produce ice particles.
+- CHANGE: Moved the meteorites spawn point in Riot way higher.
+- CHANGE: The Tentacle Monsters that spawn in water in Dead Marsh have been reworked.
+- CHANGE: Insane Cultits heal only for the amount of time they are draining blood instead of fully healing.
+- CHANGE: It is now possible to get an armor earlier in Air Combat as an unofficial secret.
+- CHANGE: You can now go into the previous area after the End Portal appears in Loony Park.
+- CHANGE: The postures of the statue monsters in Cataclysm are more varied now.
+- CHANGE: Some Devil Monks from Asteroids will now jump from the Tower instead of being spawned near the ledge.
+- CHANGE: You can now backtrack in Japanese Massacre before entering the pagoda.
+- CHANGE: Increased the HP of Guardian and Samael.
+- CHANGE: The Samael boss fight has been reworked.
+- CHANGE: You now start with 50 Chaingun ammo in the Black Tower level.
+- CHANGE: Moved a secret area in Desert to where the Holy Grail is.
+- CHANGE: Made Ascendance, Hellish Armor, Gamble, and Assault cheaper.
+- FIX: Fixed some problems with the levels' naming.
+- FIX: You can no longer attack in Black Tower while in cinematic mode, and rocket jump/forward rocket jump buttons are no longer buggy.
+- FIX: Items spawned by The Guardian are no longer counted in the scoreboard.
+- FIX: Meteorite/Grenade rains and other FXs are no longer FPS based.
+- FIX: Hanging corpses had been adjusted to make chain noises and flesh noises when hit, and no longer be flung like a feather.
+- FIX: The hands emerging from meat in Animal Farm are no longer untextured.
+- FIX: You no longer have the chance to hear the heartbeat twice when a checkpoint is active.
+- FIX: The blood fountain in Ragnarok will no longer make sounds after being destroyed.
+- FIX: Souls from monsters that are not counted in the scoreboard are also no longer counted:
+  - It is no longer possible to go over the soul counter in Nuclear Plant and Ragnarok.
+- FIX: There is no longer the possibility for the wrong boss icon to be shown when switching levels before killing a boss.
+- FIX: The Guardian's boss icon no longer has a delay in disappearing after the boss is killed.
+- FIX: Fixed some enemy sounds not working correctly and added sounds that they were missing.
+- FIX: Belial now says the right dialogues when using the Razor Cube and only says them if the enemy dies.
+- FIX: Belial now says the right dialogue somewhere near the end of Nuclear Plant.
+- FIX: Fixed some dialogues related to Belial killing enemies.
+- FIX: Fixed the position of some misplaced items.
+- FIX: Tentacle Monsters can no longer be killed by the water they spawn from in Dead Marsh.
+- FIX: Bubbles now disappear when Tentacle Monster comes out of water in Dead Marsh.
+- FIX: Tentacle Monster's tentacle swipe attack no longer has the wrong hit sound.
+- FIX: Tentacle Monster Hosts will always gib when killed.
+- FIX: Fixed some nasty issues with the Tentacle Monster's burrow mechanic.
+- FIX: Barrel Dragonflies' projectiles now produce the correct sound when exploding.
+- FIX: The Mummy will now make the correct hit sound when hitting the player with its arm.
+- FIX: Some impossible scoreboard items are no longer counted in some levels:
+  - It is now possible to collect all gold in Nuclear Plant, Field Ambulance, Studios, and Loony Park.
+- FIX: Some enemies that weren't counted in the scoreboard are now counted:
+  - The 6 bigger Bossmen that appeared in Loony Park are now counted in the scoreboard.
+  - The 2 Gladiators in the Cataclysm.
+  - The Priest in front of the church in Village of the Damned.
+- FIX: It is no longer possible to trigger the End Portal in Loony Park without killing every pirate.
+- FIX: It is no longer possible to bypass a trigger in Ragnarok if you didn't kill the enemies.
+- FIX: Enemies that didn't spawn before, now spawn:
+  - It is now possible to kill every enemy and collect every soul in Dead Marsh and Ragnarok.
+- FIX: Some petrified enemies from Cataclysm no longer spawn facing the wrong direction.
+- FIX: The gong sound stacking in Japanese Massacre is now regulated.
+- FIX: The gong will now make sounds from explosive sources.
+- FIX: The gong will no longer make sounds when hit by Ectoplasmer's secondary.
+- FIX: The gong no longer makes 2D sounds instead of 3D sounds.
+- FIX: Checkpoints are no longer floating above ground in some levels.
+- FIX: The doors in Cataclysm no longer have gaps around the edge.
+- FIX: The Overseer's corpse throwing animation is now synchronized.
+- FIX: The Overseer will no longer interrupt its hook attack midway just to resume it later.
+- FIX: The Overseer's hook now can pull the player closer even if he is standing still.
+- FIX: The Overseer's hook will now latch on the surface (including the player) it lands instead of flying into the orbit.
+- FIX: The Overseer's hook will now make a sound when it hits an enemy.
+- FIX: You no longer hear the petrification sound when you load Cataclysm or Samael's Lair.
+- FIX: Statue enemies from Cataclysm no longer have particles attached to them on spawn.
+- FIX: The Elemental Giant's hammer particles are now synchronized with the weapon instead with the body.
+- FIX: It is no longer possible to softlock yourself by destroying the Magma Demon meteorites.
+- FIX: Extra gold from the Greed Tarot Card is now counted in the menu's gold counter.
+- FIX: Extra gold from jewelry when using the Greed Tarot Card is no longer added to the normal gold counter.
+- FIX: Added missing environment sounds in Air Combat.
+- FIX: It is no longer possible to deflect Black Demon's fireballs by using explosions.
+- FIX: You can no longer remove the frost on certain bodies by using the Ectoplasmer's secondary.
+- FIX: Restored the sound that plays when a monster's corpse disappears.
+- FIX: Some of Biomechanoid's mechanical parts will no longer bleed.
+- FIX: Bloody Surgeon's buzzsaws can no longer be heard after dying.
+- FIX: At the beginning of Field Ambulance, there will no longer be a monster that the compass tracks if you didn't trigger any monsters yet.
+- FIX: Elemental Giant's hammer no longer bleeds.
+- FIX: You can no longer damage Elemental Giant by shooting its hammer.
+- FIX: It is no longer possible to get negative kills by having Priest revive certain non countable enemies. It is also no longer possible to go above the counter by resurrecting them as countable.
+- FIX: Belial can no longer talk if he is dead.
+- FIX: PKPerfect no longer works on Nightmare and above difficulties.
+- FIX: The Guardian now takes damage from Crossbow's Heads in non-vulnerable spots.
+- FIX: You can now damage The Guardian in the shoulders when its limbs are vulnerable.
+
+Editor:
+- NEW: It is now possible to see End Portal's location.

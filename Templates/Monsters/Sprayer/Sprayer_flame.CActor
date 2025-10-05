@@ -1,0 +1,66 @@
+o.BaseObj = "Sprayer.AActor"
+
+o.s_SubClass.xchgTextures = {
+	{"char_spreyer_v1","char_spreyer_v3"},
+	{"char_spreyer_v1_add","char_spreyer_v3_add"}
+}
+
+o.s_SubClass.SoundsDefinitions.lighterlost = {
+	path = "actor/Oficer/",
+	samples = {"offic-weapon-lost"},
+	dist1 = 8,
+	dist2 = 30
+}
+
+o.s_SubClass.SoundsDefinitions.flamer = {
+	path = "actor/mw_biomechanoid/",
+	samples = {"biomech_flamethr"},
+	dist1 = 10,
+	dist2 = 45
+}
+
+o.s_SubClass.Animations.attackFlamer = {0.9,false,{
+	{0.0,'PlaySoundHit',"attack_voice"},
+	{0.2,'Lighter'},
+	{0.5,'PlaySoundGrouped',"flamer","spraying"},
+	{0.7,'Flame'},
+	{0.8,'CheckDamageFromFlame'},
+	{0.85,'CheckDamageFromFlame'},
+	{0.9,'CheckDamageFromFlame'},
+	{0.95,'CheckDamageFromFlame'},
+	{0.975,'CheckDamageFromFlame'},
+	{1.0,'CheckDamageFromFlame'},
+	{1.05,'CheckDamageFromFlame'},
+	{1.1,'CheckDamageFromFlame'},
+	{1.15,'CheckDamageFromFlame'},
+	{1.3,'CheckDamageFromFlame'},
+	{1.4,'CheckDamageFromFlame'},
+	{1.5,'CheckDamageFromFlame'},
+	{1.55,'CheckDamageFromFlame'},
+	{1.6,'CheckDamageFromFlame'},
+	{1.7,'CheckDamageFromFlame'},
+	{1.8,'CheckDamageFromFlame'},
+	{1.9,'CheckDamageFromFlame'},
+	{2,'EndFlame'}
+}}
+
+o.s_SubClass.Animations.hit1 = {1.0,false,{
+	{0.0,'EndFlame'},
+	{0.0,'StopSoundGrouped',"spraying"},
+	{0.0,'PlaySoundHit',"hit"}
+}}
+
+o.s_SubClass.Animations.hit2 = {1.0,false,{
+	{0.0,'EndFlame'},
+	{0.0,'StopSoundGrouped',"spraying"},
+	{0.0,'PlaySoundHit',"hit"}
+}}
+
+o.s_SubClass.RagdollCollisions.Bones.lighter = {"zapalovac1","lighterlost",false}
+o.s_SubClass.RagdollCollisionsGib.Bones.lighter = {"zapalovac1","lighterlost",false}
+
+o.s_SubClass.NearAttacks = {"attackFlamer"}
+o.AiParams.aiGoals = {"idle","hunt","hear","attack"}
+o.AiParams.weaponDamage = 10
+o.AiParams.attackRangeAngle = 30
+o.AiParams.weaponBindRot = Vector:New(0,3.0,0)

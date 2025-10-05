@@ -1,0 +1,26 @@
+o.s_SubClass.SoundsDefinitions = {
+	flyLoop = {
+		path = "actor/mw_hengun/",
+		samples = {"chicken_flyloop"},
+   		dist1 = 3,
+		dist2 = 20,
+		joint = "root",
+		loop = true
+	},
+    onAttackOnce = {
+        samples = {"chicken_attack"},
+   		dist1 = 30,
+		dist2 = 70
+    },
+	hurt = {
+		path = "actor/bagbaby/",
+	    samples = {"bb-hit1","bb-hit2"},
+   		dist1 = 30,
+		dist2 = 70
+	},
+	gib = {
+        samples = {"chicken_death"},
+        dist1 = 20,
+        dist2 = 150
+    }
+}

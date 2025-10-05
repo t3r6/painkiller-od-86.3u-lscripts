@@ -1,0 +1,111 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		path = "actor/blackdemon/",
+		samples = {'bdemon-krokp'}, --'preacher-krok1'
+		dist1 = 8,
+		dist2 = 30
+	},
+	step2 = {
+		path = "actor/blackdemon/",
+		samples = {'bdemon-krokl'}, --'preacher-krok2'
+		dist1 = 8,
+		dist2 = 30
+	},
+	death  = {
+		path = "actor/executioner/",
+		samples = {"exe-death1","exe-death2","exe-death3"}, --"preacher-death1","preacher-death2","preacher-death3"
+		dist1 = 16,
+		dist2 = 60
+	},
+	atak = {
+		samples = {'preacher-atak1','$/actor/blackdemon/bdemon_halt2'}, --'preacher-atak2'
+		dist1 = 8,
+		dist2 = 30
+	},
+	throwAB = {
+		samples = {'preacher-throwAB'},
+		dist1 = 16,
+		dist2 = 60
+	},
+    hit = {
+		samples = {'$/actor/executioner/exe-hit1','preacher-hit2','preacher-hit3'}, --'preacher-hit1'
+		dist1 = 16,
+		dist2 = 60
+	},
+    take = {
+		path = "actor/leper_monk/",
+		samples = {'lepperm-corpsemagic2'}, --'preacher-take'
+		dist1 = 16,
+		dist2 = 60
+	},
+    throw = {
+		samples = {'preacher-throw'},
+		dist1 = 16,
+		dist2 = 60
+	},
+    swish = {
+		path = "actor/zombie/",
+		samples = {'zombie_swish1'}, --'preacher-swish'
+		dist1 = 16,
+		dist2 = 60
+	},
+	bodyfalls = {
+		path = "actor/executioner/",
+		samples = {"exe-boddyfalls"}, --"preacher-bodyfalls"
+		dist1 = 20,
+		dist2 = 50
+	},
+	weaponlost = {
+		path = "actor/evilmonk/",
+		samples = {"evil-weaponlost1","evil-weaponlost2"}, --"preacher-weaponlost1","preacher-weaponlost2"
+		dist1 = 20,
+		dist2 = 50
+	},
+	missed = {
+		path = "actor/executioner/",
+		samples = {'exe-atack-missed-ground1','exe-atack-missed-ground2'},
+		dist1 = 12,
+		dist2 = 48
+	},
+	damage = {
+		path = "actor/evilmonk/",
+		samples = {"evil_axe-hit"} --"preacher-damage"
+	},
+    onAttackOnce = {
+		path = "actor/leper_monk/",
+        samples = {"lepperm-halt1","lepperm-halt2"}, --"preacher-halt1","preacher-halt2"
+   		dist1 = 16,
+		dist2 = 60
+    },
+	hitImmortal = {
+		path = "actor/leper_monk/",
+		samples = {"lepper-odrzut"},
+   		dist1 = 16,
+		dist2 = 60
+    }
+}
+o.s_SubClass.SoundsDefinitionsBindings = {
+	walk   = {
+        {0.65,'PlaySound',"step1"},
+		{0.07,'PlaySound',"step2"}
+	},
+	run   = {
+        {0.65,'PlaySound',"step1"},
+		{0.07,'PlaySound',"step2"}
+	},
+    hit = {
+    	{0.0,'PlaySoundHit',"hit"}
+    },
+    atak1 = {
+        {2.0,'PlaySoundHit',"throwAB"},
+        {2.9,'PlaySound',"swish"}
+    },
+    atak2 = {
+        {1.75,'PlaySound',"swish"},
+        {0.0,'PlaySoundHit',"atak"}
+    },
+	atak3 = {
+        {0.2,'PlaySoundHit',"take"},
+        {4.2,'PlaySoundHit',"throw"}
+	}
+}

@@ -1,0 +1,240 @@
+o.Model = "Wheelchair_Veteran"
+o.Scale = 1.4
+o.Health = 172
+o.CreatePO = true
+o.WalkSpeed = 0.5
+o.RunSpeed = 0.8
+o.RotateSpeed = 10
+o.throwHeart = true
+o.NeverWalk = true
+o.Animation = "id"
+o.enableGibWhenHPBelow = -36
+o.DeadAnimChance = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 200,
+	InertiaTensorMultiplier = 0.05
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,			-- zakres
+	rotateHeadBone = "neck",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(-0.5, -1.0, -1.0),
+	rotateHeadLeft =  Vector:New(-0.5, -1.0, -1.0),
+	rotateHeadCoords = Vector:New(2, 3, 2),
+
+	Animations = {
+		id = {1.0, false ,{{0.0,'Whitesmoke'}}},
+		i0 = {1.0, false ,{{0.0,'Whitesmoke'}}},
+		i1 = {1.0, false ,{
+			{0.0,'Whitesmoke'},
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		i2 = {1.0, false ,{{0.0,'Darksmoke'}}},
+		walk = {1.3, true, {
+			{0.0,'Darksmoke'},
+			{1.6,'FootFX','s_l_srodstopie'},
+			{0.8,'FootFX','s_p_srodstopie'},
+			{0.4,'PlaySoundHitBinded',"run"},
+			{1.0,'PlaySoundHitBinded',"run"},
+			{0.2,'PlaySound',"wheel"},
+			{0.8,'PlaySound',"wheel"},
+			{1.4,'PlaySound',"wheel"}
+		}},
+		run = {1.7, true, {
+			{0.0,'Darksmoke'},
+			{1.6,'FootFX','s_l_srodstopie'},
+			{0.8,'FootFX','s_p_srodstopie'},
+			{0.2,'PlaySound',"wheel"},
+			{0.8,'PlaySound',"wheel"},
+			{1.4,'PlaySound',"wheel"},
+			{0.6,'PlaySoundHitBinded',"run"},
+			{1.4,'PlaySoundHitBinded',"run"}
+		}},
+		a1 = {1.0, false, {
+			{0.0,'PlaySoundHit',"onAttackOnce"},
+			{0.55,'PlaySound',"atak1swish1"},
+			{1.1,'PlaySound',"atak1swish2"},
+			{0.0,'Whitesmoke'},
+			{0.0,'BindTrailSword','trail_sword','joint21','lom_trail'},
+			{0.8,'damage'},
+			{1.2,'damage'},
+			{2.45,'EndTrailSword'}
+		}},
+		a2 = {1, false, {
+			{0.0,'PlaySoundHit',"onAttackOnce"},
+			{1.1,'PlaySound',"shot"},
+			{1.2,'PlaySound',"shot"},
+			{1.3,'PlaySound',"shot"},
+			{1.4,'PlaySound',"shot"},
+			{1.5,'PlaySound',"shot"},
+			{0.0,'Whitesmoke'},
+			{1.0,'Fajr'},
+			{1.0,'ThrowImmid',nil,true},
+			{1.1,'Fajr'},
+			{1.1,'ThrowImmid',nil,true},
+			{1.2,'Fajr'},
+			{1.2,'ThrowImmid',nil,true},
+			{1.3,'Fajr'},
+			{1.3,'ThrowImmid',nil,true},
+			{1.4,'Fajr'},
+			{1.4,'ThrowImmid',nil,true}
+		}},
+		h1 = {1.7, false, {
+			{0.0,'PlaySoundHit',"hit"},
+			{0.0,'Whitesmoke'}
+		}},
+		h2 = {1.7, false, {
+			{0.0,'PlaySoundHit',"hit"},
+			{0.0,'Whitesmoke'}
+		}},
+		death1 = {1.0, false, {{0.0,'Deadparticle'},
+			{0.0,'PlaySound',"$/impacts/gas-bottle-explode"}
+		}},
+		death2 = {1.0, false, {{0.0,'Deadparticle'},
+			{0.0,'PlaySound',"$/actor/sado/sado_apple-explosion"}
+		}}
+	},
+
+	Ambients = {"id","i0","i1","i2"},
+	Hits = {"h1","h2"},
+	NearAttacks = {"a1"},
+	Deaths = {"death1","death2"},
+
+	notBleedingJoints = {
+		ch_root = true, ch_chimney = true, ch_gun = true,		   -- narazie wnetrze tablicy nie wykorzystane (hit w konkretna kosc)
+		ch_L_wheel = true, ch_R_wheel = true, ch_L_small_wheel = true, ch_R_small_wheel = true,
+		weapon = true
+	},
+
+	DeathJoints = {
+		'ch_L_wheel','ch_R_wheel','ch_L_small_wheel','ch_R_small_wheel',
+		'r_l_bark','r_p_bark','l_forearm','r_forearm','l_hand','r_hand',
+		'ch_root','root','k_zebra','k_szyja'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sound}, blood
+			{"l_forearm", "bodyfalls", true},
+			{"r_forearm", "bodyfalls", true},
+			{"ch_L_wheel", "chairfalls", false},
+			{"ch_R_wheel", "chairfalls", false},
+			{"ch_root", "chairfalls", false},
+			{"ch_chimney", "chimneyfalls", false},
+			{"weapon", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 8000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	gibBindSound = true,
+	GibEmitters = {
+		{"l_up_leg","FX_gib_blood",-1},
+		{"r_up_leg","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"root","FX_gib_blood",-1},
+		{"k_zebra","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1},
+		{"ch_root","Guardian_clap",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"l_up_leg", "gibSplash", true},
+			{"r_up_leg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"root","gibSplash", true},
+			{"k_zebra","gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"ch_L_wheel", "chairfalls", false},
+			{"ch_R_wheel", "chairfalls", false},
+			{"ch_L_small_wheel", "chairfalls", false},
+			{"ch_R_small_wheel", "chairfalls", false},
+			{"ch_root", "chairfalls", false},
+			{"ch_chimney", "chimneyfalls", false},
+			{"weapon", "weaponlost", false}
+		}
+	}
+}
+
+o.minimumTimeBetweenHitAnimation = 60
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"FarAttack","hear","hunt","flee","closeAttack"},
+
+	attackRange = 5,			-- zasieg bliskiego ataku
+	weaponDamage = 15,
+	attackRangeAngle = 100,
+
+	viewDistance = 70,			-- zasieg widzenia
+	viewAngle = 150,				-- kat widzenia
+	viewDistance360 = 8,			-- zasieg widzenia z katem widzenia 360 stopni
+
+	hearing = 1.0,				-- zasieg sluchu
+	perception = 1.0,				-- szansa uslyszenia halasu
+	walkStep = 7.0,
+
+	GuardStill = true,			-- true, nie bedzie sie poruszal w trybie guard
+	guardAngle = {0,10},			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+	guardAngleRandom = true,
+	guardChangePosition = {30,60},  -- (min, max) dlugosc pauzy pomiedzy obrotami
+	useOnlyWaypointsWhenGuard = false,	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+	stopAfterWalking = 0.5,			-- szansa zatrzymania po przejsciu do kolejnego punktu
+	stopAfterWalkingTime = {30,90},	-- (min, max) czas zatrzymania
+
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	FinishMovementBeforeAttack = false,	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+	changePosAfterFire = 0.25,		-- szansa, ze zmieni pozycje po strzale
+	delayBetweenAttacks = 7,
+	moveDisplacement = 4.0,
+
+	chanceOfEscapeAfterFire = 0.03,	-- szansa, ze moster ucieknie po strzale
+	escapeTime = 90,				-- typowy czas ucieczki
+
+	updateSpeed = 0.30,
+	alwaysSee = false,
+	huntPlayer = true,
+
+	FarAttacks = {"a2"},
+
+	doNotRotateWhenShooting = false,
+	weapon = {
+		bulletsPerShot = 1,
+		maxDist = 23,
+		minDist = 5,
+		spreadAngle = 1,
+		damagePerBullet = 2,
+		PO_HitForce = 300,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "RifleHitWall",
+		fireParticleSize = 0.1
+	},
+
+	disableEscapeWhenTooClose = true,
+	holdJointDisplace = Vector:New(0,0,0),
+
+	ThrowableItem = "Tang.CItem",
+	throwItemBindTo = "ch_gun",
+	throwItemBindToOffset = Vector:New(0,0,0),
+	throwVelocity = 100,
+	throwDeltaY = 1.6
+}
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo  		-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = o.AiParams.throwItemBindToOffset

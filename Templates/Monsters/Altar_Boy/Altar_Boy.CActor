@@ -1,0 +1,214 @@
+o.Model = "altarboy"
+o.CreatePO = true
+o.Scale = 0.2
+o.Health = 115
+o.WalkSpeed = 1.2
+o.RunSpeed = 1.2
+o.RotateSpeed = 6
+o.NeverRun = false
+o.throwHeart = true
+o.ShotgunCheckAllPellets = true
+o.enableGibWhenHPBelow = -49
+o.Animation = "idle1"
+o.DeadAnimChance = 50
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 125
+}
+
+o.s_SubClass = {
+	rotateHead = 0.6,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.2,
+	rotateHeadRight = Vector:New(1.0, -0.5, -1.0),
+	rotateHeadLeft =  Vector:New(1.0, -0.5, -1.0),
+	rotateHeadCoords = Vector:New(3, 2, 2),
+
+	Animations = {
+		idle = {1.0,false},
+		idle1 = {1.0,false, {
+			{0.0,'PlaySoundHit',"onAttackOnce"},
+			{0.4,'PlaySound',"idle_swish"},
+			{1.0,'PlaySound',"idle_swish"},
+			{1.4,'PlaySound',"idle_swish"},
+			{2.0,'PlaySound',"idle_swish"}
+		}},
+		idle2 = {1.0,false, {
+			{0.2,'PlaySoundHit',"attackAmbient"}
+		}},
+		idle3 = {1.0,false, {
+			{0.7,'PlaySoundHit',"idle_voice"}
+		}},
+		walk = {1.0,true, {
+			{0.07,'PlaySound',"flap2"},
+			{0.65,'PlaySound',"flap1"}
+		}},
+		run	= {1.0,true, {
+			{0.0,'PlaySound',"flap1"},
+			{0.4,'PlaySound',"flap2"},
+			{0.8,'PlaySound',"flap1"}
+		}},
+		atak1 = {1.0,false, {
+			{0.0,'BindTrailSword',"trail_sword","Weapon","WeaponTip"},
+			{0.0,'PlaySoundHit',"atak"},
+			{0.1,'PlaySound',"swishpr"},
+			{0.8,'PlaySound',"swish"},
+			{0.9,'damage'},
+			{0.95,'IfMissedPlaySound'},
+			{1.4,'EndTrailSword'}
+		}},
+		atak2 = {1.0,false, {
+			{0.0,'BindTrailSword',"trail_sword","Weapon","WeaponTip"},
+			{0.0,'PlaySoundHit',"atak"},
+			{0.2,'PlaySound',"tswish"},
+			{0.4,'damage',nil,nil,'thrust'},
+			{1.4,'EndTrailSword'}
+		}},
+		atak3 = {1.0,false, {
+			{0.0,'PlaySoundHit',"atak"},
+			{0.8,'PlaySoundHit',"atak3"},
+			{0.8,'Blast'},
+			{0.9,'ThrowImmid',nil,true}
+		}},
+		hit1 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		death1 = {1.0, false, {
+			{1.3,'PlaySound',"krok1"},
+			{1.7,'PlaySound',"krok2"},
+			{2.0,'PlaySound',"$/actor/zombie/zombie-weapon-lost3"},
+			{2.6,'PlaySound',"$/actor/falls/fall4"},
+			{2.7,'PlaySound',"$/actor/zombie/zombie-weapon-lost1"}
+		}},
+		death2 = {1.8, false, {
+	 		{1,'BindFX',"abdeath"},
+	 		{1.6,'PlaySoundHit',"deathanim"}
+	 	}}
+	},
+
+	Ambients = {"idle","idle1","idle2","idle3"},
+	NearAttacks = {"atak1","atak2"},
+	Hits = {"hit1", "hit2"},
+	Deaths = {"death1", "death2"},
+
+	notBleedingJoints = {
+		Weapon = true		-- narazie wnetrze tablicy nie wykorzystane (hit w konkretna kosc)
+	},
+
+	DeathJoints = {
+		'LeftFoot','LeftLeg','LeftUpLeg','RightFoot',
+		'RightLeg','RightUpLeg','LeftHand','LeftForeArm',
+		'r_l_bark','RightHand','RightForeArm','r_p_bark',
+		'k_ogo','k_zebra','LeftWing','RightWing'
+	},
+
+	hitGroundJoint = "WeaponTip",
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.0,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_p_lokiec", "bodyfalls", true},
+			{"r_l_lokiec", "bodyfalls", true},
+			{"Weapon", "weaponlost", false}
+		}
+	},
+
+	GibExplosionStrength = 5000,
+	GibExplosionRange = 5.0,
+	GibExplosionDeltaY = -1.5,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"LeftLeg","FX_gib_blood",-1},
+		{"RightLeg","FX_gib_blood",1},
+		{"LeftWing","FX_gib_blood",-1},
+		{"RightWing","FX_gib_blood",1},
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"k_szyja","FX_gib_blood",-1},
+		{"root","FX_gib_blood",1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"LeftUpLeg", "gibSplash", true},
+			{"RightUpLeg", "gibSplash", true},
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"LeftWing", "gibSplash", true},
+			{"RightWing", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"Weapon", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 110				   -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","attack","hunt","hear","flee","throw"},
+	viewDistance = 35,
+	viewDistance360 = 5,
+	viewAngle = 150,
+
+	weaponDamage = 20,
+	attackRange = 2.5,
+	attackRangeAngle = 100,
+
+	hearing = 1.5,
+	perception = 1.0,
+
+	GuardStill = true,
+	guardAngle = {45,90},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 0.0,
+	stopAfterWalkingTime = {30,60},
+
+	walkStep = 7.0,
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 20,
+	moveDisplacement = 4.0,
+
+	chanceOfEscapeAfterFire = 0.03,
+	escapeTime = 120,
+
+	updateSpeed = 0.33,			-- brain (visibility) update speed, 1.0 - update every frame !!!!
+	alwaysSee = false,
+	huntPlayer = false,
+
+	soundAmbientDelay = 7.0,
+
+	weapon = {
+		maxDist = 45,
+		minDist = 2.5,
+		maxYaw = 45,
+		maxPitch = 45
+	},
+
+	ThrowableItem = "Candle.CItem",
+	throwItemBindTo = "Weapon",
+	throwAnim = "atak3",
+	throwAmmo = 9999,
+	throwRangeMin = 7,
+	throwRangeMax = 40,
+	minDelayBetweenThrow = 2,
+	escapeAfterThrowTime = 0,		-- 0 - no escape
+	throwVelocity = 200,
+	throwDistMinus = 0,
+	throwAngle = 30
+}
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo

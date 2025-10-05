@@ -1,0 +1,6 @@
+o.BaseObj = "Amputee.CActor"
+
+o.s_SubClass.xchgTextures = {
+	{"freaktexture","freakTOWN"},
+	{"freaktexture_add","freaktTOWN_add"}
+}

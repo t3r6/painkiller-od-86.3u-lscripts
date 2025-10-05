@@ -1,0 +1,167 @@
+o.Model = "ninja_v2"
+o.CreatePO = true
+o.Scale = 1.4
+o.Health = 88
+o.WalkSpeed = 1.0
+o.RunSpeed = 1.0
+o.RotateSpeed = 25
+o.throwHeart = true
+o.enableGibWhenHPBelow = -45
+
+o.s_Physics = {
+	BodyType = BodyTypes.Fatter,
+	Mass	 = 120
+}
+
+o.s_SubClass = {
+	rotateHead = 0.65,
+	rotateHeadBone = "k_szyja",
+	rotateHeadMaxSpeed = 0.24,
+
+	Animations = {
+		idle = {1.0,false},
+		walk = {1.0,true, {
+			{0.60,'PlaySound',"stepl"},
+			{0.60,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySound',"stepr"},
+			{0.0,'FootFX','s_l_srodstopie'}
+		}},
+		run = {1.9,true, {
+			{0.60,'PlaySound',"stepl"},
+			{0.60,'FootFX','s_p_srodstopie'},
+			{0.0,'PlaySound',"stepr"},
+			{0.0,'FootFX','s_l_srodstopie'}
+		}},
+		atak_hit = {1.4,false, {
+			{0.7,'damage',15,10},			-- "damage", PO_Hit back, PO_Hit_up
+			{0.3,'PlaySoundHit',"at"},
+			{0.6,'PlaySound',"punch"}
+		}},
+		atak_plucie = {1.6,false, {
+			{0.0,'PlaySoundHit',"at1"},
+			{1.1,'PlaySound',"dart"},
+			{1.1,'Throw'}
+		}},
+		hit1 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}},
+		hit2 = {1.0, false, {
+			{0.0,'PlaySoundHit',"hit"}
+		}}
+	},
+
+	Ambients = {"idle"},
+	Hits = {"hit1","hit2"},
+
+	notBleedingJoints = {
+		szab = true
+	},
+
+	DeathJoints = {
+		's_p_kostka','n_p_kolano','n_p_biodro','s_l_kostka',
+		'n_l_kolano','n_l_biodro','dlo_lewa_root','r_l_lokiec',
+		'r_l_bark','dlo_prawa_root','r_p_lokiec','r_p_bark',
+		'k_ogo','k_zebra','k_ramiona','k_glowa'
+	},
+
+	ragdollJoint = "root",
+	RagdollCollisions = {
+		MinStren = 2.0,
+		MinTime = 0.7,
+		Bones = {
+			{"k_szyja", "bodyfalls", true},		-- joint, {sounds}, blood
+			{"r_p_lokiec", "bodyfalls", true},
+			{"szab", "weaponlost", false}
+		}
+	},
+	CollidableRagdoll = false,
+
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"r_l_bark","FX_gib_blood",-1},
+		{"r_p_bark","FX_gib_blood",1},
+		{"n_l_biodro","FX_gib_blood",-1},
+		{"n_p_biodro","FX_gib_blood",-1},
+		{"root","FX_gib_blood",-1},
+		{"k_szyja","FX_gib_blood",-1}
+	},
+	gibShader = "palskinned_bloody",
+
+	RagdollCollisionsGib = {
+		MinStren = 6.0,
+		MinTime = 0.8,
+		Bones = {
+			{"r_l_bark", "gibSplash", true},
+			{"r_p_bark", "gibSplash", true},
+			{"n_l_biodro", "gibSplash", true},
+			{"n_p_biodro", "gibSplash", true},
+			{"root", "gibSplash", true},
+			{"k_szyja", "gibSplash", true},
+			{"szab", "weaponlost", false}
+		}
+	}
+}
+
+o.DeathTimer = 110				   -- po ilu 1/30 postac znika po smierci
+o.shadow = 128
+
+o.AiParams = {
+	aiGoals = {"idle","FarAttack","hunt","hear","flee","ninjaTeleport"},
+	viewDistance = 36,
+	viewDistance360 = 8,
+	viewAngle = 110,
+
+	weaponDamage = 20,			-- bliski atak
+	attackRange = 5,
+	attackRangeAngle = 110,
+
+	hearing = 1.5,
+	perception = 1.0,
+	guardAngle = {15,90},
+	guardAngleRandom = false,
+	guardChangePosition = {30,60},	-- {} - wylacza 1/30sec
+	stopAfterWalking = 1.0,
+	stopAfterWalkingTime = {30,60},
+
+	walkStep = 6.0,
+	walkArea = "",
+	walkAreaRandom = false,
+	WalkAreaWhenAttack = false,
+	useOnlyWaypointsWhenGuard = false,
+
+	delayBetweenAttacks = 12,
+	moveDisplacement = 3.0,
+
+	chanceOfEscapeAfterFire = 1, -- 0.02
+	escapeTime = 90,
+
+	updateSpeed = 0.35,				-- brain (visibility) update speed, 1.0 - update every frame
+	alwaysSee = false,
+	huntPlayer = false,
+
+	ThrowableItem = "Dart.CItem",
+	weapon = {
+		bulletsPerShot = 0,
+		maxDist = 30,
+		minDist = 2.2,
+		spreadAngle = 0.0,
+		damagePerBullet = 10,
+		PO_HitForce = 0,
+		maxYaw = 45,
+		maxPitch = 45
+	},
+
+	holdJoint = 'szab',
+	holdJointDisplace = Vector:New(0.0,-1.0,0.0),
+	teleportPFX = "ninjatravel",
+	teleportSpeed = 12.0,
+
+	minimumTimeBetweenTeleport = 4.5,
+
+	FarAttacks = {"atak_plucie"}
+}
+o.AiParams.weaponBindPos = o.AiParams.holdJoint
+o.AiParams.weaponBindPosShift = o.AiParams.holdJointDisplace
